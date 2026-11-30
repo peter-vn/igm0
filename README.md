@@ -6,7 +6,7 @@ Bản mở rộng vô hạn của bản port web Idle Guild Master (web 1.3.4). 
 
 Đây là site tĩnh, không cần build. Thư mục gốc của repo là thư mục xuất bản.
 
-**Thiếu 1 file:** `img/sprites-bdb3dfd5.wasm` (4,4 MB, gói ảnh sprite). Chép file này từ bản Idle Guild Master gốc (cùng tên, cùng mã hash) vào `img/` trước khi deploy. Không có file này, game chạy nhưng không hiện ảnh.
+Gói ảnh `img/sprites-bdb3dfd5.wasm` giống hệt bản Idle Guild Master gốc.
 
 ## Có gì mới
 
