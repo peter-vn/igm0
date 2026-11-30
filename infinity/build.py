@@ -2,7 +2,7 @@
 """Build IGM Infinity index.html from the original port (orig.html) by exact, asserted replacements."""
 import re, sys, os
 D = os.path.dirname(os.path.abspath(__file__))
-s = open(os.path.join(D,'base-web-1.3.4.html'), encoding='utf-8').read()
+s = open(os.path.join(D,'base-circle2-c2-0.29.html'), encoding='utf-8').read()
 mod = open(os.path.join(D,'infinity_module.js'), encoding='utf-8').read()
 
 def rep(old, new, count=1):
@@ -13,13 +13,13 @@ def rep(old, new, count=1):
     s = s.replace(old, new)
 
 # ---- identity
-rep('<title>Idle Guild Master', '<title>IGM Infinity')
+rep('<title>Idle Guild Master: Circle 2', '<title>IGM Infinity')
 rep('content="Guild Master">', 'content="IGM Infinity">')
-rep('var SAVE_KEY="igm_web_save_v1";', 'var SAVE_KEY="igm_infinity_save_v1";' + mod)
+rep('var SAVE_KEY="igm_web_save_v1",SAVE_VERSION=1,', mod + 'var SAVE_KEY="igm_infinity_save_v1",SAVE_VERSION=1,')
 rep('g.storage.removeItem("igm_web_save_v1")', 'g.storage.removeItem(SAVE_KEY)')
-rep('var WEB_VERSION="1.3.4 (2026-11-23)"', 'var WEB_VERSION="Infinity 0.1 (2026-11-30, based on web 1.3.4)"')
-rep('${[sec("What\'s new in 1.3.4",[',
-    '${[sec("IGM Infinity",["Endless dungeons: after a dungeon reaches room 250, every further 250 rooms opens the next depth. Monster HP and damage +15% per depth; experience x(2 - 0.9^(depth-1)), at most x2. A wipe returns to the last checkpoint (depth 1, 5, 10, ...). Pick the depth and switch Deeper ON/OFF in the team screen.","Abyss Stones: from depth 2 monsters may drop them (1% per depth above 1, at most 25%); finishing depth d gives d stones.","Raid items in deep dungeons: from depth 10 each monster has a 0.05% chance to drop an item of the raids that dungeon unlocks.","Infinity Tower: appears when 3 dungeons are cleared (room 250). 25 rooms per floor; each floor draws its rooms from a random cleared dungeon, scaled up to your hardest cleared dungeon, then +15% per floor (every 10th floor +50% more). Checkpoint every 5 floors. Rewards: experience of the hardest cleared dungeon (up to x2), 1 + floor/5 Abyss Stones per floor, from floor 10 a 20% chance per floor of a raid item, 50 gems the first time each 10th floor is cleared.","Raid item upgrade: open a raid weapon, armor or accessory in storage. +1 costs that spare copy and 10 x (next level) Abyss Stones; each + gives +5% to the item stats for every copy you own.","Endless Ascension replaces Paragon: a level 45 final-class hero can always ascend again. Ascension K: every level above the previous class maximum gives +(1 + 0.5 x K) to the main stat (sword Con, staff Int, bow and dagger Dex); the bonus is kept forever. Experience per level is the same as before ascending (no x1.5). Old Paragon ranks become Ascension counts; their stat multipliers are removed.","Saves are separate from Idle Guild Master (key igm_infinity_save_v1). Move a save with Export / Import."]),sec("What\'s new in 1.3.4",[')
+rep('WEB_VERSION="C2-0.29 (base 1.2.48 (2026-11-16))"', 'WEB_VERSION="Infinity 0.2 (2026-11-30): Circle 2 C2-0.29 + web 1.3.4 fixes"')
+rep('${[sec("What\'s new in 1.2.48",[',
+    '${[sec("IGM Infinity",["Endless dungeons: after a dungeon reaches room 250, every further 250 rooms opens the next depth. Monster HP and damage +15% per depth; experience x(2 - 0.9^(depth-1)), at most x2. A wipe returns to the last checkpoint (depth 1, 5, 10, ...). Pick the depth and switch Deeper ON/OFF in the team screen.","Abyss Stones: from depth 2 monsters may drop them (see the last line).","Raid items in deep dungeons: from depth 10 each monster has a 0.05% chance to drop an item of the raids that dungeon unlocks.","Infinity Tower: appears when 3 dungeons are cleared (room 250). 25 rooms per floor; each floor draws its rooms from a random cleared dungeon, scaled up to your hardest cleared dungeon, then +15% per floor (every 10th floor +50% more). Checkpoint every 5 floors. Rewards: experience of the hardest cleared dungeon (up to x2), Abyss Stones, from floor 10 a 20% chance per floor of a raid item, 50 gems the first time each 10th floor is cleared.","Raid item upgrade: open a raid weapon, armor or accessory in storage. +1 costs that spare copy and 10 x (next level) Abyss Stones; each + gives +5% to the item stats for every copy you own.","Endless Ascension replaces Paragon: a level 45 final-class hero can always ascend again. Ascension K: every level above the previous class maximum gives +(1 + 0.5 x K) to the main stat (sword Con, staff Int, bow and dagger Dex); the bonus is kept forever. Experience per level is the same as before ascending (no x1.5). Old Paragon ranks become Ascension counts; their stat multipliers are removed.","Abyss Stones drop at about 10% of version 0.1 (per monster 0.1% per depth above 1, at most 2.5%; finishing depth d gives d/10 stones on average; a tower floor gives (1 + floor/5)/10 on average).","Built on Circle 2 (C2-0.29): daily dungeon affixes, Blight monsters, search events and gifts, Journal, Report, Collection, Weekly rule, Challenges and records, Rebirth and the Circle 1 legacy bonus are all here. Endless Ascension replaces Paragon.","Circle 2 automation (auto collect, sell, craft, equip, potions and recall) is removed.","Raid order: Sleeping Planet opens at room 150 of Hidden City of Larox; Kaunis at room 100 and The Dire Descent at room 150 of Lost Lands; The Tower after The Dire Descent is completed.","Web 1.2.49 to 1.3.4 fixes added on top of Circle 2: Elemental Blast for the Elemental Adept and Magus, four tier-6 choices for the Elemental Magus, six recipe fixes, weapon and armor kind labels in the item window, and no 1-gem offers of lost raid uniques.","Saves are separate from Idle Guild Master (key igm_infinity_save_v1). Move a save with Export / Import."]),sec("What\'s new in 1.2.48",[')
 
 # ---- data
 rep('D.vec=raw.vectors??{},D}', 'D.vec=raw.vectors??{},__infData(D),D}')
@@ -56,14 +56,14 @@ s = s[:m.start()] + ('let msg=ad.ascended?`Ascend ${ad.nick} again (Ascension ${
 rep('esum=(u,k)=>equip(u).reduce((s,e)=>s+(typeof e.stats?.[k]=="number"?e.stats[k]:0),0)',
     'esum=(u,k)=>equip(u).reduce((s,e)=>s+(typeof e.stats?.[k]=="number"?e.stats[k]*(e.stats[k]>0&&UPG[e.id]?1+INF.upgPct*UPG[e.id]:1):0),0)')
 rep('dungeonOrder(){return[',
-    'upgradeItem(id){if(!D.items[id]||!D.infUpg?.has(id))return fail("Only raid weapons, armor and accessories can be upgraded.");let n=this.upg[id]??0,cost=INF.upgCost*(n+1);if(!((this.items[id]??0)>=1))return fail("You need a spare copy of this item in storage.");if((this.items.AbyssStone??0)<cost)return fail(`You need ${cost} Abyss Stones.`);this.removeItem(id,1),this.removeItem("AbyssStone",cost),this.upg[id]=n+1;for(let a of this.advs)a.hp=Math.min(a.hp,maxHp(a));return ok()},dungeonOrder(){return[')
+    'upgradeItem(id){if(!D.items[id]||!D.infUpg?.has(id))return fail("Only raid weapons, armor and accessories can be upgraded.");let n=this.upg[id]??0,cost=INF.upgCost*(n+1);if(!((this.items[id]??0)>=1))return fail("You need a spare copy of this item in storage.");if((this.items.AbyssStone??0)<cost)return fail(`You need ${cost} Abyss Stones.`);this.removeItem(id,1),this.removeItem("AbyssStone",cost),this.upg[id]=n+1;for(let a of this.advs)a.hp=Math.min(a.hp,maxHp(a));return ok()}dungeonOrder(){return[')
 rep('</div></div>\n    <p class="idesc"><i>${esc(it.desc||D.strings[it.descKey]||"")}</i></p>',
     '</div></div>\n    <p class="idesc"><i>${esc(it.desc||D.strings[it.descKey]||"")}</i></p>${__upgHtml(id,o)}')
 
 # ---- game state
 rep('this.areas={};for(let def of Object.values(D.areas)){let a=new Area(def,this.world());a.unlocked=def.id==="EnchantedForest",a.tries=!0,this.areas[def.id]=a}',
     'this.upg={},this.storage&&(UPG=this.upg),this.areas={};for(let def of Object.values(D.areas)){let a=new Area(def,this.world());a.G=this,a.unlocked=def.id==="EnchantedForest",a.tries=!0,this.areas[def.id]=a}')
-rep('drops:a.drops};return{version:1,', 'drops:a.drops,depth:a.depth??1,maxDepth:a.maxDepth??1,deep:a.deep!==!1,lap:a.lap??0,srcId:a.srcId??null,gemFloor:a.gemFloor??0};return{version:1,upg:this.upg??{},')
+rep('drops:a.drops};return{version:SAVE_VERSION,', 'drops:a.drops,depth:a.depth??1,maxDepth:a.maxDepth??1,deep:a.deep!==!1,lap:a.lap??0,srcId:a.srcId??null,gemFloor:a.gemFloor??0};return{version:SAVE_VERSION,upg:this.upg??{},')
 rep('petId:st.petId??null,drops:st.drops})', 'petId:st.petId??null,drops:st.drops,depth:st.depth??1,maxDepth:st.maxDepth??1,deep:st.deep!==!1,lap:st.lap??0,srcId:st.srcId??null,gemFloor:st.gemFloor??0})')
 rep('this.reset();let mk=', 'this.reset(),this.upg=s.upg??{},this.storage&&(UPG=this.upg);let mk=')
 
@@ -71,8 +71,8 @@ rep('this.reset();let mk=', 'this.reset(),this.upg=s.upg??{},this.storage&&(UPG=
 rep('this.ps=null,this.script=SCRIPTS[def.id]??null}', 'this.ps=null,this.script=SCRIPTS[def.id]??null,this.depth=1,this.maxDepth=1,this.deep=!0,this.lap=0,this.srcId=null,this.gemFloor=0}')
 rep('tick(){if(this.exploringIds.length){', 'tick(){__setScale(this);try{return this.__tick()}finally{__MF=1,__EF=1}}__tick(){if(this.exploringIds.length){')
 rep('function makeEnemy(cls){let def=D.enemies[cls];if(!def)throw new Error("No enemies "+cls);', 'function makeEnemy(cls){let def=D.enemies[cls];if(!def)throw new Error("No enemies "+cls);def=__scaleDef(def);')
-rep('rollEnemies(){let r=rnd3()*1e3', 'rollEnemies(){if(this.id==="InfinityTower")return __towerRoll(this);let r=rnd3()*1e3')
-rep('incrementProgress(){if(this.quest("longMarch",1),', 'incrementProgress(){if(this.id==="InfinityTower")return __towerStep(this);if(this.isDungeon&&this.progress>=MAX_PROGRESS&&__deepStep(this),__towerUnlock(this),this.quest("longMarch",1),')
+rep('rollEnemies(force){let r=rnd4()*1e3', 'rollEnemies(force){if(this.id==="InfinityTower")return __towerRoll(this);let r=rnd4()*1e3')
+rep('incrementProgress(){if(this.c2Boost>0&&this.c2Boost--,', 'incrementProgress(){if(this.id==="InfinityTower")return __towerStep(this);if(this.isDungeon&&this.progress>=MAX_PROGRESS&&__deepStep(this),__towerUnlock(this),this.c2Boost>0&&this.c2Boost--,')
 rep('case ACTION.RESPAWN:this.recap.wipes++,', 'case ACTION.RESPAWN:__onWipe(this),this.recap.wipes++,')
 rep('anyDrop||this.log(T("log_no_drops")),this.corpses=[]}', 'anyDrop=__infLoot(this,logDrop)||anyDrop,anyDrop||this.log(T("log_no_drops")),this.corpses=[]}')
 
@@ -80,7 +80,34 @@ rep('anyDrop||this.log(T("log_no_drops")),this.corpses=[]}', 'anyDrop=__infLoot(
 rep('${bar("act",areaPct(a))}', '${__depthLine(a)}${bar("act",areaPct(a))}')
 rep('<b class="dn">${esc(a.def.name)}</b>', '<b class="dn">${esc(a.def.name)}${a.id==="InfinityTower"?` · F${a.depth||1}`:(a.depth||1)>1?` · D${a.depth}`:""}</b>')
 rep('<div class="team">${slots}</div>${petBtn}', '<div class="team">${slots}</div>${petBtn}${__depthPick(a)}')
-rep('var EXPEDITION_ACTIONS={', 'var EXPEDITION_ACTIONS={infDepth:(b,id,g)=>{let a=g.areas[id];if(!a||a.exploringIds.length)return;let st=__depthSteps(a),i=Math.max(0,st.indexOf(a.depth||1));i=Math.max(0,Math.min(st.length-1,i+Number(b.dataset.d))),a.depth=st[i],a.lap=0,a.id==="InfinityTower"&&(a.progress=0,__pickSrc(a)),render()},infDeep:(b,id,g)=>{let a=g.areas[id];a&&(a.deep=a.deep===!1,render())},upgItem:(b,id,g)=>{res(g.upgradeItem(id),"Item upgraded."),render()},')
+rep('case"send":{let sel=', 'case"infDepth":{let a=g.areas[id];if(!a||a.exploringIds.length)break;let st=__depthSteps(a),i=Math.max(0,st.indexOf(a.depth||1));i=Math.max(0,Math.min(st.length-1,i+Number(b.dataset.d))),a.depth=st[i],a.lap=0,a.id==="InfinityTower"&&(a.progress=0,__pickSrc(a)),render();break}case"infDeep":{let a=g.areas[id];a&&(a.deep=a.deep===!1,render());break}case"upgItem":res(g.upgradeItem(id),"Item upgraded."),render();break;case"send":{let sel=')
 
+# ---- Circle 2 integration: no automation
+rep('function c2xAutoMW(g){let A=g.c2x?.auto;return!!A&&(A.sell>0||A.craft)}', 'function c2xAutoMW(g){return!1}')
+rep('(c2xTwS(g),c2xAuto(g))', 'c2xTwS(g)')
+rep('let N=x.auto.retreat;N>0&&a.isDungeon&&s.wsk>=N&&!a.terminationRequested&&(a.terminationRequested=!0,s.wsk=0,s.wm=a.maxProgress,c2xJ(g,"retreat",`Team recalled from ${c2xNm(a.id)} after ${N} wipes in a row.`))}', '}')
+rep("""${it("⚙️","Automation",'data-open="c2auto"')}""", '')
+rep('; automation (Menu → Automation) keeps running while you are away.', '.')
+rep('${x.auto.collect?" (auto-collect is on)":""}', '')
+rep('stuck teams, auto-recalls, rewards', 'stuck teams, rewards')
+rep('auto:{collect:!0,sell:0,craft:!1,equip:!1,drink:!1,retreat:5}', 'auto:{collect:!1,sell:0,craft:!1,equip:!1,drink:!1,retreat:0}')
+rep('x.auto={...d.auto,...x.auto},', 'x.auto={...d.auto},')
+
+# ---- raid unlock order: Sleeping Planet after Hidden City (D10), Kaunis and The Dire Descent after Lost Lands (D11), The Tower after The Dire Descent
+rep('for(let id of C2X_RAID3){let a=D.areas[id];a&&(a.adventurersNumber=8,a.unlocks=[{area:"TheDireDescent",progress:7}])}let LL=D.areas.LostLands;LL&&(LL.unlocks=(LL.unlocks??[]).filter(u=>u.area!=="TheDireDescent").concat(C2X_RAID3.map(id=>({area:id,progress:100}))));D.areas.TheDireDescent&&(D.areas.TheDireDescent.unlocks=[])}',
+    'for(let id of C2X_RAID3){let a=D.areas[id];a&&(a.adventurersNumber=8,a.unlocks=[])}let HC=D.areas.HiddenCityOfLarox,LL=D.areas.LostLands,DD=D.areas.TheDireDescent,nr=l=>(l??[]).filter(u=>!C2X_RAID3.includes(u.area)&&u.area!=="TheDireDescent");HC&&(HC.unlocks=nr(HC.unlocks).concat([{area:"SleepingPlanet",progress:150}])),LL&&(LL.unlocks=nr(LL.unlocks).concat([{area:"Kaunis",progress:100},{area:"TheDireDescent",progress:150}])),DD&&(DD.unlocks=[{area:"TheTower",progress:7}])}')
+rep('let LL=g.areas.LostLands,DD=g.areas.TheDireDescent;if(LL&&(LL.maxProgress>=100||DD?.unlocked))for(let id of C2X_RAID3)g.areas[id]&&(g.areas[id].unlocked=!0);',
+    'let A=g.areas,HC=A.HiddenCityOfLarox,LL=A.LostLands,DD=A.TheDireDescent;HC&&HC.maxProgress>=150&&A.SleepingPlanet&&(A.SleepingPlanet.unlocked=!0),LL&&LL.maxProgress>=100&&A.Kaunis&&(A.Kaunis.unlocked=!0),LL&&LL.maxProgress>=150&&DD&&(DD.unlocked=!0),DD&&(g.raidCompleted?.("TheDireDescent")||DD.epicCleared)&&A.TheTower&&(A.TheTower.unlocked=!0);')
+rep('"SleepingPlanet","Kaunis","TheTower","TheDireDescent"]', '"SleepingPlanet","Kaunis","TheDireDescent","TheTower"]', 2)
+
+# ---- web 1.3.2 / 1.3.4 fixes on the Circle 2 base
+rep('<div class="itype">${esc(String(it.type).toUpperCase())}</div>', '<div class="itype">${esc(itemTypeLabel(it))}</div>')
+rep('for(let u of missingUniques(g))special.push(offer(u,1,1,!0));', '')
+rep('this.merchant=s.merchant??this.merchant,', 'this.merchant=s.merchant??this.merchant,this.merchant.special=(this.merchant.special??[]).filter(o=>!(UNIQUES.includes(o.item)&&o.price<=1)),')
+
+import hashlib
+import glob
+DH = os.path.basename([f for f in glob.glob(os.path.join(D,'..','data-*.json'))][0])[5:13]
+rep('data-8ac66a83.json', 'data-'+DH+'.json', 2)
 open(os.path.join(D,'..','index.html'), 'w', encoding='utf-8').write(s)
 print('ok', len(s))

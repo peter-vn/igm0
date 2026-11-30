@@ -1,5 +1,5 @@
 /* ===== IGM Infinity module: endless dungeon depth, Infinity Tower, Abyss Stones, raid item upgrades, endless Ascension ===== */
-var INF={rooms:25,slope:.15,ck:5,minCleared:3,stoneP:.01,stoneMax:.25,rP:5e-4,rFrom:10,towerR:.2,gems10:50,upgPct:.05,upgCost:10},UPG={},__MF=1,__EF=1,__PM=null;
+var INF={rooms:25,slope:.15,ck:5,minCleared:3,stoneP:.001,stoneMax:.025,stoneK:.1,rP:5e-4,rFrom:10,towerR:.2,gems10:50,upgPct:.05,upgCost:10},UPG={},__MF=1,__EF=1,__PM=null;
 function __infData(D){
  D.items.AbyssStone||(D.items.AbyssStone={id:"AbyssStone",name:"Abyss Stone",type:"material",image:"abyssal_ingot",price:0,notSellable:!0,desc:"A shard of the endless deep. With a spare copy of a raid item, it raises that item by +1 (+5% to its stats).",sources:[]});
  let LL=D.areas.LostLands;LL&&!D.areas.InfinityTower&&(D.areas.InfinityTower={...LL,id:"InfinityTower",name:"Infinity Tower",nameKey:"",unlocks:[],merchantRegular:[],merchantSpecial:[]});
@@ -12,7 +12,7 @@ function __infData(D){
 }
 function __pmax(c){if(!__PM){__PM={};for(let a of Object.values(D.advs))for(let n of a.nextClasses??[])__PM[n]=Math.max(__PM[n]??0,a.maxLevel)}return __PM[c]??0}
 function __main(u){let w=u.def.weaponType;return w==="type_sword"?"con":w==="type_staff"?"int":"dex"}
-var __ck=d=>d<INF.ck?1:Math.floor(d/INF.ck)*INF.ck;
+var __rr=x=>Math.floor(x)+(rnd3()<x%1?1:0),__ck=d=>d<INF.ck?1:Math.floor(d/INF.ck)*INF.ck;
 function __cleared(G){return G?DUNGEON_ORDER.filter(id=>(G.areas[id]?.maxProgress??0)>=MAX_PROGRESS):[]}
 function __towerBase(G){let c=__cleared(G);return c[c.length-1]??"EnchantedForest"}
 function __towerRPool(G){return[...new Set(__cleared(G).flatMap(id=>D.infRPool?.[id]??[]))]}
@@ -25,12 +25,12 @@ function __scaleDef(def){return __MF===1&&__EF===1?def:{...def,hp:Math.max(1,Mat
 function __towerRoll(a){let src=a.G?.areas[a.srcId];if(!src)return[];let lg=src.logging;src.logging=!1;try{return src.rollEnemies()}finally{src.logging=lg}}
 function __towerUnlock(a){let G=a.G;if(!G||G.areas.InfinityTower?.unlocked||__cleared(G).length<INF.minCleared)return;a.world.unlockArea("InfinityTower"),a.log("The Infinity Tower has appeared! (Dungeons tab)","y")}
 function __towerStep(a){a.quest("longMarch",1),a.recap.rooms++,a.progress++,a.maxProgress<a.progress&&(a.maxProgress=a.progress);if(a.progress<INF.rooms)return;
- let f=a.depth||1,st=1+Math.floor(f/5);a.addDrop("AbyssStone",st),a.log(`Floor ${f} cleared! Found ${st} Abyss Stone${st>1?"s":""}.`,"y");
+ let f=a.depth||1,st=__rr((1+Math.floor(f/5))*INF.stoneK);st>0&&a.addDrop("AbyssStone",st),a.log(`Floor ${f} cleared!${st>0?` Found ${st} Abyss Stone${st>1?"s":""}.`:""}`,"y");
  if(f>=INF.rFrom){let pool=__towerRPool(a.G);if(pool.length&&rnd3()<INF.towerR){let id=pool[Math.floor(rnd3()*pool.length)];a.addDrop(id,1),a.log(`The tower yields ${D.items[id]?.name??id}!`,"y")}}
  f%10===0&&f>(a.gemFloor||0)&&(a.gemFloor=f,a.G&&(a.G.gems+=INF.gems10),a.log(`First clear of floor ${f}: +${INF.gems10} gems.`,"y"));
  a.depth=f+1,a.maxDepth=Math.max(a.maxDepth||1,a.depth),a.progress=0,__pickSrc(a),a.log(`Floor ${a.depth}: rooms drawn from ${D.areas[a.srcId]?.name??a.srcId}.`,"y")}
 function __deepStep(a){a.lap=(a.lap||0)+1;if(a.lap<MAX_PROGRESS)return;a.lap=0;let d=a.depth||1;
- d>=2&&(a.addDrop("AbyssStone",d),a.log(`Depth ${d} completed: found ${d} Abyss Stones.`,"y"));
+ let st=d>=2?__rr(d*INF.stoneK):0;st>0&&(a.addDrop("AbyssStone",st),a.log(`Depth ${d} completed: found ${st} Abyss Stone${st>1?"s":""}.`,"y"));
  a.maxDepth=Math.max(a.maxDepth||1,d+1);
  a.deep!==!1?(a.depth=d+1,a.log(`Going deeper: depth ${d+1} (monsters x${(1+INF.slope*d).toFixed(2)}).`,"y")):a.log(`Depth ${d+1} unlocked.`,"y")}
 function __onWipe(a){let d=a.depth||1;if(a.id==="InfinityTower"){let c=__ck(d);c!==d&&a.log(`Back to floor ${c}.`,"r"),a.depth=c,a.progress=0,__pickSrc(a)}else if(a.isDungeon&&d>1){let c=__ck(d);c!==d&&a.log(`Back to depth ${c}.`,"r"),a.depth=c,a.lap=0}}
@@ -41,6 +41,7 @@ function __depthSteps(a){let m=a.maxDepth||1,st=[1];for(let k=INF.ck;k<=m;k+=INF
 function __depthLine(a){let tw=a.id==="InfinityTower",d=a.depth||1;if(!tw&&!(a.isDungeon&&((a.maxDepth||1)>1||a.progress>=MAX_PROGRESS)))return"";
  let mf=(1+INF.slope*(d-1)).toFixed(2);return`<p class="dim" style="margin:4px 0;text-align:center">${tw?`Floor ${d} (best ${a.maxDepth||1}) · room ${a.progress}/${INF.rooms} · ${esc(D.areas[a.srcId]?.name??"")}`:`Depth ${d} (best ${a.maxDepth||1}) · ${a.lap||0}/${MAX_PROGRESS} rooms · monsters x${mf}`}</p>`}
 function __depthPick(a){let tw=a.id==="InfinityTower";if(!tw&&!(a.isDungeon&&(a.maxDepth||1)>1))return"";let d=a.depth||1;
- let fx='style="flex:1;min-width:0"';return`<div class="row tbtn" style="flex-wrap:nowrap"><button class="wide" ${fx} data-act="infDepth" data-id="${a.id}" data-d="-1">&minus;</button><button class="wide" ${fx} disabled>${tw?"Floor":"Depth"} ${d}</button><button class="wide" ${fx} data-act="infDepth" data-id="${a.id}" data-d="1">+</button></div>${tw?"":`<div class="row tbtn"><button class="wide" data-act="infDeep" data-id="${a.id}">Go deeper after each ${MAX_PROGRESS} rooms: ${a.deep===!1?"OFF":"ON"}</button></div>`}<p class="dim rnote">${tw?`${INF.rooms} rooms per floor, checkpoint every ${INF.ck} floors. Rooms come from a random cleared dungeon, scaled to your hardest cleared dungeon.`:`Each ${MAX_PROGRESS} rooms opens the next depth (+${INF.slope*100}% monster HP and damage per depth). A wipe returns to the last checkpoint (every ${INF.ck}).`}</p>`}
+ let fx='style="flex:1;min-width:0"',rw='style="display:flex;gap:8px;margin:8px 0"';return`<div ${rw}><button class="wide" ${fx} data-act="infDepth" data-id="${a.id}" data-d="-1">&minus;</button><button class="wide" ${fx} disabled>${tw?"Floor":"Depth"} ${d}</button><button class="wide" ${fx} data-act="infDepth" data-id="${a.id}" data-d="1">+</button></div>${tw?"":`<div ${rw}><button class="wide" ${fx} data-act="infDeep" data-id="${a.id}">Go deeper: ${a.deep===!1?"OFF":"ON"}</button></div>`}<p class="dim rnote">${tw?`${INF.rooms} rooms per floor, checkpoint every ${INF.ck} floors. Rooms come from a random cleared dungeon, scaled to your hardest cleared dungeon.`:`Each ${MAX_PROGRESS} rooms opens the next depth (+${INF.slope*100}% monster HP and damage per depth). A wipe returns to the last checkpoint (every ${INF.ck}).`}</p>`}
 function __upgHtml(id,o){if(!D.infUpg?.has(id))return"";let g=ctx.game,n=g.upg?.[id]??0,cost=INF.upgCost*(n+1),spare=g.items[id]??0,st=g.items.AbyssStone??0;
  return`<div class="ibase"><span>Upgrade +${n} (stats +${Math.round(INF.upgPct*100*n)}%)</span></div>${o.offer||o.preview||o.gone?"":`<div class="pbar"><button class="pbox" data-act="upgItem" data-id="${id}" ${spare>=1&&st>=cost?"":"disabled"}>To +${n+1}: 1 spare copy + ${cost} Abyss Stones (have ${st})</button></div>`}`}
+var itemTypeLabel=it=>{let k=it.type==="weapon"?it.weaponKind&&"type_"+it.weaponKind:it.type==="armor"?it.armorKind&&"type_armor_"+it.armorKind:"";return k&&D.strings[k]||String(it.type).toUpperCase()};
