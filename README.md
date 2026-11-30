@@ -1,28 +1,44 @@
 # IGM Infinity
 
-Bản mở rộng vô hạn của bản port web Idle Guild Master (web 1.3.4). Giữ nguyên game gốc từ đầu tới hết, chỉ thêm phần chơi tiếp sau khi clear.
+Bản vô hạn của Idle Guild Master web, dựng trên **Circle 2 (C2-0.29)**. Bản này thêm các bản sửa của web 1.2.49–1.3.4 và chế độ vô hạn.
 
 ## Triển khai (Cloudflare Pages)
 
-Đây là site tĩnh, không cần build. Thư mục gốc của repo là thư mục xuất bản.
+Site tĩnh, không cần build: thư mục gốc của repo là thư mục xuất bản. Gói ảnh `img/sprites-bdb3dfd5.wasm` giống hệt bản gốc.
 
-Gói ảnh `img/sprites-bdb3dfd5.wasm` giống hệt bản Idle Guild Master gốc.
+## Thành phần
 
-## Có gì mới
+- **Circle 2:**
+  - Affix dungeon theo ngày, quái Blight, sự kiện và quà khi tìm kiếm.
+  - Journal, Report, Collection, Weekly rule, Challenges & records.
+  - Rebirth và buff kế thừa từ Circle 1.
+  - Tên khu và cốt truyện mới, quái và raid mới của C2.
+- **Bỏ khỏi Circle 2:** toàn bộ Automation (tự thu rương, bán, ghép, mặc đồ, uống thuốc, rút đội). Paragon được thay bằng Ascend vô hạn.
+- **Thứ tự mở raid:**
+  - Sleeping Planet mở ở phòng 150 của Hidden City of Larox (D10).
+  - Kaunis mở ở phòng 100 của Lost Lands (D11).
+  - The Dire Descent mở ở phòng 150 của Lost Lands.
+  - The Tower mở khi hoàn thành The Dire Descent.
+- **Bản sửa web 1.2.49–1.3.4:**
+  - Elemental Blast cho Elemental Adept/Magus, 4 lựa chọn tier 6 cho Elemental Magus.
+  - Sửa 6 công thức ghép.
+  - Nhãn loại vũ khí/giáp trong cửa sổ item.
+  - Gem store không bán lại unique raid đã mất với giá 1 gem.
+  - Các phần khác của 1.2.49–1.3.4 (khóa Tavern, Skip, giá trị trait "+") Circle 2 đã có sẵn. Riêng Geode giữ giới hạn mỗi ngày của Circle 2.
+- **Chế độ vô hạn:**
+  - D vô hạn theo độ sâu (mỗi 250 phòng, quái +15% mỗi độ sâu, mốc lưu mỗi 5 độ sâu).
+  - Tháp Vô Tận: mở khi clear 3 D, 25 phòng mỗi tầng.
+  - Đá Vực và nâng cấp +N cho item raid.
+  - Item raid rơi trong D sâu.
+  - Ascend vô hạn: +(1 + 0,5K) chỉ số chính cho mỗi cấp cao hơn cấp tối đa tier trước. Exp mỗi cấp giữ như trước khi Ascend.
+- **Đá Vực rơi khoảng 10% so với bản 0.1:** 0,1% mỗi độ sâu trên 1 (tối đa 2,5%) mỗi quái; trung bình d/10 viên khi xong độ sâu d; trung bình (1 + tầng/5)/10 viên mỗi tầng tháp.
+- Save tách riêng (khóa `igm_infinity_save_v1`).
 
-- **Dungeon vô hạn (độ sâu):** khi một D đã tới phòng 250, mỗi 250 phòng tiếp theo mở độ sâu kế. Quái +15% HP và sát thương mỗi độ sâu. Exp × (2 − 0,9^(độ sâu − 1)), tối đa ×2. Wipe thì về mốc gần nhất (1, 5, 10, …). Chọn độ sâu và bật/tắt "Go deeper" ở màn Team Composition.
-- **Đá Vực (Abyss Stone):** từ độ sâu 2, quái có thể rơi đá (1% mỗi độ sâu trên 1, tối đa 25%). Hoàn thành độ sâu d được d viên.
-- **Item raid trong D sâu:** từ độ sâu 10, mỗi quái có 0,05% rơi item của các raid mà D đó mở.
-- **Tháp Vô Tận (Infinity Tower):**
-  - Mở khi đã clear 3 D (tới phòng 250).
-  - 25 phòng mỗi tầng. Mỗi tầng bốc ngẫu nhiên một D đã clear làm nguồn phòng/quái.
-  - Quái được quy về sức mạnh D khó nhất đã clear, rồi +15% mỗi tầng. Cứ tầng thứ 10 thêm +50%.
-  - Mốc lưu mỗi 5 tầng.
-  - Thưởng: exp của D khó nhất (tối đa ×2), 1 + tầng/5 Đá Vực mỗi tầng, từ tầng 10 có 20% nhận một item raid mỗi tầng, 50 gem lần đầu clear mỗi tầng chia hết cho 10.
-- **Nâng cấp item raid (+N):** mở vũ khí/giáp/phụ kiện raid trong kho. Lên +1 tốn 1 bản thừa + 10 × (cấp kế) Đá Vực. Mỗi + cho +5% chỉ số của item, áp cho mọi bản đang dùng.
-- **Ascend vô hạn thay Paragon:** hero cấp 45 class cuối luôn Ascend lại được. Ở lần Ascend thứ K, mỗi cấp cao hơn cấp tối đa của tier trước cho +(1 + 0,5K) chỉ số chính (kiếm Con, gậy Int, cung và dao Dex); phần cộng giữ mãi. Exp mỗi cấp giữ như trước khi Ascend (bỏ ×1,5). Paragon cũ đổi thành số lần Ascend, bỏ hệ số chỉ số của Paragon.
-- Save tách riêng khỏi Idle Guild Master (khóa `igm_infinity_save_v1`). Chuyển save bằng Export/Import.
+## Mã nguồn bản vá (`infinity/`)
 
-## Mã nguồn bản vá
+- `base-circle2-c2-0.29.html`: bản Circle 2 gốc.
+- `infinity_module.js`: phần thêm.
+- `build.py`: tạo `index.html`. Mỗi chỗ sửa là một phép thay chuỗi có kiểm tra.
+- `merge_data.py`: tạo `data-<hash>.json` = dữ liệu Circle 2 + phần khác nhau của dữ liệu web 1.2.48 → 1.3.4. Văn bản bộ Scarlet/Strand giữ bản Circle 2.
 
-`infinity/` chứa bản gốc (`base-web-1.3.4.html`), mô-đun thêm (`infinity_module.js`) và `build.py`. Chạy `python3 infinity/build.py` để tạo lại `index.html`. Mỗi chỗ sửa là một phép thay chuỗi có kiểm tra, nên nếu bản gốc đổi thì build báo lỗi đúng chỗ.
+Thứ tự chạy lại: xóa `data-*.json` cũ, chạy `python3 infinity/merge_data.py`, rồi `python3 infinity/build.py`.
