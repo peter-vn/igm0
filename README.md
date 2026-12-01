@@ -27,6 +27,11 @@ Site tĩnh, không cần build: thư mục gốc của repo là thư mục xuấ
   - Sửa cửa sổ: thả hoặc gộp pet vừa nở thì quay về cửa sổ trứng; cú chạm ngay sau CLOSE luôn bị bỏ qua; cửa sổ quay về cửa sổ trước (bán, ghép, dùng thuốc/Geode/trứng, thăng class, pet, công thức) không còn để lại bản sao, một lần CLOSE là thoát.
   - Cửa sổ Report: nút cuối (Refresh, Journal, Close) vừa màn hình hẹp.
   - Các phần khác của 1.2.49–1.3.4 (khóa Tavern, Skip, giá trị trait "+") Circle 2 đã có sẵn. Riêng Geode giữ giới hạn mỗi ngày của Circle 2.
+- **College theo bản Android (APK):**
+  - Quest College dùng chung cho mỗi doctrine; sao lên cấp College đó (cần 3 × cấp + 4 sao).
+  - Mọi hero đã Ascend thuộc doctrine đó nhận LP bằng cấp College (tối đa 10), kể cả ngay sau khi đổi doctrine.
+  - Refresh quest: 100 + 10 gem mỗi hero có doctrine, tối đa 250.
+  - Save cũ: tiến độ LP riêng từng hero được gộp vào College của doctrine đó (giữ mức cao hơn).
 - **Chế độ vô hạn:**
   - D vô hạn theo độ sâu (mỗi 250 phòng, quái +15% mỗi độ sâu, mốc lưu mỗi 5 độ sâu).
   - Tháp Vô Tận: mở khi clear 3 D, 25 phòng mỗi tầng.
