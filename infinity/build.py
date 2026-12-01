@@ -139,6 +139,14 @@ rep('collectDrops(areaId){let a=this.areas[areaId],favs=this.pets.filter(p=>p.fa
 rep('if(it?.type==="egg"){while(n>0&&this.pets.length<cap.shelter(this)){let id=this.pets.reduce((m,p)=>Math.max(m,p.id),-1)+1,pet=hatch(d.id,id);if(!pet)break;this.pets.push(pet),n--}}else if(isFood&&tg.length){', 'if(isFood&&tg.length){')
 rep('"Circle 2 automation (auto collect, sell, craft, equip, potions and recall) is removed."', '"Circle 2 automation (auto collect, sell, craft, equip, potions and recall) is removed. Collecting loot no longer hatches eggs by itself (they go to storage) and food only feeds your favourite pets, which needs the Auto Feed upgrade, as in the original game."')
 
+# ---- upgraded values shown in item windows; Double Accessory uses the upgraded accessory
+rep('statBasic=it=>BASIC_ORDER.filter(([k])=>typeof it.stats?.[k]=="number"&&it.stats[k]).map(([k,key])=>S2(key,it.stats[k]>0?"+":"-",Math.abs(it.stats[k]))).join("  ")',
+    'statBasic=it=>BASIC_ORDER.filter(([k])=>typeof it.stats?.[k]=="number"&&it.stats[k]).map(([k,key])=>S2(key,it.stats[k]>0?"+":"-",Math.abs(__up(it,it.stats[k])))).join("  ")')
+rep('.map(([k,v])=>{let[n,f]=EXTRA[k];return f==="frac"', '.map(([k,v])=>{v=__up(it,v);let[n,f]=EXTRA[k];return f==="frac"')
+rep('let d=(it.stats?.[k]??0)-(cur?.stats?.[k]??0);d>0?up+=l+"+"+d+" ":d<0&&(dn+=l+d+" ")', 'let d=Math.round((__up(it,it.stats?.[k]??0)-__up(cur,cur?.stats?.[k]??0))*10)/10;d>0?up+=l+"+"+d+" ":d<0&&(dn+=l+d+" ")')
+rep('own=it=>GAIN_STATS.map(([k,l])=>{let v=it.stats?.[k]??0;return v?', 'own=it=>GAIN_STATS.map(([k,l])=>{let v=__up(it,it.stats?.[k]??0);return v?')
+rep('{let v=u.accessory.stats?.[EQ_KEY[s]];typeof v=="number"&&(eq+=v)}', 'eq+=__es1(u.accessory,EQ_KEY[s]);')
+
 # ---- performance (no gameplay change)
 rep('var growthBonus=(u,s)=>{', 'var growthBonus=(u,s)=>{let a=ascMul(u),c=u.__gb;return(!c||c.cls!==u.cls||c.lv!==u.level||c.a!==a)&&(c=u.__gb={cls:u.cls,lv:u.level,a}),c[s]??(c[s]=__gb0(u,s))},__gb0=(u,s)=>{')
 rep('fl(key,args,flags=""){this.log(F(key,...args),flags)}', 'fl(key,args,flags=""){this.logging&&this.log(F(key,...args),flags)}')
