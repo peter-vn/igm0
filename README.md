@@ -43,6 +43,20 @@ Site tĩnh, không cần build: thư mục gốc của repo là thư mục xuấ
 - **Đá Vực rơi khoảng 10% so với bản 0.1:** 0,1% mỗi độ sâu trên 1 (tối đa 2,5%) mỗi quái; trung bình d/10 viên khi xong độ sâu d; trung bình (1 + tầng/5)/10 viên mỗi tầng tháp.
 - Save tách riêng (khóa `igm_infinity_save_v1`).
 
+## Hiệu năng (01/12)
+
+Đo trên Chromium với save cuối game (24 hero, 6 đội):
+
+| Đo | Trước | Sau |
+|---|---|---|
+| Mở game tới khi chơi được | ~2,0 s | ~0,8 s |
+| Chạy bù khi vắng 1 ngày | ~6,3 s | ~2,8 s |
+| Chạy bù khi vắng 7 ngày | ~23,5 s | ~12,9 s |
+| CPU khi mở tab Dungeons | ~7,6% | ~4,7% |
+| CPU khi mở cửa sổ trận | ~9,7% | ~4,8% |
+
+Cách làm: nhớ sẵn chỉ số tăng theo cấp của từng hero; cộng chỉ số đồ không tạo mảng; không dựng chữ log khi không ghi log (chạy bù); tìm quest không tạo mảng; lấy ngày cho affix mỗi giây một lần; tô màu sprite song song lúc mở game; vẽ thanh tiến độ 20 lần/giây. Kết quả lối chơi giữ nguyên: cùng hạt giống, trạng thái sau 20.000 lượt của 6 đội trùng từng byte; chỉ số của mọi class ở mọi cấp trùng.
+
 ## Mã nguồn bản vá (`infinity/`)
 
 - `base-circle2-c2-0.29.html`: bản Circle 2 gốc.
