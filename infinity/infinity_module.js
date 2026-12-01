@@ -33,7 +33,7 @@ function __deepStep(a){a.lap=(a.lap||0)+1;if(a.lap<MAX_PROGRESS)return;a.lap=0;l
  let st=d>=2?__rr(d*INF.stoneK):0;st>0&&(a.addDrop("AbyssStone",st),a.log(`Depth ${d} completed: found ${st} Abyss Stone${st>1?"s":""}.`,"y"));
  a.maxDepth=Math.max(a.maxDepth||1,d+1);
  a.deep!==!1?(a.depth=d+1,a.log(`Going deeper: depth ${d+1} (monsters x${(1+INF.slope*d).toFixed(2)}).`,"y")):a.log(`Depth ${d+1} unlocked.`,"y")}
-function __onWipe(a){let d=a.depth||1;if(a.id==="InfinityTower"){let c=__ck(d);c!==d&&a.log(`Back to floor ${c}.`,"r"),a.depth=c,a.progress=0,__pickSrc(a)}else if(a.isDungeon&&d>1){let c=__ck(d);c!==d&&a.log(`Back to depth ${c}.`,"r"),a.depth=c,a.lap=0}}
+function __onWipe(a){let d=a.depth||1;if(a.id==="InfinityTower"){let c=__ck(d);c!==d&&a.log(`Back to floor ${c}.`,"r"),a.depth=c,a.progress=0,__pickSrc(a)}else if(a.isDungeon){if(d>1&&a.deep!==!1){let c=__ck(d);c!==d&&a.log(`Back to depth ${c}.`,"r"),a.depth=c}a.lap=0}}
 function __infLoot(a,logDrop){let d=a.depth||1,tw=a.id==="InfinityTower";if(!tw&&!(a.isDungeon&&d>1))return!1;
  let any=!1,ps=Math.min(INF.stoneMax,INF.stoneP*(tw?2*d:d-1)),pool=tw?__towerRPool(a.G):D.infRPool?.[a.id]??[],rOk=d>=INF.rFrom&&pool.length>0;
  for(let c of a.corpses){rnd3()<ps&&(a.addDrop("AbyssStone",1),logDrop(c,"AbyssStone",1),any=!0);if(rOk&&rnd3()<INF.rP){let id=pool[Math.floor(rnd3()*pool.length)];a.addDrop(id,1),logDrop(c,id,1),any=!0}}return any}
