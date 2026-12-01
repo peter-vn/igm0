@@ -25,8 +25,10 @@ Site tĩnh, không cần build: thư mục gốc của repo là thư mục xuấ
   - Nhãn loại vũ khí/giáp trong cửa sổ item.
   - Gem store không bán lại unique raid đã mất với giá 1 gem.
   - Sửa cửa sổ: thả hoặc gộp pet vừa nở thì quay về cửa sổ trứng; cú chạm ngay sau CLOSE luôn bị bỏ qua; cửa sổ quay về cửa sổ trước (bán, ghép, dùng thuốc/Geode/trứng, thăng class, pet, công thức) không còn để lại bản sao, một lần CLOSE là thoát.
+  - Ô vật phẩm ở Storage và cửa sổ Loot nhỏ đi khoảng 24% (52 px), 5 ô một hàng trên điện thoại.
   - Cửa sổ Report: nút cuối (Refresh, Journal, Close) vừa màn hình hẹp.
   - Các phần khác của 1.2.49–1.3.4 (khóa Tavern, Skip, giá trị trait "+") Circle 2 đã có sẵn. Riêng Geode giữ giới hạn mỗi ngày của Circle 2.
+- **Doctrine:** 40 ability (cost, mức tăng mỗi cấp, số cấp tối đa, hàng), 6 ability của mỗi doctrine, công thức điểm Doctrine và cách áp từng hiệu ứng đã đối chiếu khớp với APK.
 - **College theo bản Android (APK):**
   - Quest College dùng chung cho mỗi doctrine; sao lên cấp College đó (cần 3 × cấp + 4 sao).
   - Mọi hero đã Ascend thuộc doctrine đó nhận LP bằng cấp College (tối đa 10), kể cả ngay sau khi đổi doctrine.
