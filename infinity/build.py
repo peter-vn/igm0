@@ -147,6 +147,12 @@ rep('{let v=u.accessory.stats?.[EQ_KEY[s]];typeof v=="number"&&(eq+=v)}', 'eq+=_
 rep('this.dismissed.unshift({...this.serializeAdv(a),t:Date.now()})','this.dismissed.unshift({...this.serializeAdv(a),sp:0,t:Date.now()})')
 rep('tickOnce(){this.lastAccess=Date.now(),', 'tickOnce(){this.__ur>0&&(this.items.AbyssStone=(this.items.AbyssStone??0)+this.__ur,this.__ur=0),this.lastAccess=Date.now(),')
 
+# ---- redeem code chest20k: loot chest holds 20,000 items instead of 2,000
+rep('chestFull(){return this.drops.reduce((s,d)=>s+d.n,0)>=2e3}', 'chestCap(){return this.G?.redeemed?.includes("chest20k")?2e4:2e3}chestFull(){return this.drops.reduce((s,d)=>s+d.n,0)>=this.chestCap()}')
+rep('GIFT_CODES={devtools(g){', 'GIFT_CODES={chest20k(g){return"Loot chests now hold 20,000 items instead of 2,000."},devtools(g){')
+rep('<button class="chest ${tot>=2e3?"full":""}"', '<button class="chest ${tot>=a.chestCap()?"full":""}"')
+rep('${pic(tot>=2e3?"loot_chest_full":"loot_chest")||""}<small>${tot}/2k</s', '${pic(tot>=a.chestCap()?"loot_chest_full":"loot_chest")||""}<small>${tot}/${a.chestCap()/1e3}k</s')
+
 # ---- performance (no gameplay change)
 rep('var growthBonus=(u,s)=>{', 'var growthBonus=(u,s)=>{let a=ascMul(u),c=u.__gb;return(!c||c.cls!==u.cls||c.lv!==u.level||c.a!==a)&&(c=u.__gb={cls:u.cls,lv:u.level,a}),c[s]??(c[s]=__gb0(u,s))},__gb0=(u,s)=>{')
 rep('fl(key,args,flags=""){this.log(F(key,...args),flags)}', 'fl(key,args,flags=""){this.logging&&this.log(F(key,...args),flags)}')
