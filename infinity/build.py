@@ -134,6 +134,11 @@ s = s[:_i] + 'colleges=DOCTRINES.map(d=>{let l=Q2.lp[d],qs=Q2.lists[d]??[],hs=g.
 # ---- smaller item tiles in Storage and the loot window (68px -> 52px, about -24%)
 rep('<style>.c2x h3{', '<style>.dlg.d-storage .glist .igrid,.dlg.d-storage .igrid,.dlg.d-merchant .glist .igrid,.dlg.d-merchant .igrid,.dlg.d-loot .itiles.loot{grid-template-columns:repeat(auto-fill,52px);gap:8px 6px;justify-content:space-between}.dlg.d-storage .igrid .itile,.dlg.d-merchant .igrid .itile,.dlg.d-loot .itiles.loot .itile{width:52px;height:52px;border-radius:10px}.dlg.d-storage .itile i,.dlg.d-merchant .itile i,.dlg.d-loot .itile i{font-size:var(--fs-xs);right:4px;bottom:1px}.dlg.d-storage .itile .star,.dlg.d-merchant .itile .star{width:12px;height:12px;top:3px;right:3px}.c2x h3{')
 
+# ---- no auto hatch / auto feed on collecting loot (as in the original game)
+rep('collectDrops(areaId){let a=this.areas[areaId],favs=this.pets.filter(p=>p.favourite),tg=favs.length?favs:this.pets,feedPower=0,left=[],took=[];', 'collectDrops(areaId){let a=this.areas[areaId],favs=this.pets.filter(p=>p.favourite),tg=favs,feedPower=0,left=[],took=[];')
+rep('if(it?.type==="egg"){while(n>0&&this.pets.length<cap.shelter(this)){let id=this.pets.reduce((m,p)=>Math.max(m,p.id),-1)+1,pet=hatch(d.id,id);if(!pet)break;this.pets.push(pet),n--}}else if(isFood&&tg.length){', 'if(isFood&&tg.length){')
+rep('"Circle 2 automation (auto collect, sell, craft, equip, potions and recall) is removed."', '"Circle 2 automation (auto collect, sell, craft, equip, potions and recall) is removed. Collecting loot no longer hatches eggs by itself (they go to storage) and food only feeds your favourite pets, which needs the Auto Feed upgrade, as in the original game."')
+
 # ---- performance (no gameplay change)
 rep('var growthBonus=(u,s)=>{', 'var growthBonus=(u,s)=>{let a=ascMul(u),c=u.__gb;return(!c||c.cls!==u.cls||c.lv!==u.level||c.a!==a)&&(c=u.__gb={cls:u.cls,lv:u.level,a}),c[s]??(c[s]=__gb0(u,s))},__gb0=(u,s)=>{')
 rep('fl(key,args,flags=""){this.log(F(key,...args),flags)}', 'fl(key,args,flags=""){this.logging&&this.log(F(key,...args),flags)}')
