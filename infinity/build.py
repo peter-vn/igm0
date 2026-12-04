@@ -41,7 +41,7 @@ rep('for(let a of this.advs)(a.paragon??0)>PARAGON.max&&(a.paragon=PARAGON.max);
 # UI texts for ascension
 rep('${a.paragon?`<span class="pg">P${a.paragon}</span>`:""}', '${(a.cyc??0)>1?`<span class="pg">A${a.cyc}</span>`:""}')
 rep('${a.paragon?` ${hhb("paragon","orange",`Paragon ${a.paragon}`)}`:""}',
-    '${a.cyc?` <span class="orange">Ascension ${a.cyc} (+${Math.floor(a.flat||0)} ${__main(a).toUpperCase()}, next levels +${1+.5*a.cyc})</span>`:""}')
+    '')
 rep('if(id==="Intercession"&&a.ascended&&(a.paragon??0)>=PARAGON.max)return"";', '')
 rep('a.ascended?`P${a.paragon??0}`:`L${a.level}`', 'a.ascended?`A${a.cyc||1}`:`L${a.level}`')
 rep('${ad.nick} gains Paragon ${(ad.paragon??0)+1} without resetting the level?', '${ad.nick} gains Ascension ${(ad.cyc||1)+1} without resetting the level?')
@@ -172,6 +172,10 @@ rep('<style>.dlg.d-storage .glist .igrid,', '<style>.dlg.d-storage .stmode{margi
 
 # ---- Bestiary: unlocked recipes under a tapped loot item
 rep('<div class="desc">${esc(String(tip)).replace(/\\n/g,"<br>")}</div>`}function gearHelp', '<div class="desc">${esc(String(tip)).replace(/\\n/g,"<br>")}</div>${ui.eh?.startsWith?.("loot:")?__lootRec(ui.eh.slice(5)):""}`}function gearHelp')
+
+# ---- Ascension + Loyalty Point details live in the Doctrine window
+rep('<p class="dim">${pts} Loyalty Points available</p>', '${__ascInfo(a,pts)}')
+rep('return{title:"Doctrine",body:`<div class="row"><select id="doc-${a.id}">', 'return{title:"Doctrine",body:`${__ascInfo(a)}<div class="row"><select id="doc-${a.id}">')
 import glob
 DH = os.path.basename([f for f in glob.glob(os.path.join(D,'..','data-*.json'))][0])[5:13]
 rep('data-8ac66a83.json', 'data-'+DH+'.json', 2)
