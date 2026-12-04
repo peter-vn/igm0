@@ -176,6 +176,9 @@ rep('<div class="desc">${esc(String(tip)).replace(/\\n/g,"<br>")}</div>`}functio
 # ---- Ascension + Loyalty Point details live in the Doctrine window
 rep('<p class="dim">${pts} Loyalty Points available</p>', '${__ascInfo(a,pts)}')
 rep('return{title:"Doctrine",body:`<div class="row"><select id="doc-${a.id}">', 'return{title:"Doctrine",body:`${__ascInfo(a)}<div class="row"><select id="doc-${a.id}">')
+
+# ---- Raids never spawn Blight (tainted) variants
+rep('return c2xRS(this,x.map(c2Mk))}', 'return c2xRS(this,x.map(this.def.kind==="raid"?makeEnemy:c2Mk))}')
 import glob
 DH = os.path.basename([f for f in glob.glob(os.path.join(D,'..','data-*.json'))][0])[5:13]
 rep('data-8ac66a83.json', 'data-'+DH+'.json', 2)

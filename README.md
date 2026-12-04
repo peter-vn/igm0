@@ -30,6 +30,7 @@ Site tĩnh, không cần build: thư mục gốc của repo là thư mục xuấ
   - Màn hình rộng (≥1000 px, 3 khung): hộp thoại giới hạn 420 px, vừa cỡ một màn điện thoại.
   - Bestiary: bấm vào vật phẩm đã mở của quái sẽ hiện các công thức đã mở liên quan (Builds from / Builds into).
   - Cửa sổ hero gọn hơn: dòng Ascension (+chỉ số, mức cộng các cấp sau) chuyển vào cửa sổ Doctrine, kèm chi tiết Loyalty Points: từ Level, từ College quest (x/10), đã dùng.
+  - Raid không còn quái Blight (ô nhiễm); dungeon thường giữ 35% Blight như Circle 2.
   - Redeem code `chest20k`: rương loot chứa 20.000 vật phẩm thay vì 2.000.
   - Cửa sổ Report: nút cuối (Refresh, Journal, Close) vừa màn hình hẹp.
   - Các phần khác của 1.2.49–1.3.4 (khóa Tavern, Skip, giá trị trait "+") Circle 2 đã có sẵn. Riêng Geode giữ giới hạn mỗi ngày của Circle 2.
