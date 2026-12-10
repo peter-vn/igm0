@@ -12,7 +12,7 @@ Bản làm lại lộ trình của IGM Infinity (dựng trên **Circle 2 C2-0.29
 - **Sự kiện tìm kiếm riêng** mỗi vùng: bẫy theo Con/Dex/Int, suối hồi máu, bào tử độc, gió thủy tinh, lời nguyền, phúc lành (Inspire, Regeneration), bóng tối (Undercroft 35%, Sunless Rift 60%).
 - **Ảnh:** dungeon/raid mới dùng lại ảnh nền cũ qua CSS filter (`D.rw.art`); quái và item dùng sprite cũ với khóa `sprite~r<hue>s<sat>b<bright>`. Thẻ dungeon nào không có ảnh "summary" giờ hiện ảnh nền khu đó.
 - **Thành tựu mới:** Rotroot, Count Them All, Way Home, Sunless, The Hollow King.
-- **Sửa lỗi Doctrine/Loyalty:** trước đây Loyalty Points tính chung theo College (một hero làm quest, mọi hero cùng doctrine đều được cộng). Giờ mỗi hero có quest College riêng, và quest chỉ tiến khi chính hero đó trong đội làm. Lần tải đầu, mỗi hero giữ mức College đang có làm LP riêng.
+- **Doctrine theo game gốc:** điểm Doctrine từ level là riêng từng hero (mỗi 15 level sau khi mở được 1 điểm, cộng dồn qua các tier); quest College nâng cấp College của doctrine, và Loyalty Points từ cấp College dùng chung cho mọi hero thuộc doctrine đó. (Bản 0.2 lỡ đổi LP thành riêng từng hero; save đã chạy bản đó được gộp lại vào College, giữ mức cao nhất.)
 - Save cũ: các vùng mới tự mở theo tiến độ đã có (ví dụ đã qua phòng 100 Sha'huri Dunes thì The Glass Flats mở ngay).
 - Sinh dữ liệu: `infinity/expansion.py` (gọi từ `rework_data.py`).
 

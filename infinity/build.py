@@ -52,7 +52,17 @@ rep('res(g.freePet(advId)),ui.dlg="shelter",render()', 'res(g.freePet(advId)),pe
 rep('ui.pressing=!0;', 'ui.swallow=!1,ui.pressing=!0;')
 rep('(ui.tapAt=performance.now(),', '(ui.swallow=!0,')
 rep('if(ui.tapAt&&performance.now()-ui.tapAt<350){ui.tapAt=0;return}', 'if(ui.swallow){ui.swallow=!1;return}')
-rep('return this.syncQuests(),!0}save(){', 'return __resetD4(this),__unlockSweep(this),this.syncQuests(),__lpMigrate(this),!0}save(){')
+rep('PER_HERO=!0', 'PER_HERO=!1')
+rep('heroLP(a){return this.quests.hero[a.id]?.level??0}', 'heroLP(a){return __docOK(a)&&a.doctrine?Math.min(MAX_LP,this.doctrineLP(a.doctrine.cls)):0}')
+rep('syncQuests(){this.quests.syncHeroes(this.advs,this.difficulty())}', 'syncQuests(){this.quests.hero={}}')
+rep('return docs.some(a=>this.heroLP(a)<10)||new Set(docs.map(a=>D.doc.doctrines[a.doctrine.cls]?.lp).filter(Boolean)).size<8?Math.min(250,docs.length*10+100):100}', 'return Math.min(250,docs.length*10+100)}')
+rep('for(let h of Object.values(g.quests.hero))h.level=10,h.progress=0,n++;return`${n} adventurers set to 10 LP.`', 'for(let d of DOCTRINES)g.quests.lp[d].level=10,g.quests.lp[d].progress=0,n++;return`${n} colleges set to 10 LP.`')
+_a = 'colleges=DOCTRINES.map(d=>{let heroes=g.advs.filter(a=>Q2.hero[a.id]&&Q2.hero[a.id].doc===d);'
+_b = '}).join("");return{title:S2("dialog_quests_title"),foot,body:'
+assert s.count(_a) == 1, 'colleges start'
+_i = s.find(_a); _j = s.find(_b, _i); assert _j > _i, 'colleges end'
+s = s[:_i] + 'colleges=DOCTRINES.map(d=>{let l=Q2.lp[d],qs=Q2.lists[d]??[],hs=g.advs.filter(a=>__docOK(a)&&D.doc.doctrines[a.doctrine?.cls]?.lp===d);if(!qs.length&&!hs.length&&!l.level)return"";let max=l.level>=MAX_LP;return`<div class="o-qgrp"><div class="o-qhead"><b>${esc(S2("quest_group_name_college_of_"+d.toLowerCase()))}</b> <b class="o-qlp ${max?"o-ascn":"brass"}">${esc(S2("dialog_quests_lp_formatted",l.level))}</b></div><div class="o-qprog ${max?"o-ascn":""}">${esc(max?S2("max"):S2("dialog_quests_progress_formatted",starsToNext(l.level)-l.progress))}</div>${hs.length?`<div class="o-qhero"><span class="o-qhn"><small>${hs.map(a=>esc(a.nick)).join(", ")}</small></span></div>`:""}${qs.map(q=>questCard(q,stars(STAR_REWARD[q.rarity]),q.key,!1)).join("")}</div>`' + s[_j:]
+rep('return this.syncQuests(),!0}save(){', 'return __collegeMigrate(this,s.quests),__resetD4(this),__unlockSweep(this),this.syncQuests(),!0}save(){')
 rep('<style>.c2x h3{', '<style>.dlg.d-storage .glist .igrid,.dlg.d-storage .igrid,.dlg.d-merchant .glist .igrid,.dlg.d-merchant .igrid,.dlg.d-loot .itiles.loot{grid-template-columns:repeat(auto-fill,52px);gap:8px 6px;justify-content:space-between}.dlg.d-storage .igrid .itile,.dlg.d-merchant .igrid .itile,.dlg.d-loot .itiles.loot .itile{width:52px;height:52px;border-radius:10px}.dlg.d-storage .itile i,.dlg.d-merchant .itile i,.dlg.d-loot .itile i{font-size:var(--fs-xs);right:4px;bottom:1px}.dlg.d-storage .itile .star,.dlg.d-merchant .itile .star{width:12px;height:12px;top:3px;right:3px}.dlg .eqrow{min-height:84px}.dlg .eqrow .qi{width:84px}.c2x h3{')
 rep('collectDrops(areaId){let a=this.areas[areaId],favs=this.pets.filter(p=>p.favourite),tg=favs.length?favs:this.pets,feedPower=0,left=[],took=[];', 'collectDrops(areaId){let a=this.areas[areaId],favs=this.pets.filter(p=>p.favourite),tg=favs,feedPower=0,left=[],took=[];')
 rep('if(it?.type==="egg"){while(n>0&&this.pets.length<cap.shelter(this)){let id=this.pets.reduce((m,p)=>Math.max(m,p.id),-1)+1,pet=hatch(d.id,id);if(!pet)break;this.pets.push(pet),n--}}else if(isFood&&tg.length){', 'if(isFood&&tg.length){')
@@ -83,12 +93,12 @@ NOTES = [
  "Expansion: 11 new dungeons and 4 new raids. Nine crossings now sit between the old regions (Elderwood, Witherbloom Hollow, Sha'huri Dunes, The Glass Flats, Ashen Field, The Pilgrims' Road, Gilded Capital, The Undercroft, Drowned Port, The Rime Fjord, Shattered Peaks, The Emberfrost Chasm, Hollow Deep, Quaking Grove, The Cinder Thicket, Burning Plains, Starfall Crater, Shifting City, The Mirror Quarter, Molten Valley). The route stays linear: each region opens its crossing, the crossing opens the next region at room 60. After The Deep Core: The Sunless Rift, The Hollow Crown and the finale, The Mirror Throne.",
  "New raids: The Rotroot Heart (Witherbloom Hollow, room 120), The Drowned Vault (The Undercroft, 120), The Fallen Observatory (Starfall Crater, 120) and The Mirror Throne (The Hollow Crown, 100; an epic raid, conquered once). Each boss drops a unique: Rotroot Circlet, Drowned Captain's Cutlass, Starfall Staff, Crown of Reflections.",
  "Every new zone has its own monsters (kin of both neighbours, scaled between them), two new materials, its own search events (traps, springs, curses, blessings) and a gear set to craft; the merchant sells it too. New achievements: Rotroot, Count Them All, Way Home, Sunless, The Hollow King.",
- "Loyalty Points are per hero again: each hero with a doctrine has its own College quest, and a quest only moves forward for heroes in the party that does it. On the first load every hero keeps the College level it had.",
+ "Doctrine as in the Android game: each hero earns its own Doctrine points (1 per 15 levels after tier 6); College quests raise the College level, and its Loyalty Points are shared by every hero of that doctrine.",
  "IGM Rework: the same world with a lighter levelling curve. The dungeon and raid order is the original one; monsters are 1.5x stronger in every dungeon and raid, experience, equipment and class levels are retuned.",
  "Levels: a class change now comes every 10 levels (class max level 10, 20, ... 90) and every level gives +1 to the main stat (sword Con, staff Int, bow and dagger Dex). Experience per level is about 70% lower than before, so each class change (new skills) comes sooner. Promotions still need the class max level.",
  "Doctrine opens once a hero reaches tier 6 (after the level 50 promotion) and gives 1 point per 15 levels gained from there on. The points add up across promotions: promoting to the next tier resets the level to 1 but keeps the points already earned.",
  "Removed: Infinity Tower, Abyss Stones and Abyss points, endless dungeon depth, endless Ascension, Blight monsters and the wandering merchant's gift when searching.",
- "Kept from the Infinity build: Circle 2 content, the web 1.2.49-1.3.4 fixes, bulk sell, smaller item tiles, no automation, the performance work. Saves use a new key (igm_rework_save_v1): an Infinity save cannot be loaded because class levels changed.",
+ "Kept from the Infinity build: Circle 2 content, the web 1.2.49-1.3.4 fixes, College as in the Android game, bulk sell, smaller item tiles, no automation, the performance work. Saves use a new key (igm_rework_save_v1): an Infinity save cannot be loaded because class levels changed.",
 ]
 import json as _j
 rep('${[sec("What\'s new in 1.2.48",[', '${[sec("IGM Rework",' + _j.dumps(NOTES, ensure_ascii=False) + '),sec("What\'s new in 1.2.48",[')
@@ -113,17 +123,6 @@ rep('let hasDoc=a.ascended&&a.doctrine.cls!=="EmptyDoctrine",pts=hasDoc?Math.max
 rep('HERO_DLG={doctrine(){let a=ctx.game.advs.find(x=>x.id===Number(ui.oid));return!a||!a.ascended?', 'HERO_DLG={doctrine(){let a=ctx.game.advs.find(x=>x.id===Number(ui.oid));return!a||!__docOK(a)?')
 
 
-# ---- Loyalty Points per hero (the Infinity build shared them per College): each hero earns its own LP from its own quests,
-#      and a quest only moves forward for the heroes in the party that did it
-rep('heroLP(a){return this.quests.hero[a.id]?.level??0}', 'heroLP(a){return __docOK(a)?Math.min(MAX_LP,this.quests.hero[a.id]?.level??0):0}')
-rep('if(!a.ascended||!POOLS[d])continue;', 'if(!__docOK(a)||!POOLS[d])continue;')
-rep('level:Math.min(MAX_LP,this.lp[d]?.level??0)', 'level:0')
-rep('quest(name,n){this.world.quest?.(name,n)}', 'quest(name,n){this.world.quest?.(name,n,this.party.filter(p=>!p.isMinion).map(p=>String(p.id)))}')
-rep('questTo(name,v){this.world.questTo?.(name,v)}', 'questTo(name,v){this.world.questTo?.(name,v,this.party.filter(p=>!p.isMinion).map(p=>String(p.id)))}')
-rep('quest:(n,k)=>this.quests?.add(n,k),questTo:(n,v)=>this.quests?.to(n,v)', 'quest:(n,k,ids)=>this.quests?.add(n,k,ids),questTo:(n,v,ids)=>this.quests?.to(n,v,ids)')
-rep('for(let h of Object.values(this.hero))h.q&&h.q.key===key&&o.push(h.q);return o}add(key,n){if(n>0)for(let q of this.matching(key))q.progress+=n}to(key,v){for(let q of this.matching(key))v>q.progress&&(q.progress=v)}',
-    'for(let[k,h]of Object.entries(this.hero))h.q&&h.q.key===key&&(!ids||ids.includes(k))&&o.push(h.q);return o}add(key,n,ids){if(n>0)for(let q of this.matching(key,ids))q.progress+=n}to(key,v,ids){for(let q of this.matching(key,ids))v>q.progress&&(q.progress=v)}')
-rep('matching(key){let o=[];', 'matching(key,ids){let o=[];')
 
 
 # ---- expansion: new dungeons and raids (data: D.rw.ext, D.rw.raids2, D.rw.order, D.rw.raidOrder, D.rw.art)
