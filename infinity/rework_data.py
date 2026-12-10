@@ -16,13 +16,13 @@ OLD = ["EnchantedForest", "TheDesert", "EternalBattlefield", "TheGoldenCity", "B
 NEW = ["EnchantedForest", "TheGoldenCity", "TheDesert", "BlackwaterPort", "EternalBattlefield", "ObsidianMines",
        "FrostbitePeaks", "HiddenCityOfLarox", "BarrenWastelands", "TheSouthernGrove", "LostLands"]
 assert sorted(OLD) == sorted(NEW)
-# raid -> (dungeon that opens it, room needed). The Tower opens by completing The Dire Descent (game code).
-RAID_NEW = {"TheSlimePond": ("EnchantedForest", 150), "DivineArcheology": ("TheGoldenCity", 150),
-            "ImperialRescue": ("TheDesert", 150), "AncientGraveDigging": ("BlackwaterPort", 150),
-            "TheCultistRebels": ("EternalBattlefield", 150), "TheDreadfulAscent": ("ObsidianMines", 100),
-            "CelestialMothership": ("FrostbitePeaks", 180), "TheLostExpedition": ("HiddenCityOfLarox", 220),
-            "SleepingPlanet": ("BarrenWastelands", 150), "Kaunis": ("TheSouthernGrove", 100),
-            "TheDireDescent": ("LostLands", 150)}
+# raid -> (dungeon that opens it, room needed): every raid stays with the dungeon of its own story, as in the base game
+# (the three end raids hang on The Molten Valley as in Circle 2). The Tower opens by completing The Dire Descent (game code).
+RAID_NEW = {"TheSlimePond": ("EnchantedForest", 150), "ImperialRescue": ("TheGoldenCity", 150),
+            "DivineArcheology": ("TheDesert", 150), "AncientGraveDigging": ("EternalBattlefield", 150),
+            "TheDreadfulAscent": ("ObsidianMines", 100), "TheLostExpedition": ("ObsidianMines", 220),
+            "TheCultistRebels": ("FrostbitePeaks", 150), "CelestialMothership": ("BarrenWastelands", 180),
+            "TheDireDescent": ("LostLands", 100), "SleepingPlanet": ("LostLands", 100), "Kaunis": ("LostLands", 100)}
 RAID_OLD_SLOT = {"TheSlimePond": 1, "DivineArcheology": 2, "AncientGraveDigging": 3, "ImperialRescue": 4,
                  "TheCultistRebels": 6, "TheDreadfulAscent": 7, "TheLostExpedition": 7, "CelestialMothership": 9,
                  "TheDireDescent": 11, "SleepingPlanet": 11, "Kaunis": 11, "TheTower": 11}
@@ -125,9 +125,9 @@ for a in OLD:
     mf[a], ef[a] = factors(slot_old[a], slot_new[a])
 for r, o in RAID_OLD_SLOT.items():
     mf[r], ef[r] = factors(o, RAID_NEW_SLOT[r])
-# monsters of every dungeon: a flat x1.5 (raids keep the computed factor)
+# monsters: a flat x1.5 in every dungeon; raids sit with their own dungeon again, so they get the same x1.5
 DUNGEON_MF = 1.5
-for a in OLD:
+for a in list(OLD) + list(RAID_OLD_SLOT):
     mf[a] = DUNGEON_MF
 # experience: a dungeon in slot j pays the same exp per kill (average of its monsters x EXP_K of the game code)
 # as the dungeon that used to stand in slot j; the lower exp curve then gives the faster levelling.
@@ -158,7 +158,6 @@ for i in range(len(NEW) - 1):
         areas[cur]['unlocks'].append({"area": nxt, "progress": 80 if i == 0 else 60 if cur == "BarrenWastelands" else 100})
 for r, (dg, prog) in RAID_NEW.items():
     areas[dg]['unlocks'].append({"area": r, "progress": prog})
-areas["TheDireDescent"]['unlocks'] = []                 # SleepingPlanet / Kaunis / The Tower do not hang on it any more
 
 # ---- equipment
 CHG = []
@@ -176,6 +175,9 @@ for i, it in I.items():
     CHG.append((i, a, b, round(g, 2)))
 
 d['items'] = [i for i in d['items'] if i['id'] != 'Evo34Vial']
+s = d['strings']
+assert s['log_the_desert_enter'].startswith('Beyond the Elderwood lie')
+s['log_the_desert_enter'] = s['log_the_desert_enter'].replace('Beyond the Elderwood lie', 'Beyond the Gilded Capital lie')
 
 # ---- reforged variants: a recoloured copy (same sprite, CSS tint) of every craftable piece, ~15% stronger.
 # Recipe: the original piece + half of its biggest material pile. Image key "<sprite>~h<hue>s<sat>" is tinted in sprite().
