@@ -56,7 +56,7 @@ rep('PER_HERO=!0', 'PER_HERO=!1')
 rep('heroLP(a){return this.quests.hero[a.id]?.level??0}', 'heroLP(a){return __docOK(a)&&a.doctrine?Math.min(MAX_LP,this.doctrineLP(a.doctrine.cls)):0}')
 rep('syncQuests(){this.quests.syncHeroes(this.advs,this.difficulty())}', 'syncQuests(){this.quests.hero={}}')
 rep('return docs.some(a=>this.heroLP(a)<10)||new Set(docs.map(a=>D.doc.doctrines[a.doctrine.cls]?.lp).filter(Boolean)).size<8?Math.min(250,docs.length*10+100):100}', 'return Math.min(250,docs.length*10+100)}')
-rep('return this.syncQuests(),!0}save(){', 'return __collegeMigrate(this,s.quests),this.syncQuests(),!0}save(){')
+rep('return this.syncQuests(),!0}save(){', 'return __collegeMigrate(this,s.quests),__resetD4(this),this.syncQuests(),!0}save(){')
 rep('for(let h of Object.values(g.quests.hero))h.level=10,h.progress=0,n++;return`${n} adventurers set to 10 LP.`', 'for(let d of DOCTRINES)g.quests.lp[d].level=10,g.quests.lp[d].progress=0,n++;return`${n} colleges set to 10 LP.`')
 _a = 'colleges=DOCTRINES.map(d=>{let heroes=g.advs.filter(a=>Q2.hero[a.id]&&Q2.hero[a.id].doc===d);'
 _b = '}).join("");return{title:S2("dialog_quests_title"),foot,body:'

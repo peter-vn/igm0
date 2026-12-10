@@ -19,3 +19,6 @@ function __docPts(a){return Math.max(0,Math.floor(__absLv(a)/DOC_STEP))}
 function __ascInfo(a,pts){if(pts==null||a.doctrine.cls==="EmptyDoctrine")return"";let g=ctx.game,lv=__docPts(a),q=g.heroLP(a),sp=lv+q-pts;return`<div class="ascinfo"><div class="dim">Doctrine points: ${pts} left, ${sp} spent | Levels ${lv} (1 per ${DOC_STEP} levels above ${DOC_FIRST}) + College ${q}/${MAX_LP}</div></div>`}
 /* The Tower Vaults opens when The Deep Core (The Dire Descent) is cleared. */
 function __towerOpen(g){let A=g.areas,DD=A.TheDireDescent,T=A.TheTower;T&&!T.unlocked&&DD&&(g.raidCompleted("TheDireDescent")||DD.epicCleared)&&g.world().unlockArea("TheTower")}
+
+/* One-off fix: restart the progress of The Gilded Capital (D4) once per browser, on the first load after this version. */
+function __resetD4(g){try{if(localStorage.getItem("igm_fix_d4_v1"))return;let a=g.areas.TheGoldenCity;if(a){a.progress=0;a.maxProgress=0}localStorage.setItem("igm_fix_d4_v1","1")}catch(e){}}
