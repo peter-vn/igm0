@@ -4,7 +4,7 @@ Bản làm lại lộ trình của IGM Infinity (dựng trên **Circle 2 C2-0.29
 
 ## Thay đổi so với bản Infinity
 
-- **Level và class:** class max level nhân đôi (10, 20, … 90), đổi class mỗi 10 level; mỗi level +1 chỉ số chính (kiếm Con, gậy Int, cung và dao Dex). Exp mỗi level còn khoảng 60% đường cong cũ (`0,3 × exp cũ(level/2)`, tối thiểu 5).
+- **Level và class:** class max level nhân đôi (10, 20, … 90), đổi class mỗi 10 level; mỗi level +1 chỉ số chính (kiếm Con, gậy Int, cung và dao Dex). Exp mỗi level chỉ còn khoảng 30% đường cong cũ (`0,15 × exp cũ(level/2)`, tối thiểu 5), để cả tier (gấp đôi số level) vẫn lên class nhanh hơn bản gốc — class mới mang kỹ năng mới nên cần đến sớm.
 - **Doctrine:** mở khi hero đạt level 50 và chuyển sang tier 6 (level về 1), hoặc đã Ascend. Cứ 15 level trên mốc 50 được +1 điểm (tính qua mọi tier; hero đã Ascend được tính thêm 90 level trước đó), cộng điểm College như cũ. Hằng số `DOC_FIRST`, `DOC_STEP` ở đầu `infinity/rework_module.js`.
 - **Thứ tự dungeon mới:** Elderwood, Gilded Capital, Sha'huri Dunes, Drowned Port, Ashen Field, Hollow Deep, Shattered Peaks, Shifting City, Burning Plains, Quaking Grove, Molten Valley. Second Ascent (raid) vẫn mở dungeon sau Hollow Deep.
 - **Raid ở lại dungeon của chính nó** nên đi theo thứ tự dungeon mới: Slime Court (Elderwood 150), Last Coronation (Gilded Capital 150), Empty Pyramid (Sha'huri Dunes 150), Restless Catacombs (Ashen Field 150), Second Ascent (Hollow Deep 100), Endless Portal (Hollow Deep 220), Titan Foundry (Shattered Peaks 150), Cleansing Flagship (Burning Plains 180); Deep Core, Waking Planet, Kaunis Reborn mở từ Molten Valley (100) như Circle 2. The Tower Vaults mở khi clear Deep Core.

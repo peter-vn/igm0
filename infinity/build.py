@@ -105,7 +105,7 @@ rep('D.vec=raw.vectors??{},D}', 'D.vec=raw.vectors??{},D.rw=raw.rework??{},D}')
 
 # ---- levels: exp curve about 40% lower per level (class max levels are doubled in the data), +1 main stat per level
 rep('function expToNext(level,ascended){let dPow=Math.pow(level,1.4),x=Math.trunc((3+dPow)*10*dPow);',
-    'function expToNext(level,ascended){let dPow=Math.pow(level/2,1.4),x=Math.max(5,Math.trunc((3+dPow)*10*dPow*.3));')
+    'function expToNext(level,ascended){let dPow=Math.pow(level/2,1.4),x=Math.max(5,Math.trunc((3+dPow)*10*dPow*.15));')
 rep('let asc=ascMul(u),r=GROWTH.rate[s]??0,ups=', 'let asc=ascMul(u),r=s===__main(u)?1:0,ups=')
 rep('Math.floor(u.def.maxLevel/5)', 'Math.floor(u.def.maxLevel/10)', 2)
 rep('pre=(t[k]??0)*a.def.maxLevel*st', 'pre=(t[k]??0)*(a.def.maxLevel/2)*st')
