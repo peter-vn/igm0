@@ -125,6 +125,10 @@ for a in OLD:
     mf[a], ef[a] = factors(slot_old[a], slot_new[a])
 for r, o in RAID_OLD_SLOT.items():
     mf[r], ef[r] = factors(o, RAID_NEW_SLOT[r])
+# monsters of every dungeon: a flat x1.5 (raids keep the computed factor)
+DUNGEON_MF = 1.5
+for a in OLD:
+    mf[a] = DUNGEON_MF
 # experience: a dungeon in slot j pays the same exp per kill (average of its monsters x EXP_K of the game code)
 # as the dungeon that used to stand in slot j; the lower exp curve then gives the faster levelling.
 EXP_K = {"TheGoldenCity": 1.05, "BlackwaterPort": 1.05, "FrostbitePeaks": .85, "ObsidianMines": 1.15, "TheSouthernGrove": 1.05,
@@ -171,6 +175,40 @@ for i, it in I.items():
             st[k] = max(1, int(round(st[k] * g)))
     CHG.append((i, a, b, round(g, 2)))
 
+d['items'] = [i for i in d['items'] if i['id'] != 'Evo34Vial']
+
+# ---- reforged variants: a recoloured copy (same sprite, CSS tint) of every craftable piece, ~15% stronger.
+# Recipe: the original piece + half of its biggest material pile. Image key "<sprite>~h<hue>s<sat>" is tinted in sprite().
+TINTS = [("Crimson", 350, 230), ("Verdant", 105, 190), ("Azure", 195, 220), ("Violet", 255, 200),
+         ("Jade", 145, 170), ("Amber", 20, 240), ("Rose", 320, 200), ("Frostbound", 175, 120)]
+BOOST = 1.15
+CORE = ('constitution', 'intelligence', 'dexterity', 'maxHp', 'defense', 'magicDefense')
+byid = {i['id']: i for i in d['items']}
+made = []
+for r in list(d['recipes']):
+    x = byid.get(r['result'])
+    if not x or x['type'] not in EQ or not x.get('stats') or x.get('uniqueOrigin') or x.get('notSellable'): continue
+    if not any(isinstance(x['stats'].get(k), (int, float)) and x['stats'][k] for k in CORE[:4]): continue
+    mats = [g for g in r['ingredients'] if byid.get(g['item'], {}).get('type') == 'material']
+    if not mats or any(g['item'] not in byid for g in r['ingredients']): continue
+    big = max(mats, key=lambda g: g['n'])
+    tint = TINTS[int(hashlib.sha256(x['id'].encode()).hexdigest(), 16) % len(TINTS)]
+    y = json.loads(json.dumps(x))
+    y['id'] = x['id'] + tint[0]
+    y['name'] = tint[0] + ' ' + x['name']
+    y['nameKey'] = ''
+    y['image'] = f"{x['image']}~h{tint[1]}s{tint[2]}"
+    y['price'] = int(round(x['price'] * 1.5))
+    y.pop('gemPrice', None)
+    for k in CORE:
+        v = y['stats'].get(k)
+        if isinstance(v, (int, float)) and v: y['stats'][k] = max(int(v) + 1, int(round(v * BOOST)))
+    y['desc'] = (x.get('desc') or '').rstrip() + ' This reforged version is tempered and tinted ' + tint[0].lower() + ', and hits harder.'
+    if byid.get(y['id']) is not None: continue
+    byid[y['id']] = y; made.append(y)
+    d['recipes'].append({"result": y['id'], "ingredients": [{"item": x['id'], "n": 1}, {"item": big['item'], "n": max(2, -(-big['n'] // 2))}]})
+d['items'].extend(made)
+print('reforged variants', len(made))
 d['rework'] = {"mf": mf, "ef": ef, "order": NEW, "raids": {r: list(v) for r, v in RAID_NEW.items()}}
 raw = json.dumps(d, separators=(',', ':')).encode()
 name = 'data-' + hashlib.sha256(raw).hexdigest()[:8] + '.json'

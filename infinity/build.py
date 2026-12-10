@@ -13,8 +13,19 @@ def rep(old, new, count=1):
         sys.exit(f'pattern count {n} != {count}: {old[:90]!r}')
     s = s.replace(old, new)
 
-rep('<title>Idle Guild Master: Circle 2', '<title>IGM Infinity')
-rep('content="Guild Master">', 'content="IGM Infinity">')
+rep('<title>Idle Guild Master: Circle 2', '<title>IGM Rework')
+# storage empty text: let it span the whole grid row instead of one 68px cell
+rep('.dim { color: var(--dim); }', '.dim { color: var(--dim); }\n.igrid > .dim { grid-column: 1 / -1; }')
+# reforged items: image key "<sprite>~h<hue>s<sat>" = the same sprite with a CSS tint
+rep('src=IMGS()[image];return src?`<span class="sp-img"><img src="${src}" alt=""></span>`',
+    'src=IMGS()[String(image).split("~")[0]],tn=/~h(-?\\d+)s(\\d+)/.exec(String(image));return src?`<span class="sp-img"><img src="${src}"${tn?` style="filter:sepia(.8) hue-rotate(${+tn[1]-30}deg) saturate(${tn[2]/100})"`:""} alt=""></span>`')
+# Evo34 Vial removed
+rep('Evo34Vial:2500,', '')
+rep('"Evo23Vial","Evo34Vial","Intercession"]', '"Evo23Vial","Intercession"]')
+rep('"Evo23Vial","Evo23Vial2","Evo34Vial"].includes(id)', '"Evo23Vial","Evo23Vial2"].includes(id)')
+rep('Evo12 and Evo34 Vials and Intercession 2,500', 'Evo12 Vial and Intercession 2,500')
+
+rep('content="Guild Master">', 'content="IGM Rework">')
 rep('g.storage.removeItem("igm_web_save_v1")', 'g.storage.removeItem(SAVE_KEY)')
 rep('esum=(u,k)=>equip(u).reduce((s,e)=>s+(typeof e.stats?.[k]=="number"?e.stats[k]:0),0)',
     '__es1=(e,k)=>{if(!e)return 0;let v=e.stats?.[k];return typeof v=="number"?v:0},esum=(u,k)=>u.kind==="adv"?__es1(u.weapon,k)+__es1(u.armor,k)+__es1(u.accessory,k):0')
