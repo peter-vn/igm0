@@ -1,6 +1,26 @@
-# IGM Infinity
+# IGM Rework
 
-Bản vô hạn của Idle Guild Master web, dựng trên **Circle 2 (C2-0.29)**. Bản này thêm các bản sửa của web 1.2.49–1.3.4 và chế độ vô hạn.
+Bản làm lại lộ trình của IGM Infinity (dựng trên **Circle 2 C2-0.29**): cùng thế giới, nhưng thứ tự dungeon, raid, level, exp và item đều được xếp lại.
+
+## Thay đổi so với bản Infinity
+
+- **Level và class:** class max level nhân đôi (10, 20, … 90), đổi class mỗi 10 level; mỗi level +1 chỉ số chính (kiếm Con, gậy Int, cung và dao Dex). Exp mỗi level còn khoảng 60% đường cong cũ (`0,3 × exp cũ(level/2)`, tối thiểu 5).
+- **Doctrine:** mở khi hero đạt level 50 và chuyển sang tier 6 (level về 1), hoặc đã Ascend. Cứ 15 level trên mốc 50 được +1 điểm (tính qua mọi tier; hero đã Ascend được tính thêm 90 level trước đó), cộng điểm College như cũ. Hằng số `DOC_FIRST`, `DOC_STEP` ở đầu `infinity/rework_module.js`.
+- **Thứ tự dungeon mới:** Elderwood, Gilded Capital, Sha'huri Dunes, Drowned Port, Ashen Field, Hollow Deep, Shattered Peaks, Shifting City, Burning Plains, Quaking Grove, Molten Valley. Second Ascent (raid) vẫn mở dungeon sau Hollow Deep.
+- **Raid mở từ chỗ mới:** Slime Court (Elderwood 150), Empty Pyramid (Gilded Capital 150), Last Coronation (Sha'huri Dunes 150), Restless Catacombs (Drowned Port 150), Titan Foundry (Ashen Field 150), Second Ascent (Hollow Deep 100), Cleansing Flagship (Shattered Peaks 180), Endless Portal (Shifting City 220), Waking Planet (Burning Plains 150), Kaunis Reborn (Quaking Grove 100), Deep Core (Molten Valley 150). The Tower Vaults mở khi clear Deep Core.
+- **Cân bằng:** `rework_data.py` tính hệ số HP/sát thương quái và exp cho từng dungeon, raid theo vị trí mới (lưu trong khóa `rework` của file data), nhân sát thương bẫy theo cùng hệ số, và nhân chỉ số item theo vị trí mới của dungeon cung cấp nguyên liệu. HP gốc của class nhân theo sức mạnh hero.
+- **Đã bỏ:** Tháp Vô Tận, Đá Vực và điểm Abyss, D vô hạn theo độ sâu, Ascend vô hạn (Paragon của Circle 2 trở lại), quái ô nhiễm (Blight), quà của thương nhân lang thang khi tìm kiếm.
+- Save dùng khóa mới `igm_rework_save_v1`; save của bản Infinity không dùng được (level class đã đổi).
+
+Các phần còn lại (Circle 2, sửa lỗi web 1.2.49–1.3.4, College theo APK, bán hàng loạt, hiệu năng, không automation) giữ nguyên như bản Infinity bên dưới.
+
+## Dựng lại
+
+`python3 infinity/merge_data.py` → `python3 infinity/rework_data.py` → `python3 infinity/build.py`. Sau khi data đổi tên (hash), cập nhật `ASSETS` trong `sw.js`.
+
+---
+
+(Mô tả bản Infinity trước đây, một phần đã lỗi thời: Tháp, Đá Vực, D vô hạn và Ascend vô hạn không còn.)
 
 ## Triển khai (Cloudflare Pages)
 

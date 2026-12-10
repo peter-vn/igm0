@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Data of IGM Infinity = Circle 2 data + the web 1.2.49-1.3.4 data fixes (1.2.48 -> 1.3.4 delta).
-Scarlet/strand texts keep the Circle 2 version. Writes ../data-<sha8>.json (delete the old one first)."""
+"""Data of IGM = Circle 2 data + the web 1.2.49-1.3.4 data fixes (1.2.48 -> 1.3.4 delta).
+Scarlet/strand texts keep the Circle 2 version. Writes data-merged.json, which rework_data.py then turns into the data of the game."""
 import json, copy, os, hashlib
 D = os.path.dirname(os.path.abspath(__file__))
 L = lambda n: json.load(open(os.path.join(D, n)))
@@ -25,5 +25,5 @@ ci = {x['id']: x for x in c['items']}; oi = {x['id']: x for x in out['items']}
 for i in ['CrimsonStrand', 'EmberStrand']: oi[i]['name'], oi[i]['desc'] = ci[i]['name'], ci[i]['desc']
 for s in ['armor_light_scarlet_regalia_effect', 'armor_heavy_scarlet_citadel_effect']: out['strings'][s] = c['strings'][s]
 raw = json.dumps(out, separators=(',', ':')).encode()
-name = 'data-' + hashlib.sha256(raw).hexdigest()[:8] + '.json'
-open(os.path.join(D, '..', name), 'wb').write(raw); print(name)
+pass
+open(os.path.join(D, 'data-merged.json'), 'wb').write(raw); print('data-merged.json')
