@@ -13,8 +13,7 @@ d = json.load(open(os.path.join(D, 'data-merged.json')))
 
 OLD = ["EnchantedForest", "TheDesert", "EternalBattlefield", "TheGoldenCity", "BlackwaterPort", "FrostbitePeaks",
        "ObsidianMines", "TheSouthernGrove", "BarrenWastelands", "HiddenCityOfLarox", "LostLands"]
-NEW = ["EnchantedForest", "TheGoldenCity", "TheDesert", "BlackwaterPort", "EternalBattlefield", "ObsidianMines",
-       "FrostbitePeaks", "HiddenCityOfLarox", "BarrenWastelands", "TheSouthernGrove", "LostLands"]
+NEW = list(OLD)   # dungeon order is the original one (the shuffle was dropped)
 assert sorted(OLD) == sorted(NEW)
 # raid -> (dungeon that opens it, room needed): every raid stays with the dungeon of its own story, as in the base game
 # (the three end raids hang on The Molten Valley as in Circle 2). The Tower opens by completing The Dire Descent (game code).
@@ -136,15 +135,9 @@ def mean_stats(area):
 KAPPA_H = statistics.median(mean_stats(a)[0] / S_old[i] for i, a in enumerate(OLD))
 KAPPA_D = statistics.median(mean_stats(a)[1] / S_old[i] for i, a in enumerate(OLD))
 for a in OLD:
-    h, dm = mean_stats(a); s = S_old[slot_new[a] - 1]
-    mf[a] = round(MF_K * KAPPA_H * s / h, 3); df[a] = round(MF_K * KAPPA_D * s / dm, 3)
-# fine tuning from the headless simulation (sim.py): dungeons whose monsters carry strong abilities that the plain
-# hp and damage averages do not show are scaled down until the test team wipes about as often as in the old game
-TUNE = {"TheGoldenCity": .68, "TheDesert": 1.0, "BlackwaterPort": .77, "EternalBattlefield": .4}
-for a, k in TUNE.items():
-    mf[a] = round(mf[a] * k, 3); df[a] = round(df[a] * k, 3)
-for r, o in RAID_OLD_SLOT.items():          # raids keep their own monsters: moved by the slot change only, x1.5
-    mf[r] = df[r] = factors(o, RAID_NEW_SLOT[r])[0]
+    mf[a] = df[a] = MF_K          # original order: every dungeon's monsters are the original ones x1.5
+for r in RAID_OLD_SLOT:
+    mf[r] = df[r] = MF_K
 # experience: a dungeon in slot j pays the same exp per kill (average of its monsters x EXP_K of the game code)
 # as the dungeon that used to stand in slot j; the lower exp curve then gives the faster levelling.
 EXP_K = {"TheGoldenCity": 1.05, "BlackwaterPort": 1.05, "FrostbitePeaks": .85, "ObsidianMines": 1.15, "TheSouthernGrove": 1.05,
@@ -153,8 +146,8 @@ def pay(area):
     es = [E[p]['exp'] for p in areas0[area]['enemyPool'] if not p.endswith('Blight') and p in E]
     return statistics.mean(es) * EXP_K.get(area, 1)
 areas0 = {a['id']: a for a in d['areas']}
-for j, a in enumerate(NEW):
-    ef[a] = round(max(.15, min(6.0, pay(OLD[j]) / pay(a) * (1 if j else 1))), 3)
+for a in NEW:
+    ef[a] = 1.0
 
 # ---- classes
 for a in d['adventurers']:
@@ -171,7 +164,7 @@ for i in range(len(NEW) - 1):
     if cur == "ObsidianMines":
         areas["TheDreadfulAscent"]['unlocks'].append({"area": nxt, "progress": 13})   # the raid opens the next dungeon
     else:
-        areas[cur]['unlocks'].append({"area": nxt, "progress": 80 if i == 0 else 60 if cur == "BarrenWastelands" else 100})
+        areas[cur]['unlocks'].append({"area": nxt, "progress": 80 if i == 0 else 60 if cur == "TheSouthernGrove" else 100})
 for r, (dg, prog) in RAID_NEW.items():
     areas[dg]['unlocks'].append({"area": r, "progress": prog})
 

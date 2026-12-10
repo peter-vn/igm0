@@ -90,10 +90,9 @@ rep('return{title:"Doctrine",body:`<div class="row"><select id="doc-${a.id}">', 
 rep('var SAVE_KEY="igm_web_save_v1",SAVE_VERSION=1,', mod + 'var SAVE_KEY="igm_rework_save_v1",SAVE_VERSION=1,')
 rep('WEB_VERSION="C2-0.29 (base 1.2.48 (2026-11-16))"', 'WEB_VERSION="Rework 0.1 (2026-12-10): Circle 2 C2-0.29 + web 1.3.4 fixes"')
 NOTES = [
- "IGM Rework: a new route through the same world. Elderwood is still the first dungeon; the other ten dungeons and all raids come in a new order, and monsters, traps, experience and equipment are retuned for their new place.",
- "Levels: a class change now comes every 10 levels (class max level 10, 20, ... 90) and every level gives +1 to the main stat (sword Con, staff Int, bow and dagger Dex). Experience per level is about 40% lower than before. Promotions still need the class max level; the last class can still Ascend (Paragon ranks as in Circle 2).",
- "New dungeon order: Elderwood, The Gilded Capital, The Sha'huri Dunes, The Drowned Port, The Ashen Field, The Hollow Deep, The Shattered Peaks, The Shifting City, The Burning Plains, The Quaking Grove, The Molten Valley. The Second Ascent still opens the dungeon after The Hollow Deep.",
- "Raids stay with the dungeon of their own story, so they follow the new dungeon order: Slime Court (Elderwood, room 150), Last Coronation (Gilded Capital, 150), Empty Pyramid (Sha'huri Dunes, 150), Restless Catacombs (Ashen Field, 150), Second Ascent (Hollow Deep, 100), Endless Portal (Hollow Deep, 220), Titan Foundry (Shattered Peaks, 150), Cleansing Flagship (Burning Plains, 180); Deep Core, Waking Planet and Kaunis Reborn open from the Molten Valley (100). The Tower Vaults opens when The Deep Core is cleared.",
+ "IGM Rework: the same world with a lighter levelling curve. The dungeon and raid order is the original one; monsters are 1.5x stronger in every dungeon and raid, experience, equipment and class levels are retuned.",
+ "Levels: a class change now comes every 10 levels (class max level 10, 20, ... 90) and every level gives +1 to the main stat (sword Con, staff Int, bow and dagger Dex). Experience per level is about 70% lower than before, so each class change (new skills) comes sooner. Promotions still need the class max level.",
+ "Doctrine opens once a hero reaches tier 6 (after the level 50 promotion) and gives 1 point per 15 levels gained from there on. The points add up across promotions: promoting to the next tier resets the level to 1 but keeps the points already earned.",
  "Removed: Infinity Tower, Abyss Stones and Abyss points, endless dungeon depth, endless Ascension, Blight monsters and the wandering merchant's gift when searching.",
  "Kept from the Infinity build: Circle 2 content, the web 1.2.49-1.3.4 fixes, College as in the Android game, bulk sell, smaller item tiles, no automation, the performance work. Saves use a new key (igm_rework_save_v1): an Infinity save cannot be loaded because class levels changed.",
 ]
@@ -118,14 +117,6 @@ rep('return!a||!a.ascended?fail("Only ascended adventurers can choose a doctrine
 rep('function doctrineSlot(a){if(!a.ascended)return"";', 'function doctrineSlot(a){if(!__docOK(a))return"";')
 rep('let hasDoc=a.ascended&&a.doctrine.cls!=="EmptyDoctrine",pts=hasDoc?Math.max(0,ctx.game.doctrinePoints(a)):0,chev=', 'let hasDoc=__docOK(a)&&a.doctrine.cls!=="EmptyDoctrine",pts=hasDoc?Math.max(0,ctx.game.doctrinePoints(a)):0,chev=')
 rep('HERO_DLG={doctrine(){let a=ctx.game.advs.find(x=>x.id===Number(ui.oid));return!a||!a.ascended?', 'HERO_DLG={doctrine(){let a=ctx.game.advs.find(x=>x.id===Number(ui.oid));return!a||!__docOK(a)?')
-
-# ---- new dungeon and raid order
-OLDL = '["EnchantedForest","TheDesert","EternalBattlefield","TheGoldenCity","BlackwaterPort","FrostbitePeaks","ObsidianMines","TheSouthernGrove","BarrenWastelands","HiddenCityOfLarox","LostLands"]'
-NEWL = '["EnchantedForest","TheGoldenCity","TheDesert","BlackwaterPort","EternalBattlefield","ObsidianMines","FrostbitePeaks","HiddenCityOfLarox","BarrenWastelands","TheSouthernGrove","LostLands"]'
-rep(OLDL, NEWL, 2)
-RO = '["TheSlimePond","DivineArcheology","AncientGraveDigging","ImperialRescue","TheCultistRebels","TheDreadfulAscent","TheLostExpedition","CelestialMothership","SleepingPlanet","Kaunis","TheTower","TheDireDescent"]'
-RN = '["TheSlimePond","DivineArcheology","ImperialRescue","AncientGraveDigging","TheCultistRebels","TheDreadfulAscent","CelestialMothership","TheLostExpedition","SleepingPlanet","Kaunis","TheDireDescent","TheTower"]'
-rep(RO, RN, 2)
 
 # ---- no wandering merchant gift, no Blight monsters, traps scale with the dungeon
 rep('c2Event(){let r=rnd4();if(r<.3){', 'c2Event(){let r=.3+rnd4()*.7;if(r<.3){')

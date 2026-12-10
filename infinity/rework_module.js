@@ -13,8 +13,8 @@ function __lootRec(id){let g=ctx.game,it=D.items[id];if(!it||!known(id))return""
    Points: +1 for every 15 levels above level 50, counting every tier (an ascended hero counts its earlier 90 levels). */
 var DOC_FIRST=50,DOC_STEP=15;
 function __docOK(a){return!!a&&(!!a.ascended||(a.def?.tier!=null&&a.def.maxLevel>DOC_FIRST))}
-function __absLv(a){let t=a.def?.tier;return t==null?0:(a.ascended?90:0)+10*(t-1)+a.level}
-function __docPts(a){return Math.max(0,Math.floor((__absLv(a)-DOC_FIRST)/DOC_STEP))}
+function __absLv(a){let t=a.def?.tier;if(t==null)return 0;let s=a.ascended?300:0;for(let k=6;k<t;k++)s+=10*k;return s+a.level}
+function __docPts(a){return Math.max(0,Math.floor(__absLv(a)/DOC_STEP))}
 /* Loyalty Points details in the Doctrine window. */
 function __ascInfo(a,pts){if(pts==null||a.doctrine.cls==="EmptyDoctrine")return"";let g=ctx.game,lv=__docPts(a),q=g.heroLP(a),sp=lv+q-pts;return`<div class="ascinfo"><div class="dim">Doctrine points: ${pts} left, ${sp} spent | Levels ${lv} (1 per ${DOC_STEP} levels above ${DOC_FIRST}) + College ${q}/${MAX_LP}</div></div>`}
 /* The Tower Vaults opens when The Deep Core (The Dire Descent) is cleared. */
