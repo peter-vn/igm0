@@ -221,6 +221,9 @@ for r in list(d['recipes']):
 d['items'].extend(made)
 print('reforged variants', len(made))
 d['rework'] = {"mf": mf, "df": df, "ef": ef, "order": NEW, "raids": {r: list(v) for r, v in RAID_NEW.items()}}
+import expansion
+print('expansion', expansion.apply(d, rank_old, d['rework']))
+_GR = d['rework'].pop('_gear_rank')
 raw = json.dumps(d, separators=(',', ':')).encode()
 name = 'data-' + hashlib.sha256(raw).hexdigest()[:8] + '.json'
 root = os.path.join(D, '..')
@@ -238,3 +241,5 @@ if os.environ.get('RW_DUMP'):
     ro = make_rank({a: i + 1 for i, a in enumerate(OLD)}); rn = make_rank({a: i + 1 for i, a in enumerate(NEW)})
     json.dump({i: rn(i) for i in I}, open(os.environ['RW_DUMP'] + '/ranks_new.json', 'w'))
     json.dump({i: ro(i) for i in I}, open(os.environ['RW_DUMP'] + '/ranks_old.json', 'w'))
+    rx = {i: ro(i) for i in I}; rx.update(_GR)
+    json.dump(rx, open(os.environ['RW_DUMP'] + '/ranks_x.json', 'w'))

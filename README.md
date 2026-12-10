@@ -1,12 +1,26 @@
 # IGM Rework
 
-Bản làm lại lộ trình của IGM Infinity (dựng trên **Circle 2 C2-0.29**): cùng thế giới và **thứ tự dungeon, raid gốc**, nhưng level, exp, item và độ khó quái được chỉnh lại.
+Bản làm lại lộ trình của IGM Infinity (dựng trên **Circle 2 C2-0.29**): cùng thế giới, lộ trình gốc được kéo dài thêm 11 dungeon và 4 raid mới, level, exp, item và độ khó quái được chỉnh lại.
+
+## Bản mở rộng (Rework 0.2)
+
+- **Lộ trình tuyến tính 22 dungeon.** Giữa hai vùng cũ có một "vùng chuyển tiếp"; vùng cũ mở vùng chuyển tiếp ở đúng mốc cũ (80/100 phòng), vùng chuyển tiếp mở vùng kế tiếp ở phòng 60:
+  Elderwood → **Witherbloom Hollow** → Sha'huri Dunes → **The Glass Flats** → Ashen Field → **The Pilgrims' Road** → Gilded Capital → **The Undercroft** → Drowned Port → **The Rime Fjord** → Shattered Peaks → **The Emberfrost Chasm** → Hollow Deep → (Second Ascent) → Quaking Grove → **The Cinder Thicket** → Burning Plains → **Starfall Crater** → Shifting City → **The Mirror Quarter** → Molten Valley → (Deep Core) → **The Sunless Rift** → **The Hollow Crown** → **The Mirror Throne** (raid cuối).
+- **Quái vùng chuyển tiếp** là họ hàng đổi màu của quái hai vùng hai bên, chỉ số (HP, sát thương, exp) lấy trung bình nhân giữa mức điển hình (trung vị) của hai vùng, nên mỗi vùng là một bậc thang giữa hai vùng cũ. Hai vùng hậu truyện mạnh hơn Molten Valley ×1,35 và ×1,75; Hollow Crown có thêm "Fallen" adventurer (dùng sprite class hero).
+- **4 raid mới:** The Rotroot Heart (Witherbloom 120, 5 hero), The Drowned Vault (Undercroft 120, 8 hero), The Fallen Observatory (Starfall Crater 120, 8 hero), The Mirror Throne (Hollow Crown 100, 14 hero, epic raid: chinh phục một lần, không vô hạn). Boss mỗi raid rơi một unique: Rotroot Circlet, Drowned Captain's Cutlass, Starfall Staff, Crown of Reflections.
+- **Item mới (143):** mỗi vùng mới có 2 nguyên liệu và một bộ trang bị chế tạo (vũ khí 4 loại, giáp 3 loại, phụ kiện) — bản đổi màu của trang bị vùng phía trước, yếu hơn khoảng 10% để làm cầu nối; bộ của hai vùng hậu truyện mạnh hơn trang bị Molten Valley ×1,3 và ×1,65. Dùng lại sprite chưa dùng: Throwing Knives, Throwing Axe. Merchant bán nguyên liệu và trang bị của vùng mới.
+- **Sự kiện tìm kiếm riêng** mỗi vùng: bẫy theo Con/Dex/Int, suối hồi máu, bào tử độc, gió thủy tinh, lời nguyền, phúc lành (Inspire, Regeneration), bóng tối (Undercroft 35%, Sunless Rift 60%).
+- **Ảnh:** dungeon/raid mới dùng lại ảnh nền cũ qua CSS filter (`D.rw.art`); quái và item dùng sprite cũ với khóa `sprite~r<hue>s<sat>b<bright>`. Thẻ dungeon nào không có ảnh "summary" giờ hiện ảnh nền khu đó.
+- **Thành tựu mới:** Rotroot, Count Them All, Way Home, Sunless, The Hollow King.
+- **Sửa lỗi Doctrine/Loyalty:** trước đây Loyalty Points tính chung theo College (một hero làm quest, mọi hero cùng doctrine đều được cộng). Giờ mỗi hero có quest College riêng, và quest chỉ tiến khi chính hero đó trong đội làm. Lần tải đầu, mỗi hero giữ mức College đang có làm LP riêng.
+- Save cũ: các vùng mới tự mở theo tiến độ đã có (ví dụ đã qua phòng 100 Sha'huri Dunes thì The Glass Flats mở ngay).
+- Sinh dữ liệu: `infinity/expansion.py` (gọi từ `rework_data.py`).
 
 ## Thay đổi so với bản Infinity
 
 - **Level và class:** class max level nhân đôi (10, 20, … 90), đổi class mỗi 10 level; mỗi level +1 chỉ số chính (kiếm Con, gậy Int, cung và dao Dex). Exp mỗi level chỉ còn khoảng 30% đường cong cũ (`0,15 × exp cũ(level/2)`, tối thiểu 5), để cả tier (gấp đôi số level) vẫn lên class nhanh hơn bản gốc — class mới mang kỹ năng mới nên cần đến sớm.
 - **Doctrine:** mở khi hero chuyển lên tier 6 (sau mốc level 50; level về 1), hoặc đã Ascend. Cứ 15 level tính từ lúc mở được +1 điểm, **cộng dồn qua các tier**: chuyển tier chỉ đưa level về 1, điểm đã có được giữ lại (tier 6 level 60 = 4 điểm; tier 7 level 1 vẫn 4 điểm, level 15 = 5 điểm). Hero đã Ascend được tính thêm 300 level của tier 6–9.
-- **Thứ tự dungeon:** giữ nguyên bản gốc: Elderwood, Sha'huri Dunes, Ashen Field, Gilded Capital, Drowned Port, Shattered Peaks, Hollow Deep, Quaking Grove, Burning Plains, Shifting City, Molten Valley. Second Ascent (raid) vẫn mở dungeon sau Hollow Deep.
+- **Thứ tự dungeon gốc** (các vùng mới chen vào giữa, xem trên): Elderwood, Sha'huri Dunes, Ashen Field, Gilded Capital, Drowned Port, Shattered Peaks, Hollow Deep, Quaking Grove, Burning Plains, Shifting City, Molten Valley. Second Ascent (raid) vẫn mở dungeon sau Hollow Deep.
 - **Raid** ở đúng dungeon của chính nó như bản gốc: Slime Court (Elderwood 150), Empty Pyramid (Sha'huri Dunes 150), Restless Catacombs (Ashen Field 150), Last Coronation (Gilded Capital 150), Titan Foundry (Shattered Peaks 150), Second Ascent (Hollow Deep 100), Endless Portal (Hollow Deep 220), Cleansing Flagship (Burning Plains 180); Deep Core, Waking Planet, Kaunis Reborn mở từ Molten Valley (100); Tower Vaults mở khi clear Deep Core.
 - **Cân bằng:** quái của mọi dungeon và raid giữ chỉ số gốc ×1,5 (HP, sát thương, bẫy); exp nhận từ quái giữ như gốc. Trang bị được nhân theo mức hero mạnh hơn ở mỗi tier. Có thể đổi hệ số ở `MF_K` trong `infinity/rework_data.py`.
 - **Item mới (273):** mỗi trang bị chế được có bản "reforged" (Crimson, Verdant, Azure, Violet, Jade, Amber, Rose, Frostbound) mạnh hơn khoảng 15%, dùng lại sprite gốc nhưng đổi màu bằng CSS (`image` dạng `sprite~h<hue>s<sat>`). Công thức: trang bị gốc + nửa số nguyên liệu nhiều nhất của công thức gốc.
