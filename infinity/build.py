@@ -29,7 +29,7 @@ rep('content="Guild Master">', 'content="IGM Rework">')
 rep('g.storage.removeItem("igm_web_save_v1")', 'g.storage.removeItem(SAVE_KEY)')
 rep('esum=(u,k)=>equip(u).reduce((s,e)=>s+(typeof e.stats?.[k]=="number"?e.stats[k]:0),0)',
     '__es1=(e,k)=>{if(!e)return 0;let v=e.stats?.[k];return typeof v=="number"?v:0},esum=(u,k)=>u.kind==="adv"?__es1(u.weapon,k)+__es1(u.armor,k)+__es1(u.accessory,k):0')
-rep('tick(){if(this.exploringIds.length){', 'tick(){__setScale(this);try{return this.__tick()}finally{__MF=1,__EF=1}}__tick(){if(this.exploringIds.length){')
+rep('tick(){if(this.exploringIds.length){', 'tick(){__setScale(this);try{return this.__tick()}finally{__MF=1,__DF=1,__EF=1}}__tick(){if(this.exploringIds.length){')
 rep('function makeEnemy(cls){let def=D.enemies[cls];if(!def)throw new Error("No enemies "+cls);', 'function makeEnemy(cls){let def=D.enemies[cls];if(!def)throw new Error("No enemies "+cls);def=__scaleDef(def);')
 rep('function c2xAutoMW(g){let A=g.c2x?.auto;return!!A&&(A.sell>0||A.craft)}', 'function c2xAutoMW(g){return!1}')
 rep('(c2xTwS(g),c2xAuto(g))', '(c2xTwS(g),__towerOpen(g))')
@@ -131,7 +131,7 @@ rep(RO, RN, 2)
 rep('c2Event(){let r=rnd4();if(r<.3){', 'c2Event(){let r=.3+rnd4()*.7;if(r<.3){')
 rep('function c2Mk(c){let v=C2VAR[c];return makeEnemy(v&&rnd4()<.35?v:c)}', 'function c2Mk(c){return makeEnemy(c)}')
 rep('this.trapEncounter(key,a.stat,a.difficulty,a.damage,a.magic):this.trap(a)',
-    'this.trapEncounter(key,a.stat,a.difficulty,Math.round(a.damage*__MF),a.magic):this.trap({...a,damage:Math.round(a.damage*__MF)})')
+    'this.trapEncounter(key,a.stat,a.difficulty,Math.round(a.damage*__DF),a.magic):this.trap({...a,damage:Math.round(a.damage*__DF)})')
 
 # ---- raids: The Tower opens when The Dire Descent is cleared; the others open through the unlocks in the data
 rep('for(let id of C2X_RAID3){let a=D.areas[id];a&&(a.adventurersNumber=8,a.unlocks=[{area:"TheDireDescent",progress:7}])}let LL=D.areas.LostLands;LL&&(LL.unlocks=(LL.unlocks??[]).filter(u=>u.area!=="TheDireDescent").concat(C2X_RAID3.map(id=>({area:id,progress:100}))));D.areas.TheDireDescent&&(D.areas.TheDireDescent.unlocks=[])}',

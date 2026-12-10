@@ -114,21 +114,37 @@ S_old = [interp(C_OLD, TIER_SLOT[s]) + W[s] for s in range(11)]
 r_slot = [ratio_t(TIER_SLOT[s]) for s in range(11)]
 lvl = lambda s: 5 * TIER_SLOT[s] - 2.5
 need = lambda L: (3 + L ** 1.4) * 10 * L ** 1.4
+MF_K = 1.5
 def factors(old_slot, new_slot):
     o, j = int(old_slot) - 1, int(new_slot) - 1
-    m = r_slot[j] * S_old[j] / S_old[o]
+    m = MF_K * S_old[j] / S_old[o]     # monsters follow the power of the slot they now stand in, x1.5 over the old game
     e = max(.3, min(3.0, need(lvl(j)) / need(lvl(o))))
     return round(m, 3), round(e, 3)
 
-mf, ef = {}, {}
+mf, df, ef = {}, {}, {}
 for a in OLD:
-    mf[a], ef[a] = factors(slot_old[a], slot_new[a])
+    ef[a] = 1.0
 for r, o in RAID_OLD_SLOT.items():
-    mf[r], ef[r] = factors(o, RAID_NEW_SLOT[r])
-# monsters: a flat x1.5 in every dungeon; raids sit with their own dungeon again, so they get the same x1.5
-DUNGEON_MF = 1.5
-for a in list(OLD) + list(RAID_OLD_SLOT):
-    mf[a] = DUNGEON_MF
+    ef[r] = factors(o, RAID_NEW_SLOT[r])[1]
+# monsters: the dungeon standing in slot j gets the hit points and the damage that the old game's slot-j dungeons typically
+# had, x1.5. hp and damage are tuned separately, so a tanky or a glassy dungeon does not break the progression.
+# mf scales hp, df scales damage (min and max, traps). Typical values: KAPPA_X x the old hero power S_old of the slot.
+areas0 = {a['id']: a for a in d['areas']}
+def mean_stats(area):
+    es = [E[p] for p in areas0[area]['enemyPool'] if p in E and not p.endswith('Blight')]
+    return statistics.mean(e['hp'] for e in es), statistics.mean((e['minDamage'] + e['maxDamage']) / 2 for e in es)
+KAPPA_H = statistics.median(mean_stats(a)[0] / S_old[i] for i, a in enumerate(OLD))
+KAPPA_D = statistics.median(mean_stats(a)[1] / S_old[i] for i, a in enumerate(OLD))
+for a in OLD:
+    h, dm = mean_stats(a); s = S_old[slot_new[a] - 1]
+    mf[a] = round(MF_K * KAPPA_H * s / h, 3); df[a] = round(MF_K * KAPPA_D * s / dm, 3)
+# fine tuning from the headless simulation (sim.py): dungeons whose monsters carry strong abilities that the plain
+# hp and damage averages do not show are scaled down until the test team wipes about as often as in the old game
+TUNE = {"TheGoldenCity": .68, "TheDesert": 1.0, "BlackwaterPort": .77, "EternalBattlefield": .4}
+for a, k in TUNE.items():
+    mf[a] = round(mf[a] * k, 3); df[a] = round(df[a] * k, 3)
+for r, o in RAID_OLD_SLOT.items():          # raids keep their own monsters: moved by the slot change only, x1.5
+    mf[r] = df[r] = factors(o, RAID_NEW_SLOT[r])[0]
 # experience: a dungeon in slot j pays the same exp per kill (average of its monsters x EXP_K of the game code)
 # as the dungeon that used to stand in slot j; the lower exp curve then gives the faster levelling.
 EXP_K = {"TheGoldenCity": 1.05, "BlackwaterPort": 1.05, "FrostbitePeaks": .85, "ObsidianMines": 1.15, "TheSouthernGrove": 1.05,
@@ -211,7 +227,7 @@ for r in list(d['recipes']):
     d['recipes'].append({"result": y['id'], "ingredients": [{"item": x['id'], "n": 1}, {"item": big['item'], "n": max(2, -(-big['n'] // 2))}]})
 d['items'].extend(made)
 print('reforged variants', len(made))
-d['rework'] = {"mf": mf, "ef": ef, "order": NEW, "raids": {r: list(v) for r, v in RAID_NEW.items()}}
+d['rework'] = {"mf": mf, "df": df, "ef": ef, "order": NEW, "raids": {r: list(v) for r, v in RAID_NEW.items()}}
 raw = json.dumps(d, separators=(',', ':')).encode()
 name = 'data-' + hashlib.sha256(raw).hexdigest()[:8] + '.json'
 root = os.path.join(D, '..')
@@ -220,8 +236,8 @@ open(os.path.join(root, name), 'wb').write(raw)
 print(name)
 print('C_OLD', [round(x, 1) for x in C_OLD]); print('C_NEW', [round(x, 1) for x in C_NEW])
 print('W', W); print('r_slot', [round(x, 2) for x in r_slot])
-for a in NEW: print(f'{a:20} old {slot_old[a]:2} new {slot_new[a]:2} mf {mf[a]:5} ef {ef[a]:5}')
-for r in RAID_OLD_SLOT: print(f'{r:20} old {RAID_OLD_SLOT[r]:2} new {RAID_NEW_SLOT[r]:2} mf {mf[r]:5} ef {ef[r]:5}')
+for a in NEW: print(f'{a:20} old {slot_old[a]:2} new {slot_new[a]:2} mf {mf[a]:5} df {df[a]:5} ef {ef[a]:5}')
+for r in RAID_OLD_SLOT: print(f'{r:20} old {RAID_OLD_SLOT[r]:2} new {RAID_NEW_SLOT[r]:2} mf {mf[r]:5} df {df[r]:5} ef {ef[r]:5}')
 print('items scaled', len(CHG), 'median g', statistics.median(x[3] for x in CHG))
 
 if os.environ.get('RW_DUMP'):

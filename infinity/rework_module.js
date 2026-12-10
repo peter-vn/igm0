@@ -1,9 +1,9 @@
 /* ===== IGM Rework module: per-dungeon difficulty scaling and small helpers ===== */
-var __MF=1,__EF=1;
+var __MF=1,__DF=1,__EF=1;
 function __main(u){let w=u.def.weaponType;return w==="type_sword"?"con":w==="type_staff"?"int":"dex"}
 /* The data file carries D.rw = {mf:{areaId:x}, ef:{areaId:x}}: monster HP/damage factor and experience factor of each area at its place in the new order. */
-function __setScale(a){let r=D.rw??{};__MF=r.mf?.[a.id]??1,__EF=r.ef?.[a.id]??1}
-function __scaleDef(def){return __MF===1&&__EF===1?def:{...def,hp:Math.max(1,Math.round(def.hp*__MF)),minDamage:Math.round((def.minDamage??0)*__MF),maxDamage:Math.round((def.maxDamage??0)*__MF),exp:Math.round((def.exp??0)*__EF)}}
+function __setScale(a){let r=D.rw??{};__MF=r.mf?.[a.id]??1,__DF=r.df?.[a.id]??__MF,__EF=r.ef?.[a.id]??1}
+function __scaleDef(def){return __MF===1&&__DF===1&&__EF===1?def:{...def,hp:Math.max(1,Math.round(def.hp*__MF)),minDamage:Math.round((def.minDamage??0)*__DF),maxDamage:Math.round((def.maxDamage??0)*__DF),exp:Math.round((def.exp??0)*__EF)}}
 var itemTypeLabel=it=>{let k=it.type==="weapon"?it.weaponKind&&"type_"+it.weaponKind:it.type==="armor"?it.armorKind&&"type_armor_"+it.armorKind:"";return k&&D.strings[k]||String(it.type).toUpperCase()};
 function __collegeMigrate(g,sq){let Q=g.quests,H=sq?.hero;if(!H||!Object.keys(H).length)return;for(let h of Object.values(H)){let l=Q.lp[h.doc];l&&(h.level>l.level||h.level===l.level&&h.progress>l.progress)&&(l.level=Math.min(MAX_LP,h.level),l.progress=h.level>=MAX_LP?0:h.progress)}Q.hero={};if(DOCTRINES.every(d=>!(Q.lists[d]??[]).length)){let k=Q.kings;Q.extract(g.advs,g.difficulty()),Q.kings=k}}
 
