@@ -20,8 +20,8 @@ rep('.dim { color: var(--dim); }', '.dim { color: var(--dim); }\n.igrid > .dim {
 rep('src=IMGS()[image];return src?`<span class="sp-img"><img src="${src}" alt=""></span>`',
     'src=IMGS()[String(image).split("~")[0]],tf=__tf(image);return src?`<span class="sp-img"><img src="${src}"${tf?` style="filter:${tf}"`:""} alt=""></span>`')
 # Evo34 Vial removed
-rep('Evo34Vial:2500,Intercession:2500', '')
-rep('"Evo23Vial","Evo34Vial","Intercession"]', '"Evo23Vial"]')
+rep('Evo34Vial:2500,', '')
+rep('"Evo23Vial","Evo34Vial","Intercession"]', '"Evo23Vial","Intercession"]')
 rep('"Evo23Vial","Evo23Vial2","Evo34Vial"].includes(id)', '"Evo23Vial","Evo23Vial2"].includes(id)')
 rep('Evo12 and Evo34 Vials and Intercession 2,500', 'Evo12 Vial and Intercession 2,500')
 
@@ -127,9 +127,9 @@ rep('let paragon=a.ascended;this.interruptExploration(a.id);let to=this.ascendTa
     'a.ascended=!0;return a.hp=maxHp(a),this.quests.seen||this.extractQuests(),this.world().ach("ASCENDED"),ok()}')
 rep('Only a level 45 adventurer of a final class can ascend.', 'Only a level 90 hero of a final class can ascend, and only once.')
 rep('row(D.advs[g.ascendTarget(a)]?.image,D.advs[g.ascendTarget(a)]?.name??"",`data-act="ascend" data-id="${a.id}"`,!0)', 'row(a.def.image,"Ascend",`data-act="ascend" data-id="${a.id}"`,!0)')
-rep('Paragon 1 and 2: an ascended level 45 hero of a final class ascends again (Intercession). Base stats x1.5 after the ascension, then x1.61 at Paragon 1 and x1.74 at Paragon 2; each rank also gives +25% doctrine bonuses, +9% damage dealt and -8% damage taken. Tap the Paragon label in the hero dialog for the totals.', 'There is no ascension and no Paragon: stats come from levels, gear, traits, doctrine and potions.')
-rep('Intercession ascends without resetting the level; on an ascended hero it gives the next Paragon rank, also without reset. The Paragon Writ was merged into it.', 'Ascension, Paragon and Intercession were removed: a stored Intercession is refunded as 2,500 gems.')
-rep('Paragon: two ranks after the ascension (see Progression).', 'No ascension or Paragon (see Progression).')
+rep('Paragon 1 and 2: an ascended level 45 hero of a final class ascends again (Intercession). Base stats x1.5 after the ascension, then x1.61 at Paragon 1 and x1.74 at Paragon 2; each rank also gives +25% doctrine bonuses, +9% damage dealt and -8% damage taken. Tap the Paragon label in the hero dialog for the totals.', 'Intercession: one use per hero, +20% HP, Constitution, Dexterity and Intelligence (gold border). There is no ascension and no Paragon.')
+rep('Intercession ascends without resetting the level; on an ascended hero it gives the next Paragon rank, also without reset. The Paragon Writ was merged into it.', 'Ascension and Paragon were removed; Intercession now gives the +20% above.')
+rep('Paragon: two ranks after the ascension (see Progression).', 'Intercession: +20% stats, once per hero (see Progression).')
 rep('PARAGON={asc:1.5,mult:[1,1.07,1.16],step:.05,max:2,lp:0,crit:0,critDmg:0,dmg:.09,dr:.08,doc:.25}', 'PARAGON={asc:1.5,mult:[1],step:0,max:0,lp:0,crit:0,critDmg:0,dmg:0,dr:0,doc:0}')
 rep('delete this.items.ParagonScroll),', 'delete this.items.ParagonScroll),__dropInter(this),')
 rep('function makeAdv(cls,o={}){let def=D.advs[cls];', 'function makeAdv(cls,o={}){cls=__clsFix(cls);let def=D.advs[cls];')
@@ -201,7 +201,7 @@ rep('STORE_EXTRA={Evo01Vial:500,', 'STORE_EXTRA={')
 rep('Evo12Vial:2500,', '')
 rep('"EmberStrand","Evo01Vial","Evo12Vial"', '"EmberStrand"')
 rep('"Intercession","ParagonScroll","Evo01Vial","Evo12Vial"', '"Intercession","ParagonScroll"')
-rep('Evo01 and Evo23 Vials 500, Evo12 Vial and Intercession 2,500', 'Evo23 Vial 500')
+rep('Evo01 and Evo23 Vials 500, Evo12 Vial and Intercession 2,500', 'Evo23 Vial 500 and Intercession 2,500')
 _old = ('let MAIN=["BOOKWORM","BRUTE","FERAL"],base=String(a.traitCommon??"").replace("_PLUS","");if(itemId==="Evo01Vial"){if(!MAIN.includes(choice)||choice===a.traitCommon)return fail("Choose a different main trait.");if(a.traitRare===choice+"_PLUS")return fail(\'The rare trait is already its "+" version.\');a.traitCommon=choice}else if(itemId==="Evo12Vial"){if(!MAIN.includes(a.traitCommon))return fail(a.traitCommon?.endsWith("_PLUS")?\'The main trait is already "+".\':"The adventurer has no main trait yet (use an Evo01 Vial first).");if(a.traitRare===base+"_PLUS")return fail(\'The rare trait is already that "+" trait.\');a.traitCommon=base+"_PLUS"}else if(itemId==="Evo23Vial"||itemId==="Evo23Vial2"){')
 rep(_old, 'if(itemId==="Evo23Vial"||itemId==="Evo23Vial2"){')
 rep('a.traitRare=choice,a.traitRarePlus=!1}else if(itemId==="Evo34Vial"){if(!a.traitRare)return fail("The adventurer has no rare trait yet.");if(a.traitRarePlus)return fail(\'The rare trait is already "+".\');a.traitRarePlus=!0}else return fail("Not a vial.")',
@@ -228,6 +228,12 @@ rep('data-8ac66a83.json', 'data-'+DH+'.json', 2)
 rep('ascMul=u=>u.ascended?(PARAGON.asc??1.5)*(PARAGON.mult?.[u.paragon??0]??Math.pow(1+PARAGON.step,u.paragon??0)):1', 'ascMul=u=>1')
 rep('if(!a.ascended)return Math.trunc(pre+1e-9);', 'return Math.trunc(pre+1e-9);')
 rep('"Ascension needs x1.5 experience per level (original x2).",', '')
+# Rework 0.8d: Intercession = one-time +20% HP/Con/Dex/Int per hero (gold border via the old "ascended" flag)
+rep('function stat(u,s){if(u.kind==="enemy")return u.def[s]??0;', 'function __stat0(u,s){if(u.kind==="enemy")return u.def[s]??0;')
+rep("""a.ascended?(a.paragon??0)>=PARAGON.max?fail(`Paragon ${PARAGON.max} is the highest rank.`):(a.paragon=(a.paragon??0)+1,a.hp=maxHp(a),this.removeItem("Intercession",1),ok()):(a.ascended=!0,a.hp=maxHp(a),this.removeItem("Intercession",1),this.quests.seen||this.extractQuests(),ok())""",
+    """a.ascended?fail("This hero already used an Intercession."):(a.ascended=!0,a.hp=maxHp(a),this.removeItem("Intercession",1),this.quests.seen||this.extractQuests(),ok())""")
+rep("""ask(ad?.ascended?`${ad.nick} gains Paragon ${(ad.paragon??0)+1} without resetting the level?`:`Ascend ${ad?.nick??""} without resetting the level?`,()=>{let was=ad?.ascended;res(g.useIntercession(adv),was?"Paragon rank gained.":"Ascended!")""",
+    """ask(`Use Intercession on ${ad?.nick??""}?\\n\\nHP, Constitution, Dexterity and Intelligence +20%. One use per hero.`,()=>{res(g.useIntercession(adv),"Intercession granted!")""")
 open(os.path.join(D,'..','index.html'), 'w', encoding='utf-8').write(s)
 print('ok', len(s))
 

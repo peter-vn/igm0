@@ -1,6 +1,6 @@
 // Offline shell for IGM Rework.
 // index.html: network first (updates arrive at once), cache when offline. Hashed assets (data-*.json, img/sprites-*): cache first, they never change.
-const C = "igmi-0027", ASSETS = ["data-20e3e09d.json", "img/sprites-5b028ec0.json", "img/sprites-bdb3dfd5.wasm"];
+const C = "igmi-0028", ASSETS = ["data-7914ccaf.json", "img/sprites-5b028ec0.json", "img/sprites-bdb3dfd5.wasm"];
 const KEY = (r) => (r.mode === "navigate" ? "./index.html" : r);
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(C).then((c) => c.addAll(["./index.html", "./manifest.webmanifest", "./icon-192.png", ...ASSETS.map((a) => "./" + a)]).catch(() => {})).then(() => self.skipWaiting()));
