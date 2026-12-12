@@ -33,12 +33,13 @@ function __atn(id){return D.rw?.art?.[id]?" tnt":""}
 function __installExt(){let R=D.rw;if(!R?.ext)return;for(let z of R.ext){let id=z.id;if(z.kind==="dungeon")ENCOUNTER_SCALE[id]=z.enc,EXP_K[id]=z.expk,C2_DUN[id]=1,C2_EVT[id]=1,SCRIPTS[id]=plain();else{let r=R.raids2?.[id];r&&(SCRIPTS[id]=raid({last:r.last,completeAt:r.completeAt,sigLast:r.sigLast,roll:r.roll,enc:r.enc,darkness:r.dark?()=>r.dark:void 0,trigger(a,k){k==="kill_"+r.boss&&r.ach&&a.ach(r.ach)}}))}}if(R.raidOrder)RAID_ORDER.length=0,RAID_ORDER.push(...R.raidOrder),RAID_ORDER2.length=0,RAID_ORDER2.push(...R.raidOrder)}
 function __unlockSweep(g){for(let a of Object.values(g.areas))if(a.unlocked)for(let u of a.def.unlocks??[]){let t=g.areas[u.area];t&&!t.unlocked&&a.maxProgress>=u.progress&&(t.unlocked=!0,t.tries=!0)}}
 function __rp(u,t){return u.traitRare===t&&!!u.traitRarePlus}
-function __raceOf(a){let t=String(a.traitCommon??"").replace("_PLUS",""),w=a.def?.weaponType,i=a.id>0?a.id:0;if(t==="BRUTE"||t==="ENT")return"DWARF";if(t==="FERAL")return"ELF";if(t==="BOOKWORM")return"HUMAN";return w==="type_bow"?"ELF":w==="type_dagger"?"HOBBIT":w==="type_staff"?(i%2?"HUMAN":"ELF"):(i%2?"HUMAN":"DWARF")}
+function __raceOf(a){let t=String(a.traitCommon??"").replace("_PLUS",""),w=a.def?.weaponType,i=a.id>0?a.id:0;if(t==="BRUTE"||t==="ENT")return"DWARF";if(t==="FERAL")return"ELF";if(t==="BOOKWORM")return"HUMAN";return w==="type_bow"?"ELF":w==="type_dagger"?"ELF":w==="type_staff"?(i%2?"HUMAN":"ELF"):(i%2?"HUMAN":"DWARF")}
 function __raceMigrate(g){for(let a of[...g.advs,...(g.tavern?.guests??[])])if(!RACES.includes(a.traitCommon)){a.traitCommon=__raceOf(a);a.traitRare&&RACE_PASS[a.traitCommon].includes(a.traitRare)&&(a.traitRare=null,a.traitRarePlus=!1)}}
 
-var RACE_BASE={COMMON:{},HUMAN:{con:1,int:1,dex:1},ELF:{dex:1,int:2},DWARF:{con:3},HOBBIT:{dex:2,int:1}},RACE_GAIN={COMMON:{},HUMAN:{con:.1,int:.1,dex:.1},ELF:{dex:.15,int:.15},DWARF:{con:.3},HOBBIT:{dex:.2,int:.1}};
+var RACE_BASE={COMMON:{},HUMAN:{},ELF:{},DWARF:{}},RACE_GAIN={COMMON:{},HUMAN:{},ELF:{},DWARF:{}},RACE_AFF={COMMON:{},HUMAN:{type_sword:1.15,type_dagger:1.15,type_staff:1.15},ELF:{type_dagger:1.3,type_bow:1.3,type_staff:1.3,type_sword:.85},DWARF:{type_sword:1.3,type_bow:1.3,type_staff:.85}};
 function __rb(u,s){return u.kind==="adv"?RACE_BASE[u.traitCommon]?.[s]??0:0}
-function __rg(u,s){return u.kind==="adv"?RACE_GAIN[u.traitCommon]?.[s]??0:0}
+/* Race aptitude: extra (or fewer) attribute points per level = (multiplier - 1) x the class growth weight of that attribute, summed over every level gained. */
+function __rg(u,s){return u.kind==="adv"?((RACE_AFF[u.traitCommon]?.[u.def.weaponType]??1)-1)*__gw(u,s):0}
 var HP_PER_STR=2,REGEN_PER_STR=.04,ARMOR_PER_AGI=.05;
 function extraAttack(u){return u.kind==="adv"&&!u.isMinion?Math.min(.4,stat(u,"dex")*.0025):0}
 
@@ -47,7 +48,7 @@ function __purgeGone(g){try{for(let k of Object.keys(g.items??{}))D.items[k]||de
 
 /* Test squad (codes "squad" = mid-game gear, "squadmax" = best gear): 8 heroes, one per race / class line, level 90%, ready to send. */
 function __testSquad(g,q){try{g.levels.quarters=Math.max(g.levels.quarters??0,20);g.levels.storage=Math.max(g.levels.storage??0,400);g.tutorial=Math.max(g.tutorial??0,99);
-let LINE=(q>=1?[["DWARF","DwarfKingUnderMountain"],["HUMAN","GondorHighKing"],["ELF","CelestialRain"],["HOBBIT","NightLament"],["ELF","StormSovereign"],["HUMAN","Archangel"],["HUMAN","BlackIdol"],["HUMAN","AngelOfWar"]]:[["DWARF","DwarfThunderer"],["HUMAN","GondorWardenWhiteCity"],["ELF","Hailstorm"],["HOBBIT","NightSpecter"],["ELF","ElementalMagus"],["HUMAN","WhiteElder"],["HUMAN","Lich"],["HUMAN","Templar"]]),
+let LINE=(q>=1?[["DWARF","DwarfKingUnderMountain"],["HUMAN","GondorHighKing"],["ELF","CelestialRain"],["ELF","NightLament"],["ELF","StormSovereign"],["HUMAN","Archangel"],["HUMAN","BlackIdol"],["HUMAN","AngelOfWar"]]:[["DWARF","DwarfThunderer"],["HUMAN","GondorWardenWhiteCity"],["ELF","Hailstorm"],["ELF","NightSpecter"],["ELF","ElementalMagus"],["HUMAN","WhiteElder"],["HUMAN","Lich"],["HUMAN","Templar"]]),
 TR=["TROLL_BLOOD","RUTHLESS","FOCUSED","NIMBLE","GIFTED","EMPATHETIC","CURSED","REACTIVE"],made=[];
 for(let i=0;i<LINE.length;i++){let[race,cls]=LINE[i];if(!D.advs[cls])continue;g.addGuest(cls,race,TR[i]);let r=g.hire(0);if(r&&r.ok===!1)break;let a=g.advs[g.advs.length-1];a.level=Math.max(1,Math.round(D.advs[cls].maxLevel*.9));
  let mk=a.def.weaponType==="type_sword"?"constitution":a.def.weaponType==="type_staff"?"intelligence":"dexterity";

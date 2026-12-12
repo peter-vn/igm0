@@ -5,11 +5,10 @@ import copy
 
 # ---------------------------------------------------------------- races + trait strings
 RACES = {
-    'COMMON': ('Human', 'Ordinary Men: no racial bonus. Their strength comes from class, gear and training.'),
-    'HUMAN': ('High Human', 'The Dúnedain, heirs of Númenor. +1 Con, Int and Dex at level 1, then +0.1 of each with every level (+9 each at level 90).'),
-    'ELF': ('Elf', 'The Firstborn. +1 Dex and +2 Int at level 1, then +0.15 Dex and Int with every level (+14 Dex and +15 Int at level 90).'),
-    'DWARF': ('Dwarf', 'Children of Durin. +3 Con at level 1, then +0.3 Con with every level (+29 Con at level 90).'),
-    'HOBBIT': ('Hobbit', 'The Halflings. +2 Dex and +1 Int at level 1, then +0.2 Dex and +0.1 Int with every level (+19 Dex and +9 Int at level 90).'),
+    'COMMON': ('Human', "Ordinary Men: no aptitude bonus or penalty. Their strength comes from class, gear and training."),
+    'HUMAN': ('High Human', "The Dúnedain: tanks, fighters, rogues and mages alike. Attributes grow 15% faster with swords, daggers and staffs; bows are average."),
+    'ELF': ('Elf', "The Firstborn: masters of the dagger, the bow and the spell. Attributes grow 30% faster with daggers, bows and staffs, and 15% slower with swords."),
+    'DWARF': ('Dwarf', "Children of Durin: born tanks and fighters. Attributes grow 30% faster with swords and bows, and 15% slower with staffs; daggers are average."),
 }
 # rare-trait renames (internal keys unchanged so saves keep working) -> (name, description-suffix or None)
 TRAIT_STR = {

@@ -93,7 +93,7 @@ NOTES = [
  "Warcraft III hero abilities (Rework 0.6): Dwarf line gets Bash (basic attacks can stun), Gondor Steward line gets Devotion Aura (+Defense to the party), Marksman line gets Trueshot Aura (+Dexterity to the party), Elementalist line gets Brilliance Aura (+mana gain). Auras need the hero alive in the fight. Attack speed from Dexterity now uses the original EXTRA_ATTACK end-of-turn action (the same one as Swift as the Mearas), at 0.25% per Dexterity. Armor from Agility is 0.05 Defense per Dexterity.",
  "Doctrines are renamed after Middle-earth peoples (Shadow, White Council, Durin, Valar, Shire, Lórien, Riders, Gondor); numbers are unchanged.",
  "Warcraft III attributes (Rework 0.4): Strength (Constitution) gives max HP and regeneration, Agility (Dexterity) gives armor and attack speed, Intelligence feeds mana regeneration, and the main attribute still sets the damage. Attack speed works as a chance for a second action in the same turn (0.25% per Dexterity, at most 40%).",
- "Middle-earth (Rework 0.3): every adventurer has a Race instead of a main trait; races never change and no class line is tied to a race (a Footman can be a Dwarf, an Elf, a Hobbit...). A race only gives attribute points like a Warcraft III hero: Human (no bonus), High Human (+1 Con/Int/Dex to start, +0.1 each per level), Elf (+1 Dex +2 Int, +0.15 Dex and Int per level), Dwarf (+3 Con, +0.3 Con per level), Hobbit (+2 Dex +1 Int, +0.2 Dex and +0.1 Int per level). The tavern rolls race and class independently.",
+ "Middle-earth (Rework 0.3): every adventurer has a Race instead of a main trait; races never change and no class line is tied to a race (a Footman can be a Dwarf, an Elf...). A race is an aptitude: it multiplies how fast all attributes grow per level for each weapon line. Human: no bonus or penalty. High Human: x1.15 with swords, daggers and staffs, x1.0 with bows. Elf: x1.3 with daggers, bows and staffs, x0.85 with swords. Dwarf: x1.3 with swords and bows, x1.0 with daggers, x0.85 with staffs. The tavern rolls race and class independently.",
  "Beast summons: the Despair spells of the Despair spells now call a beast the moment they hit (no more corpses): Hound of Huan, Beorn's Bear, Great Eagle, Mearas Steed and the Huorn. A summoner keeps one beast, the party at most 2 in a dungeon and 3 in a raid, and the call fades 25% of its HP per turn.",
  "Rare traits are random, open to every race, and can be changed with Evo23 Vials. Evo01, Evo12 and Evo34 Vials are gone. Cursed is now Ringbearer's Burden, Nocturnal is Starlit, Blessed is the Phial of Galadriel, Troll Blood is Kingsfoil, Dragon Blood is Mithril Weave and Intimidating is Strider's Presence.",
  "Classes follow the lore: the Death Knight, Demon and Balrog lines are closed to new heroes (heroes already in them can continue) and many classes were renamed (Burglar, Rangers, Rohan riders, Istari, Knights of Dol Amroth...). Two new lines: the Dwarven Mountain King (Guard): Storm Bolt, Thunder Clap and Avatar; and the Steward of Gondor (Knight): Banner of Gondor, Shield of Gondor and Return of the King.",
@@ -176,7 +176,7 @@ rep('let LL=g.areas.LostLands,DD=g.areas.TheDireDescent;if(LL&&(LL.maxProgress>=
 
 # ================= Rework 0.3: races (replace the main trait), lore traits, vials =================
 rep('TRAIT_MULT={BOOKWORM:{int:1.1},FERAL:{dex:1.1},BRUTE:{con:1.1},BOOKWORM_PLUS:{int:1.15},FERAL_PLUS:{dex:1.15},BRUTE_PLUS:{con:1.15}}',
-    'RACES=["COMMON","HUMAN","ELF","DWARF","HOBBIT"],RACE_PASS={COMMON:[],HUMAN:[],ELF:[],DWARF:[],HOBBIT:[]},TRAIT_MULT={}')
+    'RACES=["COMMON","HUMAN","ELF","DWARF"],RACE_PASS={COMMON:[],HUMAN:[],ELF:[],DWARF:[]},TRAIT_MULT={}')
 rep('rare=(u,t)=>u.kind==="adv"&&u.traitRare===t,', 'rare=(u,t)=>u.kind==="adv"&&(u.traitRare===t||RACE_PASS[u.traitCommon]?.includes(t)===!0),')
 rep('(u.kind==="adv"&&u.traitRare==="GIFTED"?base+(u.traitRarePlus?3:2):base)', '(rare(u,"GIFTED")?base+(__rp(u,"GIFTED")?3:2):base)')
 rep('(rare(u,"REACTIVE")?u.traitRarePlus?.2:.1:0)', '(rare(u,"REACTIVE")?__rp(u,"REACTIVE")?.2:.1:0)')
@@ -189,11 +189,11 @@ rep('rare(u,"DRAGON_BLOOD")&&(r+=Math.round((Math.floor(u.def.maxLevel/10)+(u.as
 rep('att.kind==="adv"&&att.traitRare==="FOCUSED"&&(hit+=att.traitRarePlus?.25:.15)', 'rare(att,"FOCUSED")&&(hit+=__rp(att,"FOCUSED")?.25:.15)')
 # tavern: race and class are rolled independently (any class can be any race)
 rep('let r=Math.random(),cls=r<.25?"Footman":r<.5?"Rogue":r<.75?"Archer":"Apprentice",rc=Math.random(),common=rc<2/15?"BOOKWORM":rc<4/15?"BRUTE":rc<6/15?"FERAL":null,rr=Math.random(),rare2=rr<RARE_TRAITS.length/70?RARE_TRAITS[Math.floor(rr*70)]:null;return rare2&&common&&rare2.replace("_PLUS","")===common&&(rare2=null),this.addGuest(cls,common,rare2)}',
-    'let rc=Math.random(),common=rc<.3?"COMMON":rc<.45?"HUMAN":rc<.65?"ELF":rc<.85?"DWARF":"HOBBIT",r=Math.random(),cls=["Footman","Rogue","Archer","Apprentice"][Math.floor(r*4)],rr=Math.random(),rare2=rr<RARE_TRAITS.length/70?RARE_TRAITS[Math.floor(rr*70)]:null;return rare2&&RACE_PASS[common].includes(rare2)&&(rare2=null),this.addGuest(cls,common,rare2)}')
+    'let rc=Math.random(),common=rc<.3?"COMMON":rc<.5?"HUMAN":rc<.75?"ELF":"DWARF",r=Math.random(),cls=["Footman","Rogue","Archer","Apprentice"][Math.floor(r*4)],rr=Math.random(),rare2=rr<RARE_TRAITS.length/70?RARE_TRAITS[Math.floor(rr*70)]:null;return rare2&&RACE_PASS[common].includes(rare2)&&(rare2=null),this.addGuest(cls,common,rare2)}')
 rep('this.addGuest("Footman",null)', 'this.addGuest("Footman","DWARF")', 2)
 rep('this.addGuest("LightDisciple","BOOKWORM")', 'this.addGuest("LightDisciple","HUMAN")')
 rep('this.addGuest("Archer","FERAL")', 'this.addGuest("Archer","ELF")')
-rep('ALPHA_MAIN={type_sword:"BRUTE_PLUS",type_staff:"BOOKWORM_PLUS",type_bow:"FERAL_PLUS",type_dagger:"FERAL_PLUS"}', 'ALPHA_MAIN={type_sword:"DWARF",type_staff:"HUMAN",type_bow:"ELF",type_dagger:"HOBBIT"}')
+rep('ALPHA_MAIN={type_sword:"BRUTE_PLUS",type_staff:"BOOKWORM_PLUS",type_bow:"FERAL_PLUS",type_dagger:"FERAL_PLUS"}', 'ALPHA_MAIN={type_sword:"DWARF",type_staff:"HUMAN",type_bow:"ELF",type_dagger:"ELF"}')
 rep('ALPHA_MAIN[a.def.weaponType]??"BRUTE_PLUS"', 'ALPHA_MAIN[a.def.weaponType]??"DWARF"')
 rep('traitCommon:"BRUTE",traitRare:"FOCUSED"', 'traitCommon:"HUMAN",traitRare:"GIFTED"')
 # vials: Evo01 is gone, Evo12 upgrades the rare trait
