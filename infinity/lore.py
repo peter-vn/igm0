@@ -6,7 +6,7 @@ import copy
 # ---------------------------------------------------------------- races + trait strings
 RACES = {
     'COMMON': ('Human', "Ordinary Men: no aptitude bonus or penalty. Their strength comes from class, gear and training."),
-    'HUMAN': ('High Human', "The Dúnedain: tanks, fighters, rogues and mages alike. Attributes grow 15% faster with swords, daggers and staffs; bows are average."),
+    'HUMAN': ('High Human', "The Dúnedain: tanks, fighters, rogues and mages alike. Attributes grow 15% faster with every weapon line: swords, daggers, bows and staffs."),
     'ELF': ('Elf', "The Firstborn: masters of the dagger, the bow and the spell. Attributes grow 30% faster with daggers, bows and staffs, and 15% slower with swords."),
     'DWARF': ('Dwarf', "Children of Durin: born tanks and fighters. Attributes grow 30% faster with swords and bows, and 15% slower with staffs; daggers are average."),
 }

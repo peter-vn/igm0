@@ -1,7 +1,7 @@
 """UI explanations: attributes (Warcraft III style), race name, ascension/paragon text."""
 T = {
  'trait_human_name': 'High Human',
- 'trait_human_description': "The Dúnedain: tanks, fighters, rogues and mages alike. Attributes grow 15% faster with swords, daggers and staffs; bows are average.",
+ 'trait_human_description': "The Dúnedain: tanks, fighters, rogues and mages alike. Attributes grow 15% faster with every weapon line: swords, daggers, bows and staffs.",
  'help_constitution': 'Constitution is hit points and toughness. Each point gives +2 max HP, +0.04 HP regeneration per turn, and every 8 points reduce each hit taken by 1. It sets the damage of Swords, and of Daggers together with Dexterity.',
  'help_dexterity': 'Dexterity is speed and aim. It sets the damage of Bows, and of Daggers together with Constitution. Each point gives 0.4% physical critical chance (up to 40%), better dodge against physical attacks, +0.05 Defense, and 0.25% chance (up to 40%) of an extra attack at the end of the turn.',
  'help_intelligence': 'Intelligence is mind and mana. It sets the damage of Staffs. Every 10 points give +1 mana regeneration per turn. Each point gives 0.4% magical critical chance (up to 40%) and better dodge against magical attacks.',

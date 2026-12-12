@@ -36,7 +36,7 @@ function __rp(u,t){return u.traitRare===t&&!!u.traitRarePlus}
 function __raceOf(a){let t=String(a.traitCommon??"").replace("_PLUS",""),w=a.def?.weaponType,i=a.id>0?a.id:0;if(t==="BRUTE"||t==="ENT")return"DWARF";if(t==="FERAL")return"ELF";if(t==="BOOKWORM")return"HUMAN";return w==="type_bow"?"ELF":w==="type_dagger"?"ELF":w==="type_staff"?(i%2?"HUMAN":"ELF"):(i%2?"HUMAN":"DWARF")}
 function __raceMigrate(g){for(let a of[...g.advs,...(g.tavern?.guests??[])])if(!RACES.includes(a.traitCommon)){a.traitCommon=__raceOf(a);a.traitRare&&RACE_PASS[a.traitCommon].includes(a.traitRare)&&(a.traitRare=null,a.traitRarePlus=!1)}}
 
-var RACE_BASE={COMMON:{},HUMAN:{},ELF:{},DWARF:{}},RACE_GAIN={COMMON:{},HUMAN:{},ELF:{},DWARF:{}},RACE_AFF={COMMON:{},HUMAN:{type_sword:1.15,type_dagger:1.15,type_staff:1.15},ELF:{type_dagger:1.3,type_bow:1.3,type_staff:1.3,type_sword:.85},DWARF:{type_sword:1.3,type_bow:1.3,type_staff:.85}};
+var RACE_BASE={COMMON:{},HUMAN:{},ELF:{},DWARF:{}},RACE_GAIN={COMMON:{},HUMAN:{},ELF:{},DWARF:{}},RACE_AFF={COMMON:{},HUMAN:{type_sword:1.15,type_dagger:1.15,type_bow:1.15,type_staff:1.15},ELF:{type_dagger:1.3,type_bow:1.3,type_staff:1.3,type_sword:.85},DWARF:{type_sword:1.3,type_bow:1.3,type_staff:.85}};
 function __rb(u,s){return u.kind==="adv"?RACE_BASE[u.traitCommon]?.[s]??0:0}
 /* Race aptitude: extra (or fewer) attribute points per level = (multiplier - 1) x the class growth weight of that attribute, summed over every level gained. */
 function __rg(u,s){return u.kind==="adv"?((RACE_AFF[u.traitCommon]?.[u.def.weaponType]??1)-1)*__gw(u,s):0}
