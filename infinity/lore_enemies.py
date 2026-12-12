@@ -142,4 +142,7 @@ def apply(d):
         nm = ' '.join(w if w in PROPER else w.lower() for w in S.get(base.get('nameKey'), base['name']).split())
         S[e['descKey']] = m.group(1) + nm + m.group(3) + S[base['descKey']]
         e['desc'] = S[e['descKey']]; nb += 1
+    t = E.get('MysteriousTentacle')
+    if t and not any(x['item'] == 'EyeOfTheAbyss' for x in t['drops']):
+        t['drops'].append({'item': 'EyeOfTheAbyss', 'stack': 1, 'weight': 15})  # drop weights are out of 1000: 1.5% per Watcher, so Eye of the Abyss is not only the 1-in-10000 Kraken event
     return f'{n} enemy descriptions rewritten, {nb} blight variants synced'
