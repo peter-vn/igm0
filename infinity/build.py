@@ -102,7 +102,7 @@ NOTES = [
  "Every new zone has its own monsters (kin of both neighbours, scaled between them), two new materials, its own search events (traps, springs, curses, blessings) and a gear set to craft; the merchant sells it too. New achievements: Rotroot, Count Them All, Way Home, Sunless, The Hollow King.",
  "Doctrine as in the Android game: each hero earns its own Doctrine points (1 per 15 levels after tier 6); College quests raise the College level, and its Loyalty Points are shared by every hero of that doctrine.",
  "IGM Rework: the same world with a lighter levelling curve. The dungeon and raid order is the original one; monsters are 1.5x stronger in every dungeon and raid, experience, equipment and class levels are retuned.",
- "Levels: a class change now comes every 10 levels (class max level 10, 20, ... 90) and every level gives +1 to the main stat (sword Con, staff Int, bow and dagger Dex). Experience per level is about 70% lower than before, so each class change (new skills) comes sooner. Promotions still need the class max level.",
+ "Levels: a class change now comes every 10 levels (class max level 10, 20, ... 90) and every level raises all three attributes like a Warcraft III hero (fractional gains, rounded down): the main stat +1 (sword Con, staff Int, bow Dex), the others +0.3 to +0.6 (sword: Dex 0.55, Int 0.6; staff: Con 0.6, Dex 0.3; bow: Con 0.6, Int 0.6; dagger: Dex 0.6, Con 0.4, Int 0.5). Experience per level is about 70% lower than before, so each class change (new skills) comes sooner. Promotions still need the class max level.",
  "Doctrine opens once a hero reaches tier 6 (after the level 50 promotion) and gives 1 point per 15 levels gained from there on. The points add up across promotions: promoting to the next tier resets the level to 1 but keeps the points already earned.",
  "Removed: Infinity Tower, Abyss Stones and Abyss points, endless dungeon depth, endless Ascension, Blight monsters and the wandering merchant's gift when searching.",
  "Kept from the Infinity build: Circle 2 content, the web 1.2.49-1.3.4 fixes, College as in the Android game, bulk sell, smaller item tiles, no automation, the performance work. Saves use a new key (igm_rework_save_v1): an Infinity save cannot be loaded because class levels changed.",
@@ -116,7 +116,7 @@ rep('D.vec=raw.vectors??{},D}', 'D.vec=raw.vectors??{},D.rw=raw.rework??{},__ins
 # ---- levels: exp curve about 40% lower per level (class max levels are doubled in the data), +1 main stat per level
 rep('function expToNext(level,ascended){let dPow=Math.pow(level,1.4),x=Math.trunc((3+dPow)*10*dPow);',
     'function expToNext(level,ascended){let dPow=Math.pow(level/2,1.4),x=Math.max(5,Math.trunc((3+dPow)*10*dPow*.15));')
-rep('let asc=ascMul(u),r=GROWTH.rate[s]??0,ups=', 'let asc=ascMul(u),r=s===__main(u)?1:0,ups=')
+rep('let asc=ascMul(u),r=GROWTH.rate[s]??0,ups=', 'let asc=ascMul(u),r=__gw(u,s),ups=')
 rep('return start(u.cls)+grow(u.cls,u.level)-bs(u.cls)}if(GROWTH.mode==="gc")', 'return start(u.cls)+grow(u.cls,u.level)-bs(u.cls)+Math.floor((()=>{let t=0,c=u.cls,l=u.level;for(;c;){t+=ups(c,l);let p=PARENT[c];l=p?D.advs[p].maxLevel:0;c=p}return t})()*__rg(u,s)+1e-9)}if(GROWTH.mode==="gc")')
 rep('Math.floor(u.def.maxLevel/5)', 'Math.floor(u.def.maxLevel/10)', 2)
 rep('pre=(t[k]??0)*a.def.maxLevel*st', 'pre=(t[k]??0)*(a.def.maxLevel/2)*st')

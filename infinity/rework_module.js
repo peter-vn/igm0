@@ -71,3 +71,6 @@ function __clsFix(c){return D.advs[c]?c:(__CLS_FIX[c]&&D.advs[__CLS_FIX[c]]?__CL
 // Rework 0.8d: Intercession gives +20% to the hero's own HP/Con/Dex/Int (not gear/doctrine) once per hero (a.ascended = gold border). Paragon is gone.
 function __ic(u,s,v){return u.ascended&&(s==="con"||s==="dex"||s==="int"||s==="hp")?v*1.2:v}
 function __dropInter(g){for(let a of g.advs)a.paragon=0}
+
+// Rework 0.8i: Warcraft III style growth: every attribute grows each level. Warrior/Mystic gains come from WC3 ratios (Mountain King 3:1.5:1.5, Paladin and Death Knight 2.7:1.5:1.8, Blood Mage 3:2:1, Lich 3.4:2:1), scaled so the main stat stays +1 per level.
+function __gw(u,s){let w=u.def.weaponType;return(w==="type_sword"?{con:1,dex:.55,int:.6}:w==="type_staff"?{int:1,con:.6,dex:.3}:w==="type_bow"?{dex:1,con:.6,int:.6}:{dex:.6,con:.4,int:.5})[s]??0}
