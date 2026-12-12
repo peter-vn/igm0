@@ -230,6 +230,8 @@ else:
     d['rework']['_gear_rank'] = {}
 import lore
 print('lore', lore.apply(d))
+import wc3
+print('wc3', wc3.apply(d))
 _GR = d['rework'].pop('_gear_rank')
 raw = json.dumps(d, separators=(',', ':')).encode()
 name = 'data-' + hashlib.sha256(raw).hexdigest()[:8] + '.json'

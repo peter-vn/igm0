@@ -39,7 +39,7 @@ function __raceMigrate(g){for(let a of[...g.advs,...(g.tavern?.guests??[])])if(!
 var RACE_BASE={HUMAN:{con:1,int:1,dex:1},ELF:{dex:1,int:2},DWARF:{con:3},HOBBIT:{dex:2,int:1}},RACE_GAIN={HUMAN:{con:.1,int:.1,dex:.1},ELF:{dex:.15,int:.15},DWARF:{con:.3},HOBBIT:{dex:.2,int:.1}};
 function __rb(u,s){return u.kind==="adv"?RACE_BASE[u.traitCommon]?.[s]??0:0}
 function __rg(u,s){return u.kind==="adv"?RACE_GAIN[u.traitCommon]?.[s]??0:0}
-var HP_PER_STR=2,REGEN_PER_STR=.04,ARMOR_PER_AGI=.1;
+var HP_PER_STR=2,REGEN_PER_STR=.04,ARMOR_PER_AGI=.05;
 function extraAttack(u){return u.kind==="adv"&&!u.isMinion?Math.min(.4,stat(u,"dex")*.0025):0}
 
 /* Items and areas of the dropped expansion: clear them from old saves (storage, equipment, recipes seen). */
@@ -47,8 +47,7 @@ function __purgeGone(g){try{for(let k of Object.keys(g.items??{}))D.items[k]||de
 
 /* Test squad (codes "squad" = mid-game gear, "squadmax" = best gear): 8 heroes, one per race / class line, level 90%, ready to send. */
 function __testSquad(g,q){try{g.levels.quarters=Math.max(g.levels.quarters??0,20);g.levels.storage=Math.max(g.levels.storage??0,400);g.tutorial=Math.max(g.tutorial??0,99);
-let T=(root,t,pick)=>{let c=root;for(let i=1;i<t;i++){let nx=D.advs[c].nextClasses||[];if(!nx.length)break;c=nx[Math.min(pick??0,nx.length-1)]}return c},tier=q>=1?9:6,
-LINE=[["DWARF",T("Footman",tier,0)],["HUMAN",T("Footman",tier,1)],["ELF",T("Archer",tier,0)],["HOBBIT",T("Rogue",tier,0)],["ELF",T("Apprentice",tier,0)],["HUMAN",T("Apprentice",tier,1)],["HUMAN",T("Necromancer",Math.min(tier,5),0)],["HUMAN",T("Archer",tier,1)]],
+let LINE=(q>=1?[["DWARF","DwarfKingUnderMountain"],["HUMAN","GondorHighKing"],["ELF","CelestialRain"],["HOBBIT","NightLament"],["ELF","StormSovereign"],["HUMAN","Archangel"],["HUMAN","BlackIdol"],["HUMAN","AngelOfWar"]]:[["DWARF","DwarfThunderer"],["HUMAN","GondorWardenWhiteCity"],["ELF","Hailstorm"],["HOBBIT","NightSpecter"],["ELF","ElementalMagus"],["HUMAN","WhiteElder"],["HUMAN","Lich"],["HUMAN","Templar"]]),
 TR=["TROLL_BLOOD","RUTHLESS","FOCUSED","NIMBLE","GIFTED","EMPATHETIC","CURSED","REACTIVE"],made=[];
 for(let i=0;i<LINE.length;i++){let[race,cls]=LINE[i];if(!D.advs[cls])continue;g.addGuest(cls,race,TR[i]);let r=g.hire(0);if(r&&r.ok===!1)break;let a=g.advs[g.advs.length-1];a.level=Math.max(1,Math.round(D.advs[cls].maxLevel*.9));
  let mk=a.def.weaponType==="type_sword"?"constitution":a.def.weaponType==="type_staff"?"intelligence":"dexterity";
@@ -56,3 +55,11 @@ for(let i=0;i<LINE.length;i++){let[race,cls]=LINE[i];if(!D.advs[cls])continue;g.
   if(c.length){let it=c[Math.min(c.length-1,Math.floor(c.length*q-(q>=1?1:0)))>=0?Math.min(c.length-1,Math.max(0,Math.floor(c.length*q)-(q>=1?1:0))):0][1];g.addItem(it.id,1);g.equip(a.id,slot,it.id)}}
  a.hp=maxHp(a);made.push(nameOf(a)+" ("+D.advs[cls].name+")")}
 return"Test squad ready: "+made.join(", ")}catch(e){return"Test squad failed: "+e.message}}
+
+/* ---- Warcraft III passives: Bash (basic attacks stun) and the party auras (Devotion = Defense, Trueshot = Dexterity, Brilliance = mana gain). */
+var AURA_V={DEVOTION:[3,5,8,12],TRUESHOT:[6,10,16,26],BRILLIANCE:[2,4,6,8]},BASH_V=[.10,.15,.20,.25];
+function __pl(u,fam){let k=u.def?.passive;if(!k||k.indexOf("PASSIVE_"+fam+"_")!==0)return-1;return["I","II","III","IV"].indexOf(k.slice(fam.length+9))}
+function __auraBest(u,fam){if(u.kind!=="adv"||!QA||!QA.party||!QA.party.includes(u))return-1;let b=-1;for(let m of QA.party){if(m.hp<=0)continue;let l=__pl(m,fam);l>b&&(b=l)}return b}
+function __aura(u,s){let fam=s==="def"?"DEVOTION":s==="dex"?"TRUESHOT":null;if(!fam)return 0;let b=__auraBest(u,fam);return b<0?0:AURA_V[fam][b]}
+function __brill(u){let b=__auraBest(u,"BRILLIANCE");return b<0?0:AURA_V.BRILLIANCE[b]}
+function __bash(g,a,t){if(a.kind!=="adv"||!t||t.hp<=0)return;let l=__pl(a,"BASH");l>=0&&rnd4()<BASH_V[l]&&g.applyStatus(t,newFx("STUN",a,1,1),0)}

@@ -88,8 +88,10 @@ rep('return{title:"Doctrine",body:`<div class="row"><select id="doc-${a.id}">', 
 
 # ---- identity
 rep('var SAVE_KEY="igm_web_save_v1",SAVE_VERSION=1,', mod + 'var SAVE_KEY="igm_rework_save_v1",SAVE_VERSION=1,')
-rep('WEB_VERSION="C2-0.29 (base 1.2.48 (2026-11-16))"', 'WEB_VERSION="Rework 0.5 (2026-12-12): Circle 2 C2-0.29 + web 1.3.4 fixes + Middle-earth"')
+rep('WEB_VERSION="C2-0.29 (base 1.2.48 (2026-11-16))"', 'WEB_VERSION="Rework 0.6 (2026-12-12): Circle 2 C2-0.29 + web 1.3.4 fixes + Middle-earth"')
 NOTES = [
+ "Warcraft III hero abilities (Rework 0.6): Dwarf line gets Bash (basic attacks can stun), Gondor Steward line gets Devotion Aura (+Defense to the party), Marksman line gets Trueshot Aura (+Dexterity to the party), Elementalist line gets Brilliance Aura (+mana gain). Auras need the hero alive in the fight. Attack speed from Dexterity now uses the original EXTRA_ATTACK end-of-turn action (the same one as Swift as the Mearas), at 0.25% per Dexterity. Armor from Agility is 0.05 Defense per Dexterity.",
+ "Doctrines are renamed after Middle-earth peoples (Shadow, White Council, Durin, Valar, Shire, Lórien, Riders, Gondor); numbers are unchanged.",
  "Warcraft III attributes (Rework 0.4): Strength (Constitution) gives max HP and regeneration, Agility (Dexterity) gives armor and attack speed, Intelligence feeds mana regeneration, and the main attribute still sets the damage. Attack speed works as a chance for a second action in the same turn (0.25% per Dexterity, at most 40%).",
  "Middle-earth (Rework 0.3): every adventurer has a Race instead of a main trait; races never change. A race only gives attribute points like a Warcraft III hero: Man (+1 Con/Int/Dex to start, +0.1 each per level), Elf (+1 Dex +2 Int, +0.15 Dex and Int per level), Dwarf (+3 Con, +0.3 Con per level), Hobbit (+2 Dex +1 Int, +0.2 Dex and +0.1 Int per level). The tavern picks classes that suit each race.",
  "Beast summons: the Despair spells of the Despair spells now call a beast the moment they hit (no more corpses): Hound of Huan, Beorn's Bear, Great Eagle, Mearas Steed and the Huorn. A summoner keeps one beast, the party at most 2 in a dungeon and 3 in a raid, and the call fades 25% of its HP per turn.",
@@ -201,12 +203,8 @@ rep('return __collegeMigrate(this,s.quests),', 'return __collegeMigrate(this,s.q
 
 # ================= Rework 0.4: Warcraft III attributes, extra attack, beast summons =================
 # Strength: HP and regeneration. Agility: armor and attack speed (a chance to act twice). Intelligence already feeds mana regeneration.
-rep('return uround((base+dv(u,DOC_STAT[s])+eq)*tm)}', 'return uround((base+__rb(u,s)+(s==="hp"?Math.floor(stat(u,"con")*HP_PER_STR):s==="def"?Math.floor(stat(u,"dex")*ARMOR_PER_AGI):0)+dv(u,DOC_STAT[s])+eq)*tm)}')
+rep('return uround((base+dv(u,DOC_STAT[s])+eq)*tm)}', 'return uround((base+__rb(u,s)+(s==="hp"?Math.floor(stat(u,"con")*HP_PER_STR):s==="def"?Math.floor(stat(u,"dex")*ARMOR_PER_AGI):0)+__aura(u,s)+dv(u,DOC_STAT[s])+eq)*tm)}')
 rep('let r=dnum(u,"regeneration")+esum(u,"regeneration");return rare(u,"TROLL_BLOOD")', 'let r=dnum(u,"regeneration")+esum(u,"regeneration")+Math.floor(stat(u,"con")*REGEN_PER_STR);return rare(u,"TROLL_BLOOD")')
-rep('fightTurn(){this.turnEndRequested=!1,this.turnsFighting++,this.selectNextActing();let a=this.acting,st=this.resolveStatus(a);',
-    'fightTurn(){this.turnEndRequested=!1,this.turnsFighting++;let xa=this.__xa&&this.acting&&this.acting.hp>0;this.__xa=!1,xa||this.selectNextActing();let a=this.acting,st=xa?0:this.resolveStatus(a);xa&&this.log(nameOf(a)+" strikes again!","g");')
-rep('if(a._ccN=0,a.hp<=0||st===2)return;let targets;', 'if(a._ccN=0,a.hp<=0||st===2)return;xa||(this.__xa=rnd4()<extraAttack(a));let targets;')
-rep('decideOrder(){this.fighting=', 'decideOrder(){this.__xa=!1,this.fighting=')
 rep('["regeneration",`Regeneration: ${regeneration(a)}`]', '["regeneration",`Regeneration: ${regeneration(a)}`],["extra_attack",`Extra attack: ${Math.round(extraAttack(a)*100)}%`]')
 # beasts answer the call the moment the spell lands (no more corpses)
 rep('this.healingNova(),this.reanimate(u)}else if(u.isMinion)', 'this.healingNova()}else if(u.isMinion)')
@@ -218,3 +216,8 @@ open(os.path.join(D,'..','index.html'), 'w', encoding='utf-8').write(s)
 print('ok', len(s))
 
 rep('TEST_CODES=new Set(["zephyr",', 'TEST_CODES=new Set(["squad","squadmax","zephyr",')
+
+rep('let xa=dv(u,"extraAttackChance");return xa>0&&rnd4()<xa*.01&&keys.push("EXTRA_ATTACK")', 'let xa=dv(u,"extraAttackChance")+extraAttack(u)*100;return xa>0&&rnd4()<xa*.01&&keys.push("EXTRA_ATTACK")')
+
+rep('+dv(u,"bonusManaRegen")+(u.def.manaBonus??0)}', '+dv(u,"bonusManaRegen")+__brill(u)+(u.def.manaBonus??0)}')
+rep('this.dealDamage(a,targets[0],null,null),a.def.staticChain', 'this.dealDamage(a,targets[0],null,null),__bash(this,a,targets[0]),a.def.staticChain')
