@@ -13,9 +13,23 @@ ENEMY_IMG = {
  'HeraldKali': 'unit_berserker~r90s60b70',                   # Orc chieftain of Moria
  'WizardOfLarox': 'unit_wizard_of_larox~r215s70b72',         # Morgul Sorcerer
  'ArchmageOfLarox': 'unit_archmage_of_larox~r215s70b72',
+ 'BlackRegentFoe': 'unit_black_regent~r0s40b60',              # Lord of Carn Dûm (Gothmog keeps the bright red)
 }
 ADV_IMG = {
  'BlackIdol': 'unit_black_idol~r40s50b150',                  # Lady of the Wood
+ 'CorrosiveWraith': 'unit_corrosive_wraith~r0s10b70',        # Bane of the Nine: Ringwraith, dark
+ 'HellishSculptor': 'unit_hellish_sculptor~r190s60b140',     # Orcrist: blue-silver blade
+ 'SpiritEngraver': 'unit_spirit_engraver~r210s50b150',       # Glamdring: cold blue-white
+ 'WoundsWeaver': 'unit_wound_weaver~r200s70b140',            # Sting: faint blue glow
+ 'Wraith': 'unit_wraith~r180s40b90',                         # Shadow-bane: grey-green ranger
+ 'Stormcaller': 'unit_stormcaller~r260s35b110',              # storm line: Misty Mountains grey-blue
+ 'ThunderElder': 'unit_thunder_elder~r255s20b115',
+ 'TempestElder': 'unit_tempest_elder~r255s20b110',
+ 'StormSovereign': 'unit_storm_sovereign~r250s20b125',
+ 'Alchemist': 'unit_alchemist~r150s30b130',                  # Rivendell Healer: pale green-white
+ 'EldritchAlchemist': 'unit_eldritch_alchemist~r160s50b120', # Keeper of the Three: elven teal
+ 'ElementalAlchemist': 'unit_elemental_alchemist~r60s90b110',# Lore-smith: bronze-gold
+ 'EsotericAlchemist': 'unit_esoteric_alchemist~r40s100b110', # Rune-master: gold
 }
 # the two race-lines recoloured by CSS: Dwarves in red and gold, Gondor in white and silver
 for k in ('DwarfHammerer', 'DwarfHammerguard', 'DwarfThunderer', 'DwarfIronThane', 'DwarfMountainLord', 'DwarfKingUnderMountain'): ADV_IMG[k] = None
