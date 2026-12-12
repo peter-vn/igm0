@@ -5,18 +5,17 @@ import copy
 
 # ---------------------------------------------------------------- races + trait strings
 RACES = {
-    'HUMAN': ('Man', 'Men of the West. +5% Constitution, Intelligence and Dexterity. Mortal courage: critical hits deal 20% more damage.'),
-    'ELF': ('Elf', 'The Firstborn. +10% Dexterity, +5% Intelligence. Keen eyes: 15% fewer chances to miss.'),
-    'DWARF': ('Dwarf', 'Children of Durin. +10% Constitution. Mithril-weave: damage reduction grows with the unit rank.'),
-    'HOBBIT': ('Hobbit', 'The Halflings. +5% Dexterity and Intelligence. Small and slippery: +8% dodge. Ring-resilient: 10% status immunity.'),
-    'ENT': ('Ent', 'Shepherds of the trees. +15% Constitution, -10% Dexterity. Ent-draught: regenerates HP every turn. Fire burns them 50% harder.'),
+    'HUMAN': ('Man', 'Men of the West. Balanced like a Warcraft hero: +1 Con/Int/Dex to start and +0.1 of each per level. Mortal courage: critical hits deal 20% more damage. Healing hands: heals are 20% stronger.'),
+    'ELF': ('Elf', 'The Firstborn. +1 Dex and +2 Int to start, +0.15 Dex and +0.15 Int per level. Keen eyes: 15% fewer chances to miss. Gifted: +2 mana per turn.'),
+    'DWARF': ('Dwarf', 'Children of Durin. +3 Con to start, +0.3 Con per level. Mithril-weave: damage reduction grows with the unit rank. Axe-born: 10% counterattack chance against melee attacks.'),
+    'HOBBIT': ('Hobbit', 'The Halflings. +2 Dex and +1 Int to start, +0.2 Dex and +0.1 Int per level. Small and slippery: +8% dodge. Ring-resilient: 10% status immunity.'),
 }
 # rare-trait renames (internal keys unchanged so saves keep working) -> (name, description-suffix or None)
 TRAIT_STR = {
     'cursed': ("Ringbearer's Burden", "Every turn, lose 4% max HP. Heal by 15% of damage dealt on hit. The Ring feeds on its bearer."),
     'nocturnal': ("Starlit", "Damage increased by [0.5 × Darkness]. Elbereth's children shine brightest in the dark."),
     'blessed': ("Phial of Galadriel", "Reduces darkness by 8."),
-    'troll_blood': ("Ent-draught", "Each turn, regenerates 1 hp per unit rank."),
+    'troll_blood': ("Kingsfoil", "Each turn, regenerates 1 hp per unit rank. Athelas, the healing herb of the kings."),
     'dragon_blood': ("Mithril Weave", "Damage reduction increased by 1 per unit rank."),
     'intimidating': ("Strider's Presence", "2x more likely to be attacked by enemies."),
 }
@@ -103,9 +102,9 @@ def _fx(t, turns, prob=1.0): return {"type": t, "turns": turns, "prob": prob}
 STUN_TXT = "\n\nSTUN: the unit skips its turn. A stunned flying unit falls and can be hit in melee."
 NEW_SKILLS = [
     # (key, name, desc, steps, pre, template)
-    ('ACTIVE_STORM_BOLT_I', 'Storm Bolt', "Hurls a hammer at an enemy for 220% damage and STUNS it for 1 turn." + STUN_TXT, [_step('random_enemy', 2.2, _fx('STUN', 1))], None, 'ACTIVE_FEINT'),
-    ('ACTIVE_STORM_BOLT_II', 'Storm Bolt II', "Hurls a hammer at an enemy for 250% damage and STUNS it for 1 turn." + STUN_TXT, [_step('random_enemy', 2.5, _fx('STUN', 1))], None, 'ACTIVE_FEINT'),
-    ('ACTIVE_STORM_BOLT_III', 'Storm Bolt III', "Hurls a hammer at an enemy for 280% damage and STUNS it for 1 turn." + STUN_TXT, [_step('random_enemy', 2.8, _fx('STUN', 1))], None, 'ACTIVE_FEINT'),
+    ('ACTIVE_STORM_BOLT_I', 'Storm Bolt', "Hurls a hammer at an enemy for 240% damage, with 40% chance to STUN it for 1 turn." + STUN_TXT, [_step('random_enemy', 2.4, _fx('STUN', 1, 0.4))], None, 'ACTIVE_FEINT'),
+    ('ACTIVE_STORM_BOLT_II', 'Storm Bolt II', "Hurls a hammer at an enemy for 270% damage, with 50% chance to STUN it for 1 turn." + STUN_TXT, [_step('random_enemy', 2.7, _fx('STUN', 1, 0.5))], None, 'ACTIVE_FEINT'),
+    ('ACTIVE_STORM_BOLT_III', 'Storm Bolt III', "Hurls a hammer at an enemy for 300% damage, with 60% chance to STUN it for 1 turn." + STUN_TXT, [_step('random_enemy', 3.0, _fx('STUN', 1, 0.6))], None, 'ACTIVE_FEINT'),
     ('ACTIVE_THUNDER_CLAP_I', 'Thunder Clap', "Deals 140% damage to all enemies, with 30% chance to STUN each for 1 turn." + STUN_TXT, [_step('all_enemies', 1.4, _fx('STUN', 1, 0.3))], None, 'ACTIVE_TREMOR'),
     ('ACTIVE_THUNDER_CLAP_II', 'Thunder Clap II', "Deals 170% damage to all enemies, with 40% chance to STUN each for 1 turn." + STUN_TXT, [_step('all_enemies', 1.7, _fx('STUN', 1, 0.4))], None, 'ACTIVE_TREMOR'),
     ('ACTIVE_THUNDER_CLAP_III', 'Thunder Clap III', "Deals 200% damage to all enemies, with 50% chance to STUN each for 1 turn." + STUN_TXT, [_step('all_enemies', 2.0, _fx('STUN', 1, 0.5))], None, 'ACTIVE_TREMOR'),
@@ -143,6 +142,25 @@ NEW_CLASSES = {
 }
 
 
+SKILL_REN = {  # base name -> lore name (applies to every tier: 'Eclipse II' -> "Ranger's Ambush II")
+    'Umbral Strike': 'Cloaked Strike', 'Night Vision': 'Starlight Sight', 'Eclipse': "Ranger's Ambush", 'Thousand Cuts': "Orc-slayer's Flurry",
+    'Deadly Finesse': "Swordmaster's Finesse", 'Infiltrator': 'Pathfinder', 'Despise Weakness': 'Foe-sense', 'Saboteur': 'Trapwise',
+    'Petrifying Melody': 'Song of Slumber', 'Incinerate': 'Eagle-fire', 'Sublimate': "Windlord's Gale",
+    'Poisonous Arrows': 'Thorn Arrows', 'Poisonous Blood': 'Thornbane Blood', 'Corrosive Blood': 'Bane-blood', 'Thaumaturgy': 'Rune-craft',
+    'Withering Touch': 'Weary Touch', 'Withering Link': 'Binding Link', 'Curse': 'Despair', 'Condemn': 'Rebuke', 'Blinding': 'Blinding Light',
+    'Searing': 'Light of Eärendil', 'Fireball': 'Fire-bolt', 'Meteor': 'Falling Star', 'Pyromancy': 'Secret Fire', 'Fire Magic': 'Flame-lore',
+    'Mass Heal': 'Healing Hands',
+}
+STATUS_REN = {'LESSER_CURSE': 'Lesser Despair', 'CURSE': 'Despair', 'GREATER_CURSE': 'Greater Despair', 'OMINOUS_CURSE': 'Ominous Despair', 'ABHORRENT_CURSE': 'Abhorrent Despair'}
+
+
+def _ren_skill(name):
+    for base in sorted(SKILL_REN, key=len, reverse=True):
+        if name == base or name.startswith(base + ' '):
+            return SKILL_REN[base] + name[len(base):]
+    return None
+
+
 def apply(d):
     A = {a['id']: a for a in d['adventurers']}
     S = d['strings']
@@ -152,13 +170,11 @@ def apply(d):
     for k, (nm, ds) in TRAIT_STR.items():
         S[f'trait_{k}_name'] = nm; S[f'trait_{k}_description'] = ds
         S.pop(f'trait_{k}_plus_name', None)
-    # ---- vials: Evo01 (main trait) is gone, Evo12 now upgrades the rare trait to '+'
+    # ---- vials: only Evo23 (change the rare trait) remains
     n0 = len(d['items'])
-    d['items'] = [i for i in d['items'] if i['id'] != 'Evo01Vial']
-    assert len(d['items']) == n0 - 1
+    d['items'] = [i for i in d['items'] if i['id'] not in ('Evo01Vial', 'Evo12Vial')]
+    assert len(d['items']) == n0 - 2
     for i in d['items']:
-        if i['id'] == 'Evo12Vial':
-            i['desc'] = 'A refined Celestial serum. This item upgrades the rare trait of an adventurer to its "+" version (10% stronger).'
         if i['id'] in ('Evo23Vial', 'Evo23Vial2'):
             i['desc'] = 'A refined Celestial serum. This item can change the rare trait of an adventurer. Races never change.'
     # ---- class re-theme
@@ -171,6 +187,24 @@ def apply(d):
             a = A[cid]; a['desc'] = LINE_DESC[line]; S[a['descKey']] = LINE_DESC[line]
     for par, ch in PRUNE:
         A[par]['nextClasses'] = [c for c in A[par]['nextClasses'] if c != ch]
+    # ---- lore names for the skills of the renamed lines (+ the curse family becomes 'Despair')
+    used = {k for ids in LINES.values() for i in ids for k in (A[i]['active'], A[i]['passive'])} | {'ACTIVE_CONDEMN_ALL_I', 'ACTIVE_CONDEMN_ALL_II'}
+    nren = 0
+    for sk in d['skills']:
+        if sk['key'] in used or sk['key'].startswith(('ACTIVE_CURSE', 'PASSIVE_BLINDING', 'ACTIVE_CONDEMN')):
+            nn = _ren_skill(sk['name'])
+            if nn and nn != sk['name']:
+                if sk.get('nameKey') in S: S[sk['nameKey']] = nn
+                sk['name'] = nn; nren += 1
+    import re as _re
+    for st in d['status_effects']:
+        if st['key'] in STATUS_REN:
+            st['name'] = STATUS_REN[st['key']]
+            if st.get('nameKey') in S: S[st['nameKey']] = st['name']
+    fam = _re.compile(r'\b(LESSER |GREATER |OMINOUS |ABHORRENT |)CURSE(S?)\b')
+    for sk in d['skills']:
+        if sk['key'].startswith('ACTIVE_CURSE') and 'desc' in sk:
+            sk['desc'] = fam.sub(lambda m: m.group(1) + 'DESPAIR' + m.group(2), sk['desc'])
     # ---- new skills
     SK = {s['key']: s for s in d['skills']}
     top = max(s.get('ordinal', 0) for s in d['skills'])
@@ -194,4 +228,4 @@ def apply(d):
             d['adventurers'].append(c); A[cid] = c
             A[prev]['nextClasses'] = A[prev].get('nextClasses', []) + [cid]
             prev = cid; added.append(cid)
-    return f"{len(RENAME)} renamed, {len(PRUNE)} pruned, {len(NEW_SKILLS)} skills, {len(added)} classes"
+    return f"{nren} skills renamed, {len(RENAME)} renamed, {len(PRUNE)} pruned, {len(NEW_SKILLS)} skills, {len(added)} classes"
