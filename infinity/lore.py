@@ -5,10 +5,10 @@ import copy
 
 # ---------------------------------------------------------------- races + trait strings
 RACES = {
-    'HUMAN': ('Man', 'Men of the West. Balanced like a Warcraft hero: +1 Con/Int/Dex to start and +0.1 of each per level. Mortal courage: critical hits deal 20% more damage. Healing hands: heals are 20% stronger.'),
-    'ELF': ('Elf', 'The Firstborn. +1 Dex and +2 Int to start, +0.15 Dex and +0.15 Int per level. Keen eyes: 15% fewer chances to miss. Gifted: +2 mana per turn.'),
-    'DWARF': ('Dwarf', 'Children of Durin. +3 Con to start, +0.3 Con per level. Mithril-weave: damage reduction grows with the unit rank. Axe-born: 10% counterattack chance against melee attacks.'),
-    'HOBBIT': ('Hobbit', 'The Halflings. +2 Dex and +1 Int to start, +0.2 Dex and +0.1 Int per level. Small and slippery: +8% dodge. Ring-resilient: 10% status immunity.'),
+    'HUMAN': ('Man', 'Men of the West. Attributes like a balanced Warcraft hero: +1 Con/Int/Dex to start, +0.1 of each per level.'),
+    'ELF': ('Elf', 'The Firstborn. +1 Dex and +2 Int to start, +0.15 Dex and +0.15 Int per level.'),
+    'DWARF': ('Dwarf', 'Children of Durin. +3 Con to start, +0.3 Con per level.'),
+    'HOBBIT': ('Hobbit', 'The Halflings. +2 Dex and +1 Int to start, +0.2 Dex and +0.1 Int per level.'),
 }
 # rare-trait renames (internal keys unchanged so saves keep working) -> (name, description-suffix or None)
 TRAIT_STR = {
@@ -161,6 +161,26 @@ def _ren_skill(name):
     return None
 
 
+# summoned beasts (ids unchanged: Zombie..BoneHydra are the five Despair tiers)
+BEASTS = {
+    'Zombie': ('Hound of Huan', 'unit_wolf', "A hound of the great hunting-dog's line. It answers the call and fights for its summoner. Physical damage is less effective against it."),
+    'Skeleton': ("Beorn's Bear", 'unit_boar~r25s90b85', "A great bear of the north that answers the call. Thick-skinned, it draws the enemy's attention."),
+    'BoneHorror': ('Great Eagle', 'pet_eagle', "An eagle of the Misty Mountains, sent by Gwaihir's kin. It strikes from above."),
+    'BoneNightmare': ('Mearas Steed', 'unit_centaur', "A horse of the Mearas, swift and proud. It carries its summoner's fury into the line."),
+    'BoneHydra': ('Huorn', 'unit_treant', "A wrathful Huorn, an old tree that walks. It draws attacks, hits back and burns slowly."),
+}
+PETS = {  # pet id -> (name, description or None)
+    'Beetle': 'Barrow-down Beetle', 'Crocodile': 'Anduin Crocodile', 'Dove': 'White Dove', 'Eagle': "Gwaihir's Kin", 'FloatingEye': "Will-o'-the-Wisp",
+    'FloatingSeed': 'Mallorn Seed', 'Golem': 'Stone Giant', 'HolyTree': 'White Tree Sapling', 'Lizard': 'Marsh Lizard', 'Mosquito': 'Midgewater Midge',
+    'Owl': 'Greywood Owl', 'Rat': 'Moria Rat', 'RedWolf': "Huan's Whelp", 'Rockling': 'Stonehelm Imp', 'Squirrel': 'Mirkwood Squirrel',
+    'Tarantula': 'Tamed Spiderling', 'TentacleTangle': "Entwife's Vine", 'Tesseract': 'Palantír', 'ThingFromTheAbyss': 'Ember of Moria',
+    'TreeFrog': 'Gladden Frog', 'WalkingBush': 'Huorn Sapling',
+}
+ITEM_REN = {'WickedScepter': 'Beastmaster Staff', 'WickedScepterRose': 'Rose Beastmaster Staff', 'StarforgedWickedScepter': 'Starforged Beastmaster Staff',
+            'RobeOfTheLich': 'Robe of Lórien', 'DecomposedLimb': 'Claw of the Wild', 'SerpentJaws': 'Great Fang', 'SpikedSkeleton': 'Bark Armor',
+            'EyeOfUr': 'Eye of the Hunter', 'AncientEye': 'Eye of the Eagle'}
+
+
 def apply(d):
     A = {a['id']: a for a in d['adventurers']}
     S = d['strings']
@@ -205,6 +225,39 @@ def apply(d):
     for sk in d['skills']:
         if sk['key'].startswith('ACTIVE_CURSE') and 'desc' in sk:
             sk['desc'] = fam.sub(lambda m: m.group(1) + 'DESPAIR' + m.group(2), sk['desc'])
+    # ---- beasts replace the undead minions; pets and environment follow the lore
+    for cid, (nm, img, ds) in BEASTS.items():
+        a = A[cid]; a['name'] = nm; a['image'] = img; a['desc'] = ds
+        S[a['nameKey']] = nm; S[a['descKey']] = ds
+    S.update({
+        'log_reanimate_corpse': 'A %s answered the call of %s',
+        'accessory_skeleton_key_effect': 'Beasts damage ×2',
+        'armor_light_robe_of_the_lich_effect': 'Lifesteal 35% (if beast alive)',
+        'armor_light_robe_of_the_lich_description': "A robe woven in the Golden Wood, said to bind the wild to its wearer. Grants enhanced powers to the caster while the summoned beast is alive.",
+        'armor_heavy_spiked_skeleton_description': 'Living bark grown into plate and studded with thorns.',
+        'weapon_sword_decomposed_limb_description': 'The sharp claw of a wild beast.',
+        'weapon_sword_serpent_jaws_description': 'The great fangs of a mountain beast.',
+        'weapon_staff_cursed_scepter_effect': 'Beasts get Eye of the Eagle',
+        'weapon_staff_wicked_scepter_effect': 'Beasts get Eye of the Hunter',
+        'passive_withering_link_description': 'Dealing damage heals the unit and its summoned beast for half the amount',
+    })
+    for pid, nm in PETS.items():
+        S[f'pet_{pid.lower() if pid not in ("FloatingEye","FloatingSeed","HolyTree","RedWolf","TentacleTangle","ThingFromTheAbyss","TreeFrog","WalkingBush") else "".join("_"+c.lower() if c.isupper() and i else c.lower() for i, c in enumerate(pid))}_name'] = nm
+    for it in d['items']:
+        if it['id'] in ITEM_REN:
+            it['name'] = ITEM_REN[it['id']]
+            if it.get('nameKey') in S: S[it['nameKey']] = it['name']
+    for k in list(S):
+        if 'dark' in k.lower() and isinstance(S[k], str):
+            S[k] = S[k].replace('Darkness', 'Shadow').replace('darkness', 'shadow').replace('Dark.', 'Shadow')
+    for sk in d['skills']:
+        if sk['key'].startswith('ACTIVE_CURSE'):
+            ds = sk['desc']
+            for old, new in (('a Zombie spawns', 'a Hound of Huan answers'), ('a Skeleton spawns', "Beorn's Bear answers"), ('a Bone Horror spawns', 'a Great Eagle answers'),
+                             ('a Bone Nightmare spawns', 'a Mearas Steed answers'), ('a Bone Hydra spawns', 'a Huorn answers')):
+                ds = ds.replace(old, new)
+            ds = ds.replace('When the unit dies,', 'The moment it lands,').replace(' and fights for the summoner\'s team. It suffers a 25% max HP decay per turn.', ' and fights for the summoner. The call fades: it loses 25% max HP per turn.')
+            sk['desc'] = ds
     # ---- new skills
     SK = {s['key']: s for s in d['skills']}
     top = max(s.get('ordinal', 0) for s in d['skills'])

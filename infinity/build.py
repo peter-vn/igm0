@@ -90,8 +90,10 @@ rep('return{title:"Doctrine",body:`<div class="row"><select id="doc-${a.id}">', 
 rep('var SAVE_KEY="igm_web_save_v1",SAVE_VERSION=1,', mod + 'var SAVE_KEY="igm_rework_save_v1",SAVE_VERSION=1,')
 rep('WEB_VERSION="C2-0.29 (base 1.2.48 (2026-11-16))"', 'WEB_VERSION="Rework 0.3 (2026-12-12): Circle 2 C2-0.29 + web 1.3.4 fixes + expansion + Middle-earth"')
 NOTES = [
- "Middle-earth (Rework 0.3): every adventurer now has a Race instead of a main trait, and races never change. Like a Warcraft III hero, a race gives starting attribute points plus a gain every level on top of the +1 main stat. Man (+1 Con/Int/Dex, +0.1 each per level; critical hits +20%, heals +20%), Elf (+1 Dex +2 Int, +0.15 Dex and Int per level; fewer misses, +2 mana per turn), Dwarf (+3 Con, +0.3 Con per level; damage reduction, 10% counterattack), Hobbit (+2 Dex +1 Int, +0.2 Dex and +0.1 Int per level; 8% dodge, 10% status immunity). The tavern picks classes that suit each race.",
- "Rare traits stay and can be changed with Evo23 Vials (a trait your race already grants is not offered). Evo01, Evo12 and Evo34 Vials are gone. Cursed is now Ringbearer's Burden, Nocturnal is Starlit, Blessed is the Phial of Galadriel, Troll Blood is Kingsfoil, Dragon Blood is Mithril Weave and Intimidating is Strider's Presence.",
+ "Warcraft III attributes (Rework 0.4): Strength (Constitution) gives max HP and regeneration, Agility (Dexterity) gives armor and attack speed, Intelligence feeds mana regeneration, and the main attribute still sets the damage. Attack speed works as a chance for a second action in the same turn (0.25% per Dexterity, at most 40%).",
+ "Middle-earth (Rework 0.3): every adventurer has a Race instead of a main trait; races never change. A race only gives attribute points like a Warcraft III hero: Man (+1 Con/Int/Dex to start, +0.1 each per level), Elf (+1 Dex +2 Int, +0.15 Dex and Int per level), Dwarf (+3 Con, +0.3 Con per level), Hobbit (+2 Dex +1 Int, +0.2 Dex and +0.1 Int per level). The tavern picks classes that suit each race.",
+ "Beast summons: the Despair spells of the Despair spells now call a beast the moment they hit (no more corpses): Hound of Huan, Beorn's Bear, Great Eagle, Mearas Steed and the Huorn. A summoner keeps one beast, the party at most 2 in a dungeon and 3 in a raid, and the call fades 25% of its HP per turn.",
+ "Rare traits are random, open to every race, and can be changed with Evo23 Vials. Evo01, Evo12 and Evo34 Vials are gone. Cursed is now Ringbearer's Burden, Nocturnal is Starlit, Blessed is the Phial of Galadriel, Troll Blood is Kingsfoil, Dragon Blood is Mithril Weave and Intimidating is Strider's Presence.",
  "Classes follow the lore: the Death Knight, Demon and Balrog lines are closed to new heroes (heroes already in them can continue) and many classes were renamed (Burglar, Rangers, Rohan riders, Istari, Knights of Dol Amroth...). Two new lines: the Dwarven Mountain King (Guard): Storm Bolt, Thunder Clap and Avatar; and the Steward of Gondor (Knight): Banner of Gondor, Shield of Gondor and Return of the King.",
  "Expansion: 11 new dungeons and 4 new raids. Nine crossings now sit between the old regions (Elderwood, Witherbloom Hollow, Sha'huri Dunes, The Glass Flats, Ashen Field, The Pilgrims' Road, Gilded Capital, The Undercroft, Drowned Port, The Rime Fjord, Shattered Peaks, The Emberfrost Chasm, Hollow Deep, Quaking Grove, The Cinder Thicket, Burning Plains, Starfall Crater, Shifting City, The Mirror Quarter, Molten Valley). The route stays linear: each region opens its crossing, the crossing opens the next region at room 60. After The Deep Core: The Sunless Rift, The Hollow Crown and the finale, The Mirror Throne.",
  "New raids: The Rotroot Heart (Witherbloom Hollow, room 120), The Drowned Vault (The Undercroft, 120), The Fallen Observatory (Starfall Crater, 120) and The Mirror Throne (The Hollow Crown, 100; an epic raid, conquered once). Each boss drops a unique: Rotroot Circlet, Drowned Captain's Cutlass, Starfall Staff, Crown of Reflections.",
@@ -160,7 +162,7 @@ rep('let LL=g.areas.LostLands,DD=g.areas.TheDireDescent;if(LL&&(LL.maxProgress>=
 
 # ================= Rework 0.3: races (replace the main trait), lore traits, vials =================
 rep('TRAIT_MULT={BOOKWORM:{int:1.1},FERAL:{dex:1.1},BRUTE:{con:1.1},BOOKWORM_PLUS:{int:1.15},FERAL_PLUS:{dex:1.15},BRUTE_PLUS:{con:1.15}}',
-    'RACES=["HUMAN","ELF","DWARF","HOBBIT"],RACE_PASS={HUMAN:["RUTHLESS","EMPATHETIC"],ELF:["FOCUSED","GIFTED"],DWARF:["DRAGON_BLOOD","REACTIVE"],HOBBIT:["NIMBLE","MINDFUL"]},TRAIT_MULT={}')
+    'RACES=["HUMAN","ELF","DWARF","HOBBIT"],RACE_PASS={HUMAN:[],ELF:[],DWARF:[],HOBBIT:[]},TRAIT_MULT={}')
 rep('rare=(u,t)=>u.kind==="adv"&&u.traitRare===t,', 'rare=(u,t)=>u.kind==="adv"&&(u.traitRare===t||RACE_PASS[u.traitCommon]?.includes(t)===!0),')
 rep('(u.kind==="adv"&&u.traitRare==="GIFTED"?base+(u.traitRarePlus?3:2):base)', '(rare(u,"GIFTED")?base+(__rp(u,"GIFTED")?3:2):base)')
 rep('(rare(u,"REACTIVE")?u.traitRarePlus?.2:.1:0)', '(rare(u,"REACTIVE")?__rp(u,"REACTIVE")?.2:.1:0)')
@@ -196,6 +198,19 @@ rep('["Evo01Vial","Evo23Vial","Evo23Vial2"].includes(ui.oid)', '["Evo23Vial","Ev
 rep('if(ui.oid==="Evo12Vial"||ui.oid==="Evo34Vial"){', 'if(!1){')
 rep('return __collegeMigrate(this,s.quests),', 'return __collegeMigrate(this,s.quests),__raceMigrate(this),')
 
+
+# ================= Rework 0.4: Warcraft III attributes, extra attack, beast summons =================
+# Strength: HP and regeneration. Agility: armor and attack speed (a chance to act twice). Intelligence already feeds mana regeneration.
+rep('return uround((base+dv(u,DOC_STAT[s])+eq)*tm)}', 'return uround((base+__rb(u,s)+(s==="hp"?Math.floor(stat(u,"con")*HP_PER_STR):s==="def"?Math.floor(stat(u,"dex")*ARMOR_PER_AGI):0)+dv(u,DOC_STAT[s])+eq)*tm)}')
+rep('let r=dnum(u,"regeneration")+esum(u,"regeneration");return rare(u,"TROLL_BLOOD")', 'let r=dnum(u,"regeneration")+esum(u,"regeneration")+Math.floor(stat(u,"con")*REGEN_PER_STR);return rare(u,"TROLL_BLOOD")')
+rep('fightTurn(){this.turnEndRequested=!1,this.turnsFighting++,this.selectNextActing();let a=this.acting,st=this.resolveStatus(a);',
+    'fightTurn(){this.turnEndRequested=!1,this.turnsFighting++;let xa=this.__xa&&this.acting&&this.acting.hp>0;this.__xa=!1,xa||this.selectNextActing();let a=this.acting,st=xa?0:this.resolveStatus(a);xa&&this.log(nameOf(a)+" strikes again!","g");')
+rep('if(a._ccN=0,a.hp<=0||st===2)return;let targets;', 'if(a._ccN=0,a.hp<=0||st===2)return;xa||(this.__xa=rnd4()<extraAttack(a));let targets;')
+rep('decideOrder(){this.fighting=', 'decideOrder(){this.__xa=!1,this.fighting=')
+rep('["regeneration",`Regeneration: ${regeneration(a)}`]', '["regeneration",`Regeneration: ${regeneration(a)}`],["extra_attack",`Extra attack: ${Math.round(extraAttack(a)*100)}%`]')
+# beasts answer the call the moment the spell lands (no more corpses)
+rep('this.healingNova(),this.reanimate(u)}else if(u.isMinion)', 'this.healingNova()}else if(u.isMinion)')
+rep('this.cast(caster)}}return targets}dodge(', 'this.cast(caster)}}if(caster.kind==="adv"&&/^ACTIVE_CURSE/.test(caster.def.active))for(let t of targets)t.hp>0&&this.reanimate(t);return targets}dodge(')
 
 DH = os.path.basename(glob.glob(os.path.join(D,'..','data-*.json'))[0])[5:13]
 rep('data-8ac66a83.json', 'data-'+DH+'.json', 2)

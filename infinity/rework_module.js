@@ -39,3 +39,5 @@ function __raceMigrate(g){for(let a of[...g.advs,...(g.tavern?.guests??[])])if(!
 var RACE_BASE={HUMAN:{con:1,int:1,dex:1},ELF:{dex:1,int:2},DWARF:{con:3},HOBBIT:{dex:2,int:1}},RACE_GAIN={HUMAN:{con:.1,int:.1,dex:.1},ELF:{dex:.15,int:.15},DWARF:{con:.3},HOBBIT:{dex:.2,int:.1}};
 function __rb(u,s){return u.kind==="adv"?RACE_BASE[u.traitCommon]?.[s]??0:0}
 function __rg(u,s){return u.kind==="adv"?RACE_GAIN[u.traitCommon]?.[s]??0:0}
+var HP_PER_STR=2,REGEN_PER_STR=.04,ARMOR_PER_AGI=.1;
+function extraAttack(u){return u.kind==="adv"&&!u.isMinion?Math.min(.4,stat(u,"dex")*.0025):0}
