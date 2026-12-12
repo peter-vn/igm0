@@ -36,7 +36,7 @@ function __rp(u,t){return u.traitRare===t&&!!u.traitRarePlus}
 function __raceOf(a){let t=String(a.traitCommon??"").replace("_PLUS",""),w=a.def?.weaponType,i=a.id>0?a.id:0;if(t==="BRUTE"||t==="ENT")return"DWARF";if(t==="FERAL")return"ELF";if(t==="BOOKWORM")return"HUMAN";return w==="type_bow"?"ELF":w==="type_dagger"?"HOBBIT":w==="type_staff"?(i%2?"HUMAN":"ELF"):(i%2?"HUMAN":"DWARF")}
 function __raceMigrate(g){for(let a of[...g.advs,...(g.tavern?.guests??[])])if(!RACES.includes(a.traitCommon)){a.traitCommon=__raceOf(a);a.traitRare&&RACE_PASS[a.traitCommon].includes(a.traitRare)&&(a.traitRare=null,a.traitRarePlus=!1)}}
 
-var RACE_BASE={HUMAN:{con:1,int:1,dex:1},ELF:{dex:1,int:2},DWARF:{con:3},HOBBIT:{dex:2,int:1}},RACE_GAIN={HUMAN:{con:.1,int:.1,dex:.1},ELF:{dex:.15,int:.15},DWARF:{con:.3},HOBBIT:{dex:.2,int:.1}};
+var RACE_BASE={COMMON:{},HUMAN:{con:1,int:1,dex:1},ELF:{dex:1,int:2},DWARF:{con:3},HOBBIT:{dex:2,int:1}},RACE_GAIN={COMMON:{},HUMAN:{con:.1,int:.1,dex:.1},ELF:{dex:.15,int:.15},DWARF:{con:.3},HOBBIT:{dex:.2,int:.1}};
 function __rb(u,s){return u.kind==="adv"?RACE_BASE[u.traitCommon]?.[s]??0:0}
 function __rg(u,s){return u.kind==="adv"?RACE_GAIN[u.traitCommon]?.[s]??0:0}
 var HP_PER_STR=2,REGEN_PER_STR=.04,ARMOR_PER_AGI=.05;
