@@ -71,5 +71,5 @@ def apply(d):
             if o.get('descKey') in S and 'desc' in o: o['desc'] = S[o['descKey']]
     import lore_enemies, lore_ui
     le = lore_enemies.apply(d)
-    nv = lore_items.finalize(d); lu = lore_ui.apply(d)
-    return le + '; ' + no + f'; {ni} items renamed, {nv} colour variants, {ns} sprites retinted; ' + lu + '; ' + f'{len(OVERRIDE)} story texts, {n} skill descriptions synced'
+    nv = lore_items.finalize(d); lu = lore_ui.apply(d); import lore_names; ln = lore_names.apply(d)
+    return le + '; ' + no + f'; {ni} items renamed, {nv} colour variants, {ns} sprites retinted; ' + lu + '; ' + ln + '; ' + f'{len(OVERRIDE)} story texts, {n} skill descriptions synced'
