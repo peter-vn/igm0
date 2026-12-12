@@ -223,6 +223,8 @@ print('reforged variants', len(made))
 d['rework'] = {"mf": mf, "df": df, "ef": ef, "order": NEW, "raids": {r: list(v) for r, v in RAID_NEW.items()}}
 import expansion
 print('expansion', expansion.apply(d, rank_old, d['rework']))
+import lore
+print('lore', lore.apply(d))
 _GR = d['rework'].pop('_gear_rank')
 raw = json.dumps(d, separators=(',', ':')).encode()
 name = 'data-' + hashlib.sha256(raw).hexdigest()[:8] + '.json'

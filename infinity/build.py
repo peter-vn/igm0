@@ -88,8 +88,11 @@ rep('return{title:"Doctrine",body:`<div class="row"><select id="doc-${a.id}">', 
 
 # ---- identity
 rep('var SAVE_KEY="igm_web_save_v1",SAVE_VERSION=1,', mod + 'var SAVE_KEY="igm_rework_save_v1",SAVE_VERSION=1,')
-rep('WEB_VERSION="C2-0.29 (base 1.2.48 (2026-11-16))"', 'WEB_VERSION="Rework 0.2 (2026-12-10): Circle 2 C2-0.29 + web 1.3.4 fixes + expansion"')
+rep('WEB_VERSION="C2-0.29 (base 1.2.48 (2026-11-16))"', 'WEB_VERSION="Rework 0.3 (2026-12-12): Circle 2 C2-0.29 + web 1.3.4 fixes + expansion + Middle-earth"')
 NOTES = [
+ "Middle-earth (Rework 0.3): every adventurer now has a Race instead of a main trait. Races never change. Man: +5% to all three stats and +20% critical damage. Elf: +10% Dex, +5% Int and fewer misses. Dwarf: +10% Con and damage reduction. Hobbit: +5% Dex and Int, 8% dodge and 10% status immunity. Ent: +15% Con, -10% Dex, regenerates HP, but fire hurts 50% more. The tavern picks classes that suit each race.",
+ "Rare traits keep working and can still be changed with Evo23 Vials (your race already grants one trait, so that one is not offered). Evo01 Vials no longer exist; Evo12 Vials now make the rare trait '+'. Cursed is now Ringbearer's Burden, Nocturnal is Starlit, Blessed is the Phial of Galadriel, Troll Blood is Ent-draught, Dragon Blood is Mithril Weave and Intimidating is Strider's Presence.",
+ "Classes follow the lore: the Death Knight, Demon and Balrog lines are closed to new heroes (heroes already in them can continue) and many classes were renamed (Burglar, Rangers, Rohan riders, Istari, Knights of Dol Amroth...). Two new lines: the Dwarven Mountain King (Guard): Storm Bolt, Thunder Clap and Avatar; and the Steward of Gondor (Knight): Banner of Gondor, Shield of Gondor and Return of the King.",
  "Expansion: 11 new dungeons and 4 new raids. Nine crossings now sit between the old regions (Elderwood, Witherbloom Hollow, Sha'huri Dunes, The Glass Flats, Ashen Field, The Pilgrims' Road, Gilded Capital, The Undercroft, Drowned Port, The Rime Fjord, Shattered Peaks, The Emberfrost Chasm, Hollow Deep, Quaking Grove, The Cinder Thicket, Burning Plains, Starfall Crater, Shifting City, The Mirror Quarter, Molten Valley). The route stays linear: each region opens its crossing, the crossing opens the next region at room 60. After The Deep Core: The Sunless Rift, The Hollow Crown and the finale, The Mirror Throne.",
  "New raids: The Rotroot Heart (Witherbloom Hollow, room 120), The Drowned Vault (The Undercroft, 120), The Fallen Observatory (Starfall Crater, 120) and The Mirror Throne (The Hollow Crown, 100; an epic raid, conquered once). Each boss drops a unique: Rotroot Circlet, Drowned Captain's Cutlass, Starfall Staff, Crown of Reflections.",
  "Every new zone has its own monsters (kin of both neighbours, scaled between them), two new materials, its own search events (traps, springs, curses, blessings) and a gear set to craft; the merchant sells it too. New achievements: Rotroot, Count Them All, Way Home, Sunless, The Hollow King.",
@@ -153,6 +156,44 @@ rep('for(let id of C2X_RAID3){let a=D.areas[id];a&&(a.adventurersNumber=8,a.unlo
     'for(let id of C2X_RAID3){let a=D.areas[id];a&&(a.adventurersNumber=8)}}')
 rep('let LL=g.areas.LostLands,DD=g.areas.TheDireDescent;if(LL&&(LL.maxProgress>=100||DD?.unlocked))for(let id of C2X_RAID3)g.areas[id]&&(g.areas[id].unlocked=!0);',
     'let DD=g.areas.TheDireDescent;__towerOpen(g);')
+
+# ================= Rework 0.3: races (replace the main trait), lore traits, vials =================
+rep('TRAIT_MULT={BOOKWORM:{int:1.1},FERAL:{dex:1.1},BRUTE:{con:1.1},BOOKWORM_PLUS:{int:1.15},FERAL_PLUS:{dex:1.15},BRUTE_PLUS:{con:1.15}}',
+    'RACES=["HUMAN","ELF","DWARF","HOBBIT","ENT"],RACE_PASS={HUMAN:["RUTHLESS"],ELF:["FOCUSED"],DWARF:["DRAGON_BLOOD"],HOBBIT:["NIMBLE","MINDFUL"],ENT:["TROLL_BLOOD"]},TRAIT_MULT={HUMAN:{con:1.05,int:1.05,dex:1.05},ELF:{dex:1.1,int:1.05},DWARF:{con:1.1},HOBBIT:{dex:1.05,int:1.05},ENT:{con:1.15,dex:.9}}')
+rep('rare=(u,t)=>u.kind==="adv"&&u.traitRare===t,', 'rare=(u,t)=>u.kind==="adv"&&(u.traitRare===t||RACE_PASS[u.traitCommon]?.includes(t)===!0),')
+rep('return rare(u,"RUTHLESS")?v*(1+(u.traitRarePlus?.3:.2)):v}', 'return rare(u,"RUTHLESS")?v*(1+(__rp(u,"RUTHLESS")?.3:.2)):v}')
+rep('(rare(u,"NIMBLE")?u.traitRarePlus?.18:.08:0)', '(rare(u,"NIMBLE")?__rp(u,"NIMBLE")?.18:.08:0)')
+rep('(rare(u,"MINDFUL")?u.traitRarePlus?.2:.1:0)', '(rare(u,"MINDFUL")?__rp(u,"MINDFUL")?.2:.1:0)')
+rep('rare(u,"TROLL_BLOOD")&&(r+=Math.round((Math.floor(u.def.maxLevel/10)+(u.ascended?9:0))*(u.traitRarePlus?2:1)))', 'rare(u,"TROLL_BLOOD")&&(r+=Math.round((Math.floor(u.def.maxLevel/10)+(u.ascended?9:0))*(__rp(u,"TROLL_BLOOD")?2:1)))')
+rep('rare(u,"DRAGON_BLOOD")&&(r+=Math.round((Math.floor(u.def.maxLevel/10)+(u.ascended?9:0))*(u.traitRarePlus?2:1)))', 'rare(u,"DRAGON_BLOOD")&&(r+=Math.round((Math.floor(u.def.maxLevel/10)+(u.ascended?9:0))*(__rp(u,"DRAGON_BLOOD")?2:1)))')
+rep('att.kind==="adv"&&att.traitRare==="FOCUSED"&&(hit+=att.traitRarePlus?.25:.15)', 'rare(att,"FOCUSED")&&(hit+=__rp(att,"FOCUSED")?.25:.15)')
+# Ents burn harder
+rep('uround(((fx.cause?bonus(fx.cause,"onFireBonusDamage"):0)*.01+.05)*maxH*this.magicAmp())', 'uround(((fx.cause?bonus(fx.cause,"onFireBonusDamage"):0)*.01+.05)*maxH*this.magicAmp()*(e.kind==="adv"&&e.traitCommon==="ENT"?1.5:1))')
+# tavern: race first, class biased by race
+rep('let r=Math.random(),cls=r<.25?"Footman":r<.5?"Rogue":r<.75?"Archer":"Apprentice",rc=Math.random(),common=rc<2/15?"BOOKWORM":rc<4/15?"BRUTE":rc<6/15?"FERAL":null,rr=Math.random(),rare2=rr<RARE_TRAITS.length/70?RARE_TRAITS[Math.floor(rr*70)]:null;return rare2&&common&&rare2.replace("_PLUS","")===common&&(rare2=null),this.addGuest(cls,common,rare2)}',
+    'let rc=Math.random(),common=rc<.3?"HUMAN":rc<.5?"ELF":rc<.7?"DWARF":rc<.9?"HOBBIT":"ENT",PREF={HUMAN:["Footman","Apprentice"],ELF:["Archer","Apprentice"],DWARF:["Footman","Footman"],HOBBIT:["Rogue","Archer"],ENT:["Footman","Apprentice"]}[common],r=Math.random(),cls=r<.55?PREF[Math.floor(r*2/.55)]:["Footman","Rogue","Archer","Apprentice"][Math.floor(Math.random()*4)],rr=Math.random(),rare2=rr<RARE_TRAITS.length/70?RARE_TRAITS[Math.floor(rr*70)]:null;return rare2&&RACE_PASS[common].includes(rare2)&&(rare2=null),this.addGuest(cls,common,rare2)}')
+rep('this.addGuest("Footman",null)', 'this.addGuest("Footman","DWARF")', 2)
+rep('this.addGuest("LightDisciple","BOOKWORM")', 'this.addGuest("LightDisciple","HUMAN")')
+rep('this.addGuest("Archer","FERAL")', 'this.addGuest("Archer","ELF")')
+rep('ALPHA_MAIN={type_sword:"BRUTE_PLUS",type_staff:"BOOKWORM_PLUS",type_bow:"FERAL_PLUS",type_dagger:"FERAL_PLUS"}', 'ALPHA_MAIN={type_sword:"DWARF",type_staff:"HUMAN",type_bow:"ELF",type_dagger:"HOBBIT"}')
+rep('ALPHA_MAIN[a.def.weaponType]??"BRUTE_PLUS"', 'ALPHA_MAIN[a.def.weaponType]??"DWARF"')
+rep('traitCommon:"BRUTE",traitRare:"FOCUSED"', 'traitCommon:"HUMAN",traitRare:"GIFTED"')
+# vials: Evo01 is gone, Evo12 upgrades the rare trait
+rep('STORE_EXTRA={Evo01Vial:500,', 'STORE_EXTRA={')
+rep('"EmberStrand","Evo01Vial","Evo12Vial"', '"EmberStrand","Evo12Vial"')
+rep('"Intercession","ParagonScroll","Evo01Vial","Evo12Vial"', '"Intercession","ParagonScroll","Evo12Vial"')
+rep('Evo01 and Evo23 Vials 500, Evo12 Vial and Intercession 2,500', 'Evo23 Vial 500, Evo12 Vial and Intercession 2,500')
+_old = ('let MAIN=["BOOKWORM","BRUTE","FERAL"],base=String(a.traitCommon??"").replace("_PLUS","");if(itemId==="Evo01Vial"){if(!MAIN.includes(choice)||choice===a.traitCommon)return fail("Choose a different main trait.");if(a.traitRare===choice+"_PLUS")return fail(\'The rare trait is already its "+" version.\');a.traitCommon=choice}else if(itemId==="Evo12Vial"){if(!MAIN.includes(a.traitCommon))return fail(a.traitCommon?.endsWith("_PLUS")?\'The main trait is already "+".\':"The adventurer has no main trait yet (use an Evo01 Vial first).");if(a.traitRare===base+"_PLUS")return fail(\'The rare trait is already that "+" trait.\');a.traitCommon=base+"_PLUS"}else if(itemId==="Evo23Vial"||itemId==="Evo23Vial2"){')
+rep(_old, 'if(itemId==="Evo12Vial"){if(!a.traitRare)return fail("The adventurer has no rare trait yet.");if(a.traitRarePlus)return fail(\'The rare trait is already "+".\');a.traitRarePlus=!0}else if(itemId==="Evo23Vial"||itemId==="Evo23Vial2"){')
+rep('a.traitRare=choice,a.traitRarePlus=!1}else if(itemId==="Evo34Vial"){if(!a.traitRare)return fail("The adventurer has no rare trait yet.");if(a.traitRarePlus)return fail(\'The rare trait is already "+".\');a.traitRarePlus=!0}else return fail("Not a vial.")',
+    'if(RACE_PASS[a.traitCommon]?.includes(choice))return fail("Your race already grants that trait.");a.traitRare=choice,a.traitRarePlus=!1}else return fail("Not a vial.")')
+rep('let main=id==="Evo01Vial",', 'let main=!1,')
+rep('.filter(t=>t!==(main?a.traitCommon:a.traitRare)).map(t=>`<button class="grow trow"', '.filter(t=>t!==(main?a.traitCommon:a.traitRare)&&!RACE_PASS[a.traitCommon]?.includes(t)).map(t=>`<button class="grow trow"')
+rep('["Evo01Vial","Evo23Vial","Evo23Vial2"].includes(ui.oid)', '["Evo23Vial","Evo23Vial2"].includes(ui.oid)')
+rep('if(ui.oid==="Evo12Vial"||ui.oid==="Evo34Vial"){', 'if(ui.oid==="Evo12Vial"){')
+rep('ask(it==="Evo12Vial"?`Upgrade the main trait of ${ad?.nick??""} to its "+" version?`:`Upgrade the rare trait', 'ask(`Upgrade the rare trait')
+rep('return __collegeMigrate(this,s.quests),', 'return __collegeMigrate(this,s.quests),__raceMigrate(this),')
+
 
 DH = os.path.basename(glob.glob(os.path.join(D,'..','data-*.json'))[0])[5:13]
 rep('data-8ac66a83.json', 'data-'+DH+'.json', 2)
