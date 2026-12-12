@@ -83,6 +83,17 @@ def apply(d):
                     if sk.get('nameKey'): S[sk['nameKey']] = sk['name']
                     nr += 1
                 break
+    # ---- WC3 mechanics for the remaining generic actives (data-driven steps)
+    SK = {s['key']: s for s in d['skills']}
+    cl = SK['ACTIVE_MIGHTY_STRIKE']
+    cl['steps'].append(dict(cl['steps'][0], damageAmp=0.5))  # Cleave: splash on another random enemy
+    cl['desc'] = 'Strikes an enemy for 200% damage, then cleaves another random enemy for 50% damage'
+    S[cl['descKey']] = cl['desc']
+    for key, nm, ds in (('ACTIVE_STOMP', 'War Stomp', None),
+                        ('ACTIVE_DESERT_JUDGEMENT', 'Rain of Harad', None)):
+        sk = SK[key]; sk['name'] = nm
+        if sk.get('nameKey'): S[sk['nameKey']] = nm
+        nr += 1
     # ---- doctrines
     for k, (nm, sh, ds) in DOC.items():
         t = d['doctrines']['doctrines'][k]; t['name'], t['short'], t['desc'] = nm, sh, ds
