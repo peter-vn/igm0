@@ -234,6 +234,8 @@ rep("""a.ascended?(a.paragon??0)>=PARAGON.max?fail(`Paragon ${PARAGON.max} is th
     """a.ascended?fail("This hero already used an Intercession."):(a.ascended=!0,a.hp=maxHp(a),this.removeItem("Intercession",1),this.quests.seen||this.extractQuests(),ok())""")
 rep("""ask(ad?.ascended?`${ad.nick} gains Paragon ${(ad.paragon??0)+1} without resetting the level?`:`Ascend ${ad?.nick??""} without resetting the level?`,()=>{let was=ad?.ascended;res(g.useIntercession(adv),was?"Paragon rank gained.":"Ascended!")""",
     """ask(`Use Intercession on ${ad?.nick??""}?\\n\\n+20% to the hero's own HP, Constitution, Dexterity and Intelligence (base, level growth, potions and traits; gear and doctrine are not boosted). One use per hero.`,()=>{res(g.useIntercession(adv),"Intercession granted!")""")
+# pic() must understand tinted image keys (key~r..s..b..), otherwise tinted classes lose their picture in the promotion list
+rep('pic=(name,cls="")=>IMGS()[name]?`<img class="${cls}" src="${IMGS()[name]}" alt="">`:""', 'pic=(name,cls="")=>{let k=String(name).split("~")[0],src=IMGS()[k],tf=String(name).includes("~")?__tf(name):"";return src?`<img class="${cls}" src="${src}"${tf?` style="filter:${tf}"`:""} alt="">`:""}')
 open(os.path.join(D,'..','index.html'), 'w', encoding='utf-8').write(s)
 print('ok', len(s))
 
