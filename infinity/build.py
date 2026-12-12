@@ -236,6 +236,17 @@ rep("""ask(ad?.ascended?`${ad.nick} gains Paragon ${(ad.paragon??0)+1} without r
     """ask(`Use Intercession on ${ad?.nick??""}?\\n\\n+20% to the hero's own HP, Constitution, Dexterity and Intelligence (base, level growth, potions and traits; gear and doctrine are not boosted). One use per hero.`,()=>{res(g.useIntercession(adv),"Intercession granted!")""")
 # pic() must understand tinted image keys (key~r..s..b..), otherwise tinted classes lose their picture in the promotion list
 rep('pic=(name,cls="")=>IMGS()[name]?`<img class="${cls}" src="${IMGS()[name]}" alt="">`:""', 'pic=(name,cls="")=>{let k=String(name).split("~")[0],src=IMGS()[k],tf=String(name).includes("~")?__tf(name):"";return src?`<img class="${cls}" src="${src}"${tf?` style="filter:${tf}"`:""} alt="">`:""}')
+# mobile frame: fixed-size shell, only #view scrolls (no page-level scroll / rubber-band into the dark background)
+FRAME_CSS = """<style id="rw-frame">
+html:has(body:not(.desk)){height:100%;overflow:hidden;overscroll-behavior:none;scrollbar-gutter:auto;background:#151515}
+body:not(.desk){height:100vh;height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column}
+body:not(.desk) .top{position:relative;flex:none}
+body:not(.desk) #tutorial{flex:none;width:100%;box-sizing:border-box}
+body:not(.desk) main#view{flex:1 1 auto;min-height:0;width:100%;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+</style>
+</head>"""
+rep('</head>', FRAME_CSS)
+rep('let y=scrollY;morph($("#view"),vh),ui.lastView=vh,scrollY!==y&&scrollTo(0,y)', 'let vw=$("#view"),y=vw.scrollTop;morph(vw,vh),ui.lastView=vh,vw.scrollTop!==y&&(vw.scrollTop=y)')
 open(os.path.join(D,'..','index.html'), 'w', encoding='utf-8').write(s)
 print('ok', len(s))
 
