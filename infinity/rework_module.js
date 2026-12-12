@@ -68,6 +68,6 @@ function __bash(g,a,t){if(a.kind!=="adv"||!t||t.hp<=0)return;let l=__pl(a,"BASH"
 var __CLS_FIX={DarkKnight:"Knight",DeathKnight:"Knight",Scourge:"Knight",Tyrant:"Knight",Overlord:"Knight",BlackRegent:"Knight",Unchained:"Necromancer",Demon:"Necromancer",InfernalLord:"Necromancer",InfernalPrince:"Necromancer",Balrog:"Necromancer"};
 function __clsFix(c){return D.advs[c]?c:(__CLS_FIX[c]&&D.advs[__CLS_FIX[c]]?__CLS_FIX[c]:c)}
 
-// Rework 0.8d: Intercession gives +20% HP/Con/Dex/Int once per hero (a.ascended = gold border). Paragon is gone.
-function stat(u,s){if(u.kind==="enemy"||!u.ascended)return __stat0(u,s);if(s==="hp"){u.__ic=1;let v=__stat0(u,"hp");u.__ic=0;return Math.round(v*1.2)}let v=__stat0(u,s);return(s==="con"||s==="dex"||s==="int")&&!u.__ic?Math.round(v*1.2):v}
+// Rework 0.8d: Intercession gives +20% to the hero's own HP/Con/Dex/Int (not gear/doctrine) once per hero (a.ascended = gold border). Paragon is gone.
+function __ic(u,s,v){return u.ascended&&(s==="con"||s==="dex"||s==="int"||s==="hp")?v*1.2:v}
 function __dropInter(g){for(let a of g.advs)a.paragon=0}
