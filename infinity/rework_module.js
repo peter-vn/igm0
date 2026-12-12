@@ -67,3 +67,6 @@ function __bash(g,a,t){if(a.kind!=="adv"||!t||t.hp<=0)return;let l=__pl(a,"BASH"
 // Hero lines moved to monsters in Rework 0.8: old saves map them to the closest surviving class.
 var __CLS_FIX={DarkKnight:"Knight",DeathKnight:"Knight",Scourge:"Knight",Tyrant:"Knight",Overlord:"Knight",BlackRegent:"Knight",Unchained:"Necromancer",Demon:"Necromancer",InfernalLord:"Necromancer",InfernalPrince:"Necromancer",Balrog:"Necromancer"};
 function __clsFix(c){return D.advs[c]?c:(__CLS_FIX[c]&&D.advs[__CLS_FIX[c]]?__CLS_FIX[c]:c)}
+
+// Paragon removed in Rework 0.8: a stored Intercession is refunded in gems (its store price).
+function __dropInter(g){for(let k of ["Intercession","ParagonScroll"]){let n=g.items[k];n&&(g.gems=(g.gems??0)+2500*n,delete g.items[k])}for(let a of g.advs)a.paragon=0}
