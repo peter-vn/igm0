@@ -122,14 +122,14 @@ rep('Math.floor(u.def.maxLevel/5)', 'Math.floor(u.def.maxLevel/10)', 2)
 rep('pre=(t[k]??0)*a.def.maxLevel*st', 'pre=(t[k]??0)*(a.def.maxLevel/2)*st')
 rep('canAscend(a){return!!a&&a.def.maxLevel>=45&&', 'canAscend(a){return!!a&&a.def.maxLevel>=90&&')
 # Rework 0.8: doctrine opens at level 50, so ascension no longer resets the hero. It happens once, in place; Paragon ranks come from Intercession.
-rep('canAscend(a){return!!a&&a.def.maxLevel>=90&&a.level>=a.def.maxLevel&&(!a.ascended||(a.paragon??0)<PARAGON.max)}', 'canAscend(a){return!!a&&!a.ascended&&a.def.maxLevel>=90&&a.level>=a.def.maxLevel}')
+rep('canAscend(a){return!!a&&a.def.maxLevel>=90&&a.level>=a.def.maxLevel&&(!a.ascended||(a.paragon??0)<PARAGON.max)}', 'canAscend(a){return!1}')
 rep('let paragon=a.ascended;this.interruptExploration(a.id);let to=this.ascendTarget(a);a.cls=to,a.def=D.advs[to],a.level=1,a.exp=0,a.ascended=!0,paragon&&(a.paragon=(a.paragon??0)+1);for(let s of SLOTS2)a[s]&&!this.canEquip(a,a[s],s)&&(this.addItem(a[s].id,1),a[s]=null);return a.weapon||(a.weapon=D.items[DEFAULT_WEAPON[a.def.weaponType]]??null),a.hp=maxHp(a),this.quests.seen||this.extractQuests(),this.world().ach("ASCENDED"),ok()}',
     'a.ascended=!0;return a.hp=maxHp(a),this.quests.seen||this.extractQuests(),this.world().ach("ASCENDED"),ok()}')
 rep('Only a level 45 adventurer of a final class can ascend.', 'Only a level 90 hero of a final class can ascend, and only once.')
 rep('row(D.advs[g.ascendTarget(a)]?.image,D.advs[g.ascendTarget(a)]?.name??"",`data-act="ascend" data-id="${a.id}"`,!0)', 'row(a.def.image,"Ascend",`data-act="ascend" data-id="${a.id}"`,!0)')
-rep('Paragon 1 and 2: an ascended level 45 hero of a final class ascends again (Intercession). Base stats x1.5 after the ascension, then x1.61 at Paragon 1 and x1.74 at Paragon 2; each rank also gives +25% doctrine bonuses, +9% damage dealt and -8% damage taken. Tap the Paragon label in the hero dialog for the totals.', 'Ascension: a level 90 hero of a final class ascends once, with nothing reset (level, class, gear and doctrine are kept). Base stats x1.5 afterwards. There are no Paragon ranks.')
-rep('Intercession ascends without resetting the level; on an ascended hero it gives the next Paragon rank, also without reset. The Paragon Writ was merged into it.', 'Intercession and Paragon were removed: a stored Intercession is refunded as 2,500 gems.')
-rep('Paragon: two ranks after the ascension (see Progression).', 'Ascension at level 90, once and without reset (see Progression).')
+rep('Paragon 1 and 2: an ascended level 45 hero of a final class ascends again (Intercession). Base stats x1.5 after the ascension, then x1.61 at Paragon 1 and x1.74 at Paragon 2; each rank also gives +25% doctrine bonuses, +9% damage dealt and -8% damage taken. Tap the Paragon label in the hero dialog for the totals.', 'There is no ascension and no Paragon: stats come from levels, gear, traits, doctrine and potions.')
+rep('Intercession ascends without resetting the level; on an ascended hero it gives the next Paragon rank, also without reset. The Paragon Writ was merged into it.', 'Ascension, Paragon and Intercession were removed: a stored Intercession is refunded as 2,500 gems.')
+rep('Paragon: two ranks after the ascension (see Progression).', 'No ascension or Paragon (see Progression).')
 rep('PARAGON={asc:1.5,mult:[1,1.07,1.16],step:.05,max:2,lp:0,crit:0,critDmg:0,dmg:.09,dr:.08,doc:.25}', 'PARAGON={asc:1.5,mult:[1],step:0,max:0,lp:0,crit:0,critDmg:0,dmg:0,dr:0,doc:0}')
 rep('delete this.items.ParagonScroll),', 'delete this.items.ParagonScroll),__dropInter(this),')
 rep('function makeAdv(cls,o={}){let def=D.advs[cls];', 'function makeAdv(cls,o={}){cls=__clsFix(cls);let def=D.advs[cls];')
@@ -224,6 +224,10 @@ rep('this.cast(caster)}}return targets}dodge(', 'this.cast(caster)}}if(caster.ki
 
 DH = os.path.basename(glob.glob(os.path.join(D,'..','data-*.json'))[0])[5:13]
 rep('data-8ac66a83.json', 'data-'+DH+'.json', 2)
+# Rework 0.8c: Ascension removed (stat growth already outweighs it): no x1.5 base stats, no doubled potion cap
+rep('ascMul=u=>u.ascended?(PARAGON.asc??1.5)*(PARAGON.mult?.[u.paragon??0]??Math.pow(1+PARAGON.step,u.paragon??0)):1', 'ascMul=u=>1')
+rep('if(!a.ascended)return Math.trunc(pre+1e-9);', 'return Math.trunc(pre+1e-9);')
+rep('"Ascension needs x1.5 experience per level (original x2).",', '')
 open(os.path.join(D,'..','index.html'), 'w', encoding='utf-8').write(s)
 print('ok', len(s))
 

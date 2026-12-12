@@ -69,4 +69,4 @@ var __CLS_FIX={DarkKnight:"Knight",DeathKnight:"Knight",Scourge:"Knight",Tyrant:
 function __clsFix(c){return D.advs[c]?c:(__CLS_FIX[c]&&D.advs[__CLS_FIX[c]]?__CLS_FIX[c]:c)}
 
 // Paragon removed in Rework 0.8: a stored Intercession is refunded in gems (its store price).
-function __dropInter(g){for(let k of ["Intercession","ParagonScroll"]){let n=g.items[k];n&&(g.gems=(g.gems??0)+2500*n,delete g.items[k])}for(let a of g.advs)a.paragon=0}
+function __dropInter(g){for(let k of ["Intercession","ParagonScroll"]){let n=g.items[k];n&&(g.gems=(g.gems??0)+2500*n,delete g.items[k])}for(let a of g.advs)a.paragon=0,a.ascended=!1}
