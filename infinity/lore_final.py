@@ -67,4 +67,6 @@ def apply(d):
         for o in d[grp]:
             if o.get('nameKey') in S: o['name'] = S[o['nameKey']]
             if o.get('descKey') in S and 'desc' in o: o['desc'] = S[o['descKey']]
-    return f'{len(OVERRIDE)} story texts, {n} skill descriptions synced'
+    import lore_enemies
+    le = lore_enemies.apply(d)
+    return le + '; ' + f'{len(OVERRIDE)} story texts, {n} skill descriptions synced'
