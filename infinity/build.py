@@ -68,7 +68,7 @@ rep('collectDrops(areaId){let a=this.areas[areaId],favs=this.pets.filter(p=>p.fa
 rep('if(it?.type==="egg"){while(n>0&&this.pets.length<cap.shelter(this)){let id=this.pets.reduce((m,p)=>Math.max(m,p.id),-1)+1,pet=hatch(d.id,id);if(!pet)break;this.pets.push(pet),n--}}else if(isFood&&tg.length){', 'if(isFood&&tg.length){')
 rep('{let v=u.accessory.stats?.[EQ_KEY[s]];typeof v=="number"&&(eq+=v)}', 'eq+=__es1(u.accessory,EQ_KEY[s]);')
 rep('chestFull(){return this.drops.reduce((s,d)=>s+d.n,0)>=2e3}', 'chestCap(){return this.G?.redeemed?.includes("chest20k")?2e4:2e3}chestFull(){return this.drops.reduce((s,d)=>s+d.n,0)>=this.chestCap()}')
-rep('GIFT_CODES={devtools(g){', 'GIFT_CODES={chest20k(g){return"Loot chests now hold 20,000 items instead of 2,000."},devtools(g){')
+rep('GIFT_CODES={devtools(g){', 'GIFT_CODES={squad(g){return __testSquad(g,.5)},squadmax(g){return __testSquad(g,1)},chest20k(g){return"Loot chests now hold 20,000 items instead of 2,000."},devtools(g){')
 rep('<button class="chest ${tot>=2e3?"full":""}"', '<button class="chest ${tot>=a.chestCap()?"full":""}"')
 rep('${pic(tot>=2e3?"loot_chest_full":"loot_chest")||""}<small>${tot}/2k</s', '${pic(tot>=a.chestCap()?"loot_chest_full":"loot_chest")||""}<small>${tot}/${a.chestCap()/1e3}k</s')
 rep('var growthBonus=(u,s)=>{', 'var growthBonus=(u,s)=>{let a=ascMul(u),c=u.__gb;return(!c||c.cls!==u.cls||c.lv!==u.level||c.a!==a)&&(c=u.__gb={cls:u.cls,lv:u.level,a}),c[s]??(c[s]=__gb0(u,s))},__gb0=(u,s)=>{')
@@ -88,7 +88,7 @@ rep('return{title:"Doctrine",body:`<div class="row"><select id="doc-${a.id}">', 
 
 # ---- identity
 rep('var SAVE_KEY="igm_web_save_v1",SAVE_VERSION=1,', mod + 'var SAVE_KEY="igm_rework_save_v1",SAVE_VERSION=1,')
-rep('WEB_VERSION="C2-0.29 (base 1.2.48 (2026-11-16))"', 'WEB_VERSION="Rework 0.3 (2026-12-12): Circle 2 C2-0.29 + web 1.3.4 fixes + expansion + Middle-earth"')
+rep('WEB_VERSION="C2-0.29 (base 1.2.48 (2026-11-16))"', 'WEB_VERSION="Rework 0.5 (2026-12-12): Circle 2 C2-0.29 + web 1.3.4 fixes + Middle-earth"')
 NOTES = [
  "Warcraft III attributes (Rework 0.4): Strength (Constitution) gives max HP and regeneration, Agility (Dexterity) gives armor and attack speed, Intelligence feeds mana regeneration, and the main attribute still sets the damage. Attack speed works as a chance for a second action in the same turn (0.25% per Dexterity, at most 40%).",
  "Middle-earth (Rework 0.3): every adventurer has a Race instead of a main trait; races never change. A race only gives attribute points like a Warcraft III hero: Man (+1 Con/Int/Dex to start, +0.1 each per level), Elf (+1 Dex +2 Int, +0.15 Dex and Int per level), Dwarf (+3 Con, +0.3 Con per level), Hobbit (+2 Dex +1 Int, +0.2 Dex and +0.1 Int per level). The tavern picks classes that suit each race.",
@@ -145,7 +145,7 @@ rep('case"status_party":this.bad(T("log_the_desert_finding_1"));', 'case"status_
 rep('this.good(T("log_enchanted_forest_finding_2").replace(/^"|"$/g,""));break;', 'this.good(T(a.msg??"log_enchanted_forest_finding_2").replace(/^"|"$/g,""));break;')
 rep('key=(TRAP_TEXT[id]??[])[nth];', 'key=a.msg??(TRAP_TEXT[id]??[])[nth];')
 rep('["THE_TOWER","The Tower","Conquer The Tower.",g=>g.raidCompleted("TheTower")]]',
-    '["THE_TOWER","The Tower","Conquer The Tower.",g=>g.raidCompleted("TheTower")],["ROTROOT","Rotroot","Defeat the Rotroot Matriarch.",g=>g.raidCompleted("RotrootHeart")],["DROWNED_VAULT","Count Them All","Defeat Captain Morrow in The Drowned Vault.",g=>g.raidCompleted("DrownedVault")],["STARFALL","Way Home","Defeat the Starfallen Seraph.",g=>g.raidCompleted("FallenObservatory")],["SUNLESS","Sunless","Unlock The Sunless Rift.",g=>!!g.areas.SunlessRift?.unlocked],["THE_HOLLOW_KING","The Hollow King","Conquer The Mirror Throne.",g=>g.raidCompleted("MirrorThrone")]]')
+    '["THE_TOWER","The Tower","Conquer The Tower.",g=>g.raidCompleted("TheTower")]]')
 rep('.dcard.haspet { min-height: 142px; }', '.dcard.haspet { min-height: 142px; } .bf.tnt::after{content:"";position:absolute;inset:0;background:var(--tbg) center bottom/cover no-repeat;filter:var(--tf);z-index:-1;pointer-events:none} .dcard.tnt{isolation:isolate;background:hsl(var(--h) 30% 22%)} .dcard.tnt::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#303030 30%,#30303000 85%),var(--tbn,none) right center/cover no-repeat;filter:var(--tf);z-index:-1;pointer-events:none}')
 
 # ---- no wandering merchant gift, no Blight monsters, traps scale with the dungeon
@@ -196,7 +196,7 @@ rep('let main=id==="Evo01Vial",', 'let main=!1,')
 rep('.filter(t=>t!==(main?a.traitCommon:a.traitRare)).map(t=>`<button class="grow trow"', '.filter(t=>t!==(main?a.traitCommon:a.traitRare)&&!RACE_PASS[a.traitCommon]?.includes(t)).map(t=>`<button class="grow trow"')
 rep('["Evo01Vial","Evo23Vial","Evo23Vial2"].includes(ui.oid)', '["Evo23Vial","Evo23Vial2"].includes(ui.oid)')
 rep('if(ui.oid==="Evo12Vial"||ui.oid==="Evo34Vial"){', 'if(!1){')
-rep('return __collegeMigrate(this,s.quests),', 'return __collegeMigrate(this,s.quests),__raceMigrate(this),')
+rep('return __collegeMigrate(this,s.quests),', 'return __collegeMigrate(this,s.quests),__raceMigrate(this),__purgeGone(this),')
 
 
 # ================= Rework 0.4: Warcraft III attributes, extra attack, beast summons =================
@@ -216,3 +216,5 @@ DH = os.path.basename(glob.glob(os.path.join(D,'..','data-*.json'))[0])[5:13]
 rep('data-8ac66a83.json', 'data-'+DH+'.json', 2)
 open(os.path.join(D,'..','index.html'), 'w', encoding='utf-8').write(s)
 print('ok', len(s))
+
+rep('TEST_CODES=new Set(["zephyr",', 'TEST_CODES=new Set(["squad","squadmax","zephyr",')

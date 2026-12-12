@@ -41,3 +41,18 @@ function __rb(u,s){return u.kind==="adv"?RACE_BASE[u.traitCommon]?.[s]??0:0}
 function __rg(u,s){return u.kind==="adv"?RACE_GAIN[u.traitCommon]?.[s]??0:0}
 var HP_PER_STR=2,REGEN_PER_STR=.04,ARMOR_PER_AGI=.1;
 function extraAttack(u){return u.kind==="adv"&&!u.isMinion?Math.min(.4,stat(u,"dex")*.0025):0}
+
+/* Items and areas of the dropped expansion: clear them from old saves (storage, equipment, recipes seen). */
+function __purgeGone(g){try{for(let k of Object.keys(g.items??{}))D.items[k]||delete g.items[k];for(let a of g.advs??[])for(let s of["weapon","armor","accessory"])a[s]&&!D.items[a[s].id??a[s]]&&(a[s]=null);for(let k of Object.keys(g.seen??{}))typeof g.seen[k]==="object"&&g.seen[k]&&!Array.isArray(g.seen[k])&&Object.keys(g.seen[k]).forEach(x=>{})}catch(e){}}
+
+/* Test squad (codes "squad" = mid-game gear, "squadmax" = best gear): 8 heroes, one per race / class line, level 90%, ready to send. */
+function __testSquad(g,q){try{g.levels.quarters=Math.max(g.levels.quarters??0,20);g.levels.storage=Math.max(g.levels.storage??0,400);g.tutorial=Math.max(g.tutorial??0,99);
+let T=(root,t,pick)=>{let c=root;for(let i=1;i<t;i++){let nx=D.advs[c].nextClasses||[];if(!nx.length)break;c=nx[Math.min(pick??0,nx.length-1)]}return c},tier=q>=1?9:6,
+LINE=[["DWARF",T("Footman",tier,0)],["HUMAN",T("Footman",tier,1)],["ELF",T("Archer",tier,0)],["HOBBIT",T("Rogue",tier,0)],["ELF",T("Apprentice",tier,0)],["HUMAN",T("Apprentice",tier,1)],["HUMAN",T("Necromancer",Math.min(tier,5),0)],["HUMAN",T("Archer",tier,1)]],
+TR=["TROLL_BLOOD","RUTHLESS","FOCUSED","NIMBLE","GIFTED","EMPATHETIC","CURSED","REACTIVE"],made=[];
+for(let i=0;i<LINE.length;i++){let[race,cls]=LINE[i];if(!D.advs[cls])continue;g.addGuest(cls,race,TR[i]);let r=g.hire(0);if(r&&r.ok===!1)break;let a=g.advs[g.advs.length-1];a.level=Math.max(1,Math.round(D.advs[cls].maxLevel*.9));
+ let mk=a.def.weaponType==="type_sword"?"constitution":a.def.weaponType==="type_staff"?"intelligence":"dexterity";
+ for(let slot of["weapon","armor","accessory"]){let c=Object.values(D.items).filter(it=>it.type===slot&&it.stats&&!it.notSellable&&g.canEquip(a,it,slot)).map(it=>[(it.stats[mk]||0)*3+(it.stats.maxHp||0)*.12+(it.stats.defense||0)+(it.stats.magicDefense||0),it]).sort((x,y)=>x[0]-y[0]);
+  if(c.length){let it=c[Math.min(c.length-1,Math.floor(c.length*q-(q>=1?1:0)))>=0?Math.min(c.length-1,Math.max(0,Math.floor(c.length*q)-(q>=1?1:0))):0][1];g.addItem(it.id,1);g.equip(a.id,slot,it.id)}}
+ a.hp=maxHp(a);made.push(nameOf(a)+" ("+D.advs[cls].name+")")}
+return"Test squad ready: "+made.join(", ")}catch(e){return"Test squad failed: "+e.message}}

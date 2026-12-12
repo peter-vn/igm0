@@ -281,4 +281,6 @@ def apply(d):
             d['adventurers'].append(c); A[cid] = c
             A[prev]['nextClasses'] = A[prev].get('nextClasses', []) + [cid]
             prev = cid; added.append(cid)
-    return f"{nren} skills renamed, {len(RENAME)} renamed, {len(PRUNE)} pruned, {len(NEW_SKILLS)} skills, {len(added)} classes"
+    import lore_world
+    ws = lore_world.apply(d)
+    return ws + "; " + f"{nren} skills renamed, {len(RENAME)} renamed, {len(PRUNE)} pruned, {len(NEW_SKILLS)} skills, {len(added)} classes"

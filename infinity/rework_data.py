@@ -221,8 +221,13 @@ for r in list(d['recipes']):
 d['items'].extend(made)
 print('reforged variants', len(made))
 d['rework'] = {"mf": mf, "df": df, "ef": ef, "order": NEW, "raids": {r: list(v) for r, v in RAID_NEW.items()}}
-import expansion
-print('expansion', expansion.apply(d, rank_old, d['rework']))
+# The expansion (11 extra dungeons, 4 extra raids) was dropped: the game is back to the original 11 dungeons and 8 raids
+# (+ the 3 end raids and The Tower). expansion.py stays in the repo, switch it on with RW_EXPANSION=1.
+if os.environ.get('RW_EXPANSION'):
+    import expansion
+    print('expansion', expansion.apply(d, rank_old, d['rework']))
+else:
+    d['rework']['_gear_rank'] = {}
 import lore
 print('lore', lore.apply(d))
 _GR = d['rework'].pop('_gear_rank')
