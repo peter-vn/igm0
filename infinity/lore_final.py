@@ -40,6 +40,8 @@ COLORS = [('Frostbound', 'Winterforged'), ('Verdant', 'Silvan'), ('Crimson', 'Ro
 
 def apply(d):
     S = d['strings']
+    import lore_items, lore_orphans, lore_sprites
+    ni = lore_items.apply(d); no = lore_orphans.apply(d); ns = lore_sprites.apply(d)
     skills = {s.get('descKey'): s for s in d['skills'] if s.get('descKey')}
     for k, v in OVERRIDE.items(): S[k] = v
     keep = set(OVERRIDE)
@@ -67,6 +69,7 @@ def apply(d):
         for o in d[grp]:
             if o.get('nameKey') in S: o['name'] = S[o['nameKey']]
             if o.get('descKey') in S and 'desc' in o: o['desc'] = S[o['descKey']]
-    import lore_enemies
+    import lore_enemies, lore_ui
     le = lore_enemies.apply(d)
-    return le + '; ' + f'{len(OVERRIDE)} story texts, {n} skill descriptions synced'
+    nv = lore_items.finalize(d); lu = lore_ui.apply(d)
+    return le + '; ' + no + f'; {ni} items renamed, {nv} colour variants, {ns} sprites retinted; ' + lu + '; ' + f'{len(OVERRIDE)} story texts, {n} skill descriptions synced'

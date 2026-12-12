@@ -5,7 +5,7 @@ import copy
 
 # ---------------------------------------------------------------- races + trait strings
 RACES = {
-    'HUMAN': ('Man', 'Men of the West. Attributes like a balanced Warcraft hero: +1 Con/Int/Dex to start, +0.1 of each per level.'),
+    'HUMAN': ('Human', 'Humans of the West. Attributes like a balanced Warcraft hero: +1 Con/Int/Dex to start, +0.1 of each per level.'),
     'ELF': ('Elf', 'The Firstborn. +1 Dex and +2 Int to start, +0.15 Dex and +0.15 Int per level.'),
     'DWARF': ('Dwarf', 'Children of Durin. +3 Con to start, +0.3 Con per level.'),
     'HOBBIT': ('Hobbit', 'The Halflings. +2 Dex and +1 Int to start, +0.2 Dex and +0.1 Int per level.'),

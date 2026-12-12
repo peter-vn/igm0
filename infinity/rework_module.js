@@ -63,3 +63,7 @@ function __auraBest(u,fam){if(u.kind!=="adv"||!QA||!QA.party||!QA.party.includes
 function __aura(u,s){let fam=s==="def"?"DEVOTION":s==="dex"?"TRUESHOT":null;if(!fam)return 0;let b=__auraBest(u,fam);return b<0?0:AURA_V[fam][b]}
 function __brill(u){let b=__auraBest(u,"BRILLIANCE");return b<0?0:AURA_V.BRILLIANCE[b]}
 function __bash(g,a,t){if(a.kind!=="adv"||!t||t.hp<=0)return;let l=__pl(a,"BASH");l>=0&&rnd4()<BASH_V[l]&&g.applyStatus(t,newFx("STUN",a,1,1),0)}
+
+// Hero lines moved to monsters in Rework 0.8: old saves map them to the closest surviving class.
+var __CLS_FIX={DarkKnight:"Knight",DeathKnight:"Knight",Scourge:"Knight",Tyrant:"Knight",Overlord:"Knight",BlackRegent:"Knight",Unchained:"Necromancer",Demon:"Necromancer",InfernalLord:"Necromancer",InfernalPrince:"Necromancer",Balrog:"Necromancer"};
+function __clsFix(c){return D.advs[c]?c:(__CLS_FIX[c]&&D.advs[__CLS_FIX[c]]?__CLS_FIX[c]:c)}

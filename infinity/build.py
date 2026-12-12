@@ -88,7 +88,7 @@ rep('return{title:"Doctrine",body:`<div class="row"><select id="doc-${a.id}">', 
 
 # ---- identity
 rep('var SAVE_KEY="igm_web_save_v1",SAVE_VERSION=1,', mod + 'var SAVE_KEY="igm_rework_save_v1",SAVE_VERSION=1,')
-rep('WEB_VERSION="C2-0.29 (base 1.2.48 (2026-11-16))"', 'WEB_VERSION="Rework 0.7 (2026-12-12): Circle 2 C2-0.29 + web 1.3.4 fixes + Middle-earth"')
+rep('WEB_VERSION="C2-0.29 (base 1.2.48 (2026-11-16))"', 'WEB_VERSION="Rework 0.8 (2026-12-12): Circle 2 C2-0.29 + web 1.3.4 fixes + Middle-earth"')
 NOTES = [
  "Warcraft III hero abilities (Rework 0.6): Dwarf line gets Bash (basic attacks can stun), Gondor Steward line gets Devotion Aura (+Defense to the party), Marksman line gets Trueshot Aura (+Dexterity to the party), Elementalist line gets Brilliance Aura (+mana gain). Auras need the hero alive in the fight. Attack speed from Dexterity now uses the original EXTRA_ATTACK end-of-turn action (the same one as Swift as the Mearas), at 0.25% per Dexterity. Armor from Agility is 0.05 Defense per Dexterity.",
  "Doctrines are renamed after Middle-earth peoples (Shadow, White Council, Durin, Valar, Shire, Lórien, Riders, Gondor); numbers are unchanged.",
@@ -121,6 +121,14 @@ rep('return start(u.cls)+grow(u.cls,u.level)-bs(u.cls)}if(GROWTH.mode==="gc")', 
 rep('Math.floor(u.def.maxLevel/5)', 'Math.floor(u.def.maxLevel/10)', 2)
 rep('pre=(t[k]??0)*a.def.maxLevel*st', 'pre=(t[k]??0)*(a.def.maxLevel/2)*st')
 rep('canAscend(a){return!!a&&a.def.maxLevel>=45&&', 'canAscend(a){return!!a&&a.def.maxLevel>=90&&')
+# Rework 0.8: doctrine opens at level 50, so ascension no longer resets the hero. It happens once, in place; Paragon ranks come from Intercession.
+rep('canAscend(a){return!!a&&a.def.maxLevel>=90&&a.level>=a.def.maxLevel&&(!a.ascended||(a.paragon??0)<PARAGON.max)}', 'canAscend(a){return!!a&&!a.ascended&&a.def.maxLevel>=90&&a.level>=a.def.maxLevel}')
+rep('let paragon=a.ascended;this.interruptExploration(a.id);let to=this.ascendTarget(a);a.cls=to,a.def=D.advs[to],a.level=1,a.exp=0,a.ascended=!0,paragon&&(a.paragon=(a.paragon??0)+1);for(let s of SLOTS2)a[s]&&!this.canEquip(a,a[s],s)&&(this.addItem(a[s].id,1),a[s]=null);return a.weapon||(a.weapon=D.items[DEFAULT_WEAPON[a.def.weaponType]]??null),a.hp=maxHp(a),this.quests.seen||this.extractQuests(),this.world().ach("ASCENDED"),ok()}',
+    'a.ascended=!0;return a.hp=maxHp(a),this.quests.seen||this.extractQuests(),this.world().ach("ASCENDED"),ok()}')
+rep('Only a level 45 adventurer of a final class can ascend.', 'Only a level 90 hero of a final class can ascend, and only once. Paragon ranks need an Intercession.')
+rep('row(D.advs[g.ascendTarget(a)]?.image,D.advs[g.ascendTarget(a)]?.name??"",`data-act="ascend" data-id="${a.id}"`,!0)', 'row(a.def.image,"Ascend",`data-act="ascend" data-id="${a.id}"`,!0)')
+rep('Paragon 1 and 2: an ascended level 45 hero of a final class ascends again (Intercession).', 'Paragon 1 and 2: Intercession on an ascended hero, with nothing reset.')
+rep('function makeAdv(cls,o={}){let def=D.advs[cls];', 'function makeAdv(cls,o={}){cls=__clsFix(cls);let def=D.advs[cls];')
 rep('d.tier===9&&d.maxLevel===45&&', 'd.tier===9&&d.maxLevel===90&&')
 rep('Math.trunc(a.def.maxLevel/5)))', 'Math.trunc(a.def.maxLevel/10)))')
 rep('doctrinePoints(a){if(!a.ascended||a.doctrine.cls==="EmptyDoctrine")return 0;let ml=a.def.maxLevel,p=Math.trunc((Math.trunc((ml-5)*.5*Math.trunc(ml/5))+a.level)/15)+3+this.heroLP(a);',
