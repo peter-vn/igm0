@@ -88,7 +88,7 @@ rep('return{title:"Doctrine",body:`<div class="row"><select id="doc-${a.id}">', 
 
 # ---- identity
 rep('var SAVE_KEY="igm_web_save_v1",SAVE_VERSION=1,', mod + 'var SAVE_KEY="igm_rework_save_v1",SAVE_VERSION=1,')
-rep('WEB_VERSION="C2-0.29 (base 1.2.48 (2026-11-16))"', 'WEB_VERSION="Rework 0.6 (2026-12-12): Circle 2 C2-0.29 + web 1.3.4 fixes + Middle-earth"')
+rep('WEB_VERSION="C2-0.29 (base 1.2.48 (2026-11-16))"', 'WEB_VERSION="Rework 0.7 (2026-12-12): Circle 2 C2-0.29 + web 1.3.4 fixes + Middle-earth"')
 NOTES = [
  "Warcraft III hero abilities (Rework 0.6): Dwarf line gets Bash (basic attacks can stun), Gondor Steward line gets Devotion Aura (+Defense to the party), Marksman line gets Trueshot Aura (+Dexterity to the party), Elementalist line gets Brilliance Aura (+mana gain). Auras need the hero alive in the fight. Attack speed from Dexterity now uses the original EXTRA_ATTACK end-of-turn action (the same one as Swift as the Mearas), at 0.25% per Dexterity. Armor from Agility is 0.05 Defense per Dexterity.",
  "Doctrines are renamed after Middle-earth peoples (Shadow, White Council, Durin, Valar, Shire, Lórien, Riders, Gondor); numbers are unchanged.",

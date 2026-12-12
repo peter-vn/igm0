@@ -95,4 +95,6 @@ def apply(d):
         if k.startswith('doctrine_ability_') and isinstance(v, str) and 'Darkness' in v: S[k] = v.replace('Darkness', 'Shadow')
     for k, v in d['doctrines']['abilities'].items():
         if 'Darkness' in v.get('desc', ''): v['desc'] = v['desc'].replace('Darkness', 'Shadow')
-    return f'{n} aura/bash passives, {len(ASSIGN)} classes re-passived, {nr} actives renamed, {len(DOC)} doctrines'
+    import lore_final
+    lf = lore_final.apply(d)
+    return lf + '; ' + f'{n} aura/bash passives, {len(ASSIGN)} classes re-passived, {nr} actives renamed, {len(DOC)} doctrines'
