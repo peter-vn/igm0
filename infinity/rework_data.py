@@ -11,6 +11,13 @@ import json, os, glob, hashlib, statistics, collections
 D = os.path.dirname(os.path.abspath(__file__))
 d = json.load(open(os.path.join(D, 'data-merged.json')))
 
+# Veil Cores are gone: the Veil / Bulwark / Vestment are crafted from the four Strands alone
+CORES = {'C2_ScarletCore', 'C2_AzureCore', 'C2_VerdantCore'}
+d['recipes'] = [r for r in d['recipes'] if r['result'] not in CORES]
+for r in d['recipes']:
+    r['ingredients'] = [g for g in r['ingredients'] if g['item'] not in CORES]
+d['items'] = [i for i in d['items'] if i['id'] not in CORES]
+
 OLD = ["EnchantedForest", "TheDesert", "EternalBattlefield", "TheGoldenCity", "BlackwaterPort", "FrostbitePeaks",
        "ObsidianMines", "TheSouthernGrove", "BarrenWastelands", "HiddenCityOfLarox", "LostLands"]
 NEW = list(OLD)   # dungeon order is the original one (the shuffle was dropped)
